@@ -11,6 +11,7 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Entropy = require('../../assets/js/entropy.js');
+const words = require('../../assets/js/wordlists/current.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { chiSquareUniform, assertFair } = require('../helpers/stats.js');
 
@@ -78,4 +79,10 @@ test('the strength counts only passwords that have every chosen type', {
         `${chosen.join('+')} length ${length}: ${Entropy.passwordBits(length, Charsets.buildPools(options)).toFixed(3)} bits claimed, only ${possible.toFixed(3)} possible`);
     }
   }
+});
+
+test('the word list gives at least 12.9 bits per word (7776 words, like a diceware list)', {
+  todo: 'Known bug: the word list is small (666 words, about 9.4 bits each)'
+}, () => {
+  assert.ok(words.length >= 7776, `${words.length} words, ${Math.log2(words.length).toFixed(1)} bits each`);
 });
