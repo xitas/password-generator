@@ -69,4 +69,8 @@ Then visit `http://localhost:8000`.
 
 ## License
 
-Add a license of your choice (for example MIT) in a `LICENSE` file.
+Free for personal and other non-commercial use. Commercial use needs my permission: to ask, open an issue on GitHub. The full terms are in [LICENSE](LICENSE) (PolyForm Noncommercial License 1.0.0).
+
+## Contributing
+
+Bug reports and ideas are welcome as issues. Pull requests aren't accepted at the moment.
