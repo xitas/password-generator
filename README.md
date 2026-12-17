@@ -64,7 +64,7 @@ Then visit `http://localhost:8000`.
 
 1. Push the project to GitHub.
 2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select `master` and `/ (root)`, then save.
 4. Your site will be live at `https://xitas.github.io/password-generator/`.
 
 ## License
