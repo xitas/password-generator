@@ -52,3 +52,30 @@ test('a letter or digit typed as a symbol does not overstate the strength', {
       `symbols ${symbolChars}: ${perCharacter.toFixed(4)} bits per character claimed, a draw has ${shannon(pools.flat()).toFixed(4)}`);
   }
 });
+
+test('the strength counts only passwords that have every chosen type', {
+  todo: 'Known bug: the estimate ignores the "every chosen type appears" rule, so it is slightly too high'
+}, () => {
+  // At most log2(number of passwords that contain every chosen type), by inclusion-exclusion.
+  const types = ['upper', 'lower', 'digits', 'symbols'];
+  for (let mask = 3; mask < 16; mask++) {
+    const chosen = types.filter((_, i) => mask & (1 << i));
+    if (chosen.length < 2) continue;
+    const options = { ...ALL };
+    types.forEach((t) => { options[t] = chosen.includes(t); });
+    const sizes = Charsets.buildPools(options).map((p) => p.length);
+    const total = sizes.reduce((a, b) => a + b, 0);
+    for (const length of [8, 20]) {
+      let count = 0n;
+      for (let subset = 0; subset < 1 << sizes.length; subset++) {
+        let left = total;
+        let sign = 1n;
+        sizes.forEach((s, i) => { if (subset & (1 << i)) { left -= s; sign = -sign; } });
+        count += sign * BigInt(left) ** BigInt(length);
+      }
+      const possible = Math.log2(Number(count));
+      assert.ok(Entropy.passwordBits(length, Charsets.buildPools(options)) <= possible + 1e-9,
+        `${chosen.join('+')} length ${length}: ${Entropy.passwordBits(length, Charsets.buildPools(options)).toFixed(3)} bits claimed, only ${possible.toFixed(3)} possible`);
+    }
+  }
+});
