@@ -22,10 +22,8 @@ async function openWithSaved(page, testInfo, saved) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.addInitScript((value) => {
-    if (!sessionStorage.getItem('seeded')) {
-      localStorage.setItem('password-generator', value);
-      sessionStorage.setItem('seeded', '1');
-    }
+    // Seed only an empty store, so a reload keeps what the page saved.
+    if (localStorage.getItem('password-generator') === null) localStorage.setItem('password-generator', value);
   }, saved);
   await page.goto(testInfo.project.metadata.url);
   return errors;
