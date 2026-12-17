@@ -11,6 +11,7 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Entropy = require('../../assets/js/entropy.js');
+const Settings = require('../../assets/js/settings.js');
 const words = require('../../assets/js/wordlists/current.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { chiSquareUniform, assertFair } = require('../helpers/stats.js');
@@ -20,6 +21,7 @@ const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars
 const LOWER = 'abcdefghijklmnopqrstuvwxyz';
 
 /* Shannon entropy in bits of one draw from a list where repeats count as extra weight. */
+
 function shannon(list) {
   const counts = new Map();
   for (const x of list) counts.set(x, (counts.get(x) || 0) + 1);
@@ -85,4 +87,41 @@ test('the word list gives at least 12.9 bits per word (7776 words, like a dicewa
   todo: 'Known bug: the word list is small (666 words, about 9.4 bits each)'
 }, () => {
   assert.ok(words.length >= 7776, `${words.length} words, ${Math.log2(words.length).toFixed(1)} bits each`);
+});
+
+/* What a loaded value may look like: no field at all, or a valid one. */
+function assertValidSettings(data, what) {
+  if (data === null) return;
+  assert.ok(typeof data === 'object' && !Array.isArray(data), `${what}: ${JSON.stringify(data)} is not a settings object`);
+  if ('length' in data) assert.ok(Number(data.length) >= 8 && Number(data.length) <= 64, `${what}: length ${data.length}`);
+  if ('words' in data) assert.ok(Number(data.words) >= 3 && Number(data.words) <= 10, `${what}: words ${data.words}`);
+  if ('sep' in data) assert.ok(['-', ' ', '.', '_', ''].includes(data.sep), `${what}: separator ${JSON.stringify(data.sep)}`);
+  for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num']) {
+    if (k in data) assert.equal(typeof data[k], 'boolean', `${what}: ${k}`);
+  }
+  if ('symbolChars' in data) assert.equal(typeof data.symbolChars, 'string', `${what}: symbolChars`);
+}
+
+const stored = (value) => () => ({ getItem: () => value, setItem: () => {} });
+
+test('saved settings are checked when loaded: length out of range', {
+  todo: 'Known bug: saved settings are not checked (a length of 9999 loads as is)'
+}, () => {
+  for (const length of ['9999', '-5', '0', 'abc', 1e9]) {
+    assertValidSettings(Settings.load(stored(JSON.stringify({ mode: 'password', length }))), `length ${length}`);
+  }
+});
+
+test('saved settings are checked when loaded: unknown separator', {
+  todo: 'Known bug: saved settings are not checked (an unknown separator loads as is)'
+}, () => {
+  assertValidSettings(Settings.load(stored('{"mode":"passphrase","sep":"%"}')), 'separator %');
+});
+
+test('saved settings are checked when loaded: a value that is not an object', {
+  todo: 'Known bug: saved settings are not checked (a non-object value stops the page from starting)'
+}, () => {
+  for (const value of ['5', '"x"', 'true', '[]', '[1,2]']) {
+    assertValidSettings(Settings.load(stored(value)), value);
+  }
 });
