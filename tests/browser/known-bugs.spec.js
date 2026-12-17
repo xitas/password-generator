@@ -63,3 +63,15 @@ test('digits and symbols differ from letters by more than color', async ({ page 
   expect(differences.symbolVsLetter.length, 'symbol vs letter').toBeGreaterThan(0);
   expect(differences.digitVsSymbol.length, 'digit vs symbol').toBeGreaterThan(0);
 });
+
+test('the page makes no requests outside its own origin', async ({ page }, testInfo) => {
+  knownBug(); // Google Fonts is loaded from fonts.googleapis.com and fonts.gstatic.com
+  const outside = [];
+  const own = new URL(testInfo.project.metadata.url).origin;
+  page.on('request', (r) => {
+    const url = new URL(r.url());
+    if (url.protocol !== 'file:' && url.protocol !== 'data:' && url.origin !== own) outside.push(url.origin);
+  });
+  await page.goto(testInfo.project.metadata.url, { waitUntil: 'load' });
+  expect([...new Set(outside)]).toEqual([]);
+});
