@@ -168,3 +168,17 @@ test('time to crack never rounds up to the size of the next unit ("60 seconds", 
     assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds)), /^(60 seconds|60 minutes|24 hours|365 days|366 days)$/);
   }
 });
+
+test('with no separator and no capitals, different words never give the same passphrase', {
+  todo: 'Known bug: "star" + "table" and "start" + "able" both give "startable", so the strength is a little high'
+}, () => {
+  const seen = new Map();
+  for (const a of words) {
+    for (const b of words) {
+      const joined = a + b;
+      const pair = `${a}|${b}`;
+      if (seen.has(joined)) assert.fail(`${seen.get(joined)} and ${pair} both give ${joined}`);
+      seen.set(joined, pair);
+    }
+  }
+});
