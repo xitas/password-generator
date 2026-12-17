@@ -26,27 +26,7 @@
   ).split(/\s+/).filter(Boolean)));
 
   /* ---------- Secure randomness ---------- */
-  /* The random source fills a Uint32Array. The page always uses crypto.getRandomValues;
-     tests can pass a fixed sequence instead. */
-  function secureSource(buf) {
-    return crypto.getRandomValues(buf);
-  }
-
-  /* Uniform integer in [0, max) from the random source, without modulo bias. */
-  function randInt(max, source = secureSource) {
-    const limit = Math.floor(0x100000000 / max) * max;
-    const buf = new Uint32Array(1);
-    do { source(buf); } while (buf[0] >= limit);
-    return buf[0] % max;
-  }
-
-  function shuffle(arr, source = secureSource) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = randInt(i + 1, source);
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
+  const rng = Random.create(); // crypto.getRandomValues
 
   /* ---------- Elements ---------- */
   const $ = (id) => document.getElementById(id);
@@ -108,19 +88,19 @@
   /* One character from every chosen type, the rest from all of them, then shuffled. */
   function makePassword(length, pools) {
     const all = [].concat(...pools);
-    const chars = pools.map((p) => p[randInt(p.length)]);
-    while (chars.length < length) chars.push(all[randInt(all.length)]);
-    return shuffle(chars).join('');
+    const chars = pools.map((p) => p[rng.int(p.length)]);
+    while (chars.length < length) chars.push(all[rng.int(all.length)]);
+    return rng.shuffle(chars).join('');
   }
 
   function makePassphrase(count, sep, capitalize, withNumber) {
     const picked = [];
     for (let i = 0; i < count; i++) {
-      let w = WORDS[randInt(WORDS.length)];
+      let w = WORDS[rng.int(WORDS.length)];
       if (capitalize) w = w.charAt(0).toUpperCase() + w.slice(1);
       picked.push(w);
     }
-    if (withNumber) picked.push(String(randInt(100)));
+    if (withNumber) picked.push(String(rng.int(100)));
     return picked.join(sep);
   }
 
