@@ -26,17 +26,23 @@
   ).split(/\s+/).filter(Boolean)));
 
   /* ---------- Secure randomness ---------- */
-  /* Uniform integer in [0, max) from crypto.getRandomValues, without modulo bias. */
-  function randInt(max) {
+  /* The random source fills a Uint32Array. The page always uses crypto.getRandomValues;
+     tests can pass a fixed sequence instead. */
+  function secureSource(buf) {
+    return crypto.getRandomValues(buf);
+  }
+
+  /* Uniform integer in [0, max) from the random source, without modulo bias. */
+  function randInt(max, source = secureSource) {
     const limit = Math.floor(0x100000000 / max) * max;
     const buf = new Uint32Array(1);
-    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    do { source(buf); } while (buf[0] >= limit);
     return buf[0] % max;
   }
 
-  function shuffle(arr) {
+  function shuffle(arr, source = secureSource) {
     for (let i = arr.length - 1; i > 0; i--) {
-      const j = randInt(i + 1);
+      const j = randInt(i + 1, source);
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
