@@ -2,12 +2,6 @@
   'use strict';
 
   /* ---------- Data ---------- */
-  const SETS = {
-    upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-    lower: 'abcdefghijklmnopqrstuvwxyz',
-    digits: '0123456789'
-  };
-  const LOOKALIKES = /[Il1O0]/g;
   const GUESSES_PER_SECOND = 1e10; // an attacker with fast hardware and a leaked hash
 
   const WORDS = Array.from(new Set((
@@ -71,18 +65,14 @@
 
   /* ---------- Generation ---------- */
   function symbolPool() {
-    return Array.from(new Set(Array.from(el.symbolChars.value.replace(/\s/g, ''))));
+    return Charsets.symbolPool(el.symbolChars.value);
   }
 
   function buildPools() {
-    const pools = [];
-    if (el.upper.checked) pools.push(Array.from(SETS.upper));
-    if (el.lower.checked) pools.push(Array.from(SETS.lower));
-    if (el.digits.checked) pools.push(Array.from(SETS.digits));
-    if (el.symbols.checked) pools.push(symbolPool());
-    return pools
-      .map((p) => (el.ambiguous.checked ? p.filter((c) => !c.match(LOOKALIKES)) : p))
-      .filter((p) => p.length > 0);
+    return Charsets.buildPools({
+      upper: el.upper.checked, lower: el.lower.checked, digits: el.digits.checked, symbols: el.symbols.checked,
+      symbolChars: el.symbolChars.value, ambiguous: el.ambiguous.checked
+    });
   }
 
   /* One character from every chosen type, the rest from all of them, then shuffled. */
