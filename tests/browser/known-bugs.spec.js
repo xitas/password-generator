@@ -96,3 +96,12 @@ test('a copied password does not stay on the clipboard', async ({ page, context,
   await page.clock.fastForward('10:00');
   expect(await page.evaluate(() => navigator.clipboard.readText())).not.toBe(password);
 });
+
+test('symbols that are all look-alikes, with look-alikes left out, show the symbols note', async ({ page }, testInfo) => {
+  knownBug(); // "O0" with look-alikes left out quietly gives no symbols at all
+  await page.goto(testInfo.project.metadata.url);
+  await page.locator('#ambiguous').check();
+  await page.locator('#symbolChars').fill('O0');
+  await expect(page.locator('#output')).toHaveText(/^[^!@#$%^&*\-_+=?]{20}$/);
+  expect(await page.locator('#optsNote').isVisible()).toBe(true);
+});
