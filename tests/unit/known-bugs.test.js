@@ -131,3 +131,9 @@ test('the crack text never reads "about less than a second"', {
 }, () => {
   for (const bits of [0, 10, 27.9]) assert.doesNotMatch(Entropy.describe(bits).crackText, /about less than/);
 });
+
+test('the storage key starts with password-generator.', {
+  todo: 'Known bug: the storage key is "password-generator", without the dot every key on xitas.github.io needs'
+}, () => {
+  assert.ok(Settings.KEY.startsWith('password-generator.'), Settings.KEY);
+});
