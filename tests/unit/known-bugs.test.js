@@ -125,3 +125,9 @@ test('saved settings are checked when loaded: a value that is not an object', {
     assertValidSettings(Settings.load(stored(value)), value);
   }
 });
+
+test('the crack text never reads "about less than a second"', {
+  todo: 'Known bug: the crack text can read "about less than a second"'
+}, () => {
+  for (const bits of [0, 10, 27.9]) assert.doesNotMatch(Entropy.describe(bits).crackText, /about less than/);
+});
