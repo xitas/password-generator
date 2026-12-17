@@ -75,14 +75,6 @@
     });
   }
 
-  /* One character from every chosen type, the rest from all of them, then shuffled. */
-  function makePassword(length, pools) {
-    const all = [].concat(...pools);
-    const chars = pools.map((p) => p[rng.int(p.length)]);
-    while (chars.length < length) chars.push(all[rng.int(all.length)]);
-    return rng.shuffle(chars).join('');
-  }
-
   function makePassphrase(count, sep, capitalize, withNumber) {
     const picked = [];
     for (let i = 0; i < count; i++) {
@@ -192,7 +184,7 @@
         showPlaceholder('Choose at least one character type.');
         return;
       }
-      current = makePassword(Number(el.length.value), pools);
+      current = Password.make(Number(el.length.value), pools, rng);
       bits = entropyBits(pools);
     } else {
       el.wordsOut.textContent = el.words.value;

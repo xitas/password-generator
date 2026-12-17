@@ -102,10 +102,12 @@
     Plain scripts, run in this order (defer keeps it), each exposing one global:
       1. assets/js/random.js    Random    uniform random integers and shuffles
       2. assets/js/charsets.js  Charsets  character sets and look-alike filtering
-      3. assets/js/app.js                 the page UI, uses the globals above
+      3. assets/js/password.js  Password  random passwords from character pools
+      4. assets/js/app.js                 the page UI, uses the globals above
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
+  <script src="assets/js/password.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>
