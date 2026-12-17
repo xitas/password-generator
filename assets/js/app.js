@@ -62,17 +62,6 @@
     });
   }
 
-  function makePassphrase(count, sep, capitalize, withNumber) {
-    const picked = [];
-    for (let i = 0; i < count; i++) {
-      let w = WORDS[rng.int(WORDS.length)];
-      if (capitalize) w = w.charAt(0).toUpperCase() + w.slice(1);
-      picked.push(w);
-    }
-    if (withNumber) picked.push(String(rng.int(100)));
-    return picked.join(sep);
-  }
-
   /* Estimated entropy in bits for the current settings. */
   function entropyBits(pools) {
     if (mode === 'passphrase') {
@@ -175,7 +164,7 @@
       bits = entropyBits(pools);
     } else {
       el.wordsOut.textContent = el.words.value;
-      current = makePassphrase(Number(el.words.value), el.sep.value, el.cap.checked, el.num.checked);
+      current = Passphrase.make(WORDS, Number(el.words.value), el.sep.value, el.cap.checked, el.num.checked, rng);
       bits = entropyBits([]);
     }
 
