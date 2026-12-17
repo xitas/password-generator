@@ -3,46 +3,83 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Entropy = require('../../assets/js/entropy.js');
+const Charsets = require('../../assets/js/charsets.js');
+
+/* Bits whose time to crack (2^(bits-1) / 1e10, half the space on average) is the given seconds. */
+const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
+const YEAR = 31557600; // Julian year, 365.25 days
 
 test('password bits: length × log2(distinct characters)', () => {
   assert.equal(Entropy.passwordBits(20, [Array.from('abcd'), Array.from('efgh')]), 60);
   assert.equal(Entropy.passwordBits(10, [['a', 'b'], ['b']]), 10); // shared characters count once
-  assert.equal(Entropy.passwordBits(64, [['x']]), 0);
+  assert.equal(Entropy.passwordBits(64, [['x']]), 0); // one possible character: no entropy
   assert.equal(Entropy.passwordBits(8, []), 0);
+  const all = Charsets.buildPools({ upper: true, lower: true, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?' });
+  assert.equal(Entropy.passwordBits(20, all), 20 * Math.log2(75));
 });
 
 test('passphrase bits: words × log2(list size), plus log2(100) for the number', () => {
   assert.equal(Entropy.passphraseBits(4, 1024, false), 40);
-  assert.ok(Math.abs(Entropy.passphraseBits(4, 1024, true) - (40 + Math.log2(100))) < 1e-12);
+  assert.equal(Entropy.passphraseBits(4, 1024, true), 40 + Math.log2(100));
+  assert.equal(Entropy.passphraseBits(5, 666, false), 5 * Math.log2(666));
 });
 
-test('levels change at 28, 40, 60, 80 and 100 bits', () => {
-  const at = (b) => Entropy.describe(b).label;
-  assert.deepEqual([0, 27.9, 28, 39.9, 40, 59.9, 60, 79.9, 80, 99.9, 100, 500].map(at), [
-    'Very weak', 'Very weak', 'Weak', 'Weak', 'Fair', 'Fair', 'Good', 'Good', 'Strong', 'Strong', 'Excellent', 'Excellent'
-  ]);
-  assert.equal(Entropy.describe(85).level, 4);
+test('every level boundary: label, bits text and time to crack, under and at it', () => {
+  // Time to crack is 2^(bits-1) / 1e10 seconds; a year is 31557600 s.
+  const expected = [
+    [27, 0, 'Very weak', 'less than a second'], // 0.0067 s
+    [27.9, 0, 'Very weak', 'less than a second'],
+    [28, 1, 'Weak', 'less than a second'], // 0.013 s
+    [39, 1, 'Weak', '27 seconds'], // 27.5 s
+    [40, 2, 'Fair', '55 seconds'], // 55.0 s
+    [59, 2, 'Fair', '334 days'], // 2.88e7 s = 333.6 days
+    [60, 3, 'Good', '2 years'], // 5.76e7 s = 1.83 years
+    [79, 3, 'Good', '958 thousand years'], // 3.02e13 s = 957,710 years
+    [80, 4, 'Strong', '2 million years'], // 6.04e13 s = 1.92 million years
+    [99, 4, 'Strong', 'trillions of years or more'], // 1.004e12 years
+    [100, 5, 'Excellent', 'trillions of years or more'] // 2.01e12 years
+  ];
+  for (const [bits, level, label, time] of expected) {
+    const d = Entropy.describe(bits);
+    assert.equal(d.level, level, `${bits} bits`);
+    assert.equal(d.label, label, `${bits} bits`);
+    assert.equal(d.bitsText, `${Math.round(bits)} bits of entropy`, `${bits} bits`);
+    assert.equal(Entropy.describeTime(bits), time, `${bits} bits`);
+    if (time !== 'less than a second') { // "about less than a second" is a known bug, recorded as a todo test
+      assert.equal(d.crackText, `Time to crack: about ${time}, at 10 billion guesses per second.`, `${bits} bits`);
+    }
+  }
 });
 
-test('describe gives the texts and meter width', () => {
-  const d = Entropy.describe(64.4);
-  assert.equal(d.bitsText, '64 bits of entropy');
-  assert.equal(d.meterPercent, 64.4 / 128 * 100);
-  assert.equal(Entropy.describe(300).meterPercent, 100);
-  assert.match(d.crackText, /^Time to crack: about .+, at 10 billion guesses per second\.$/);
+test('meter width: bits / 128, at most 100 %', () => {
+  assert.equal(Entropy.describe(0).meterPercent, 0);
+  assert.equal(Entropy.describe(64).meterPercent, 50);
+  assert.equal(Entropy.describe(128).meterPercent, 100);
+  assert.equal(Entropy.describe(400).meterPercent, 100);
 });
 
-test('time to crack at 10 billion guesses per second, half the space on average', () => {
-  // 2^(bits-1) / 1e10 seconds
-  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
-  assert.equal(Entropy.describeTime(10), 'less than a second');
-  assert.equal(Entropy.describeTime(bitsFor(42)), '42 seconds');
-  assert.equal(Entropy.describeTime(bitsFor(30 * 60)), '30 minutes');
-  assert.equal(Entropy.describeTime(bitsFor(5 * 3600)), '5 hours');
-  assert.equal(Entropy.describeTime(bitsFor(46 * 86400)), '46 days');
-  assert.equal(Entropy.describeTime(bitsFor(12 * 31557600)), '12 years');
-  assert.equal(Entropy.describeTime(bitsFor(5e3 * 31557600)), '5 thousand years');
-  assert.equal(Entropy.describeTime(bitsFor(7e6 * 31557600)), '7 million years');
-  assert.equal(Entropy.describeTime(bitsFor(3e9 * 31557600)), '3 billion years');
-  assert.equal(Entropy.describeTime(bitsFor(2e12 * 31557600)), 'trillions of years or more');
+test('time to crack in every unit, away from the unit edges', () => {
+  const cases = [
+    [0.5, 'less than a second'],
+    [2, '2 seconds'], [59.4, '59 seconds'],
+    [2 * 60, '2 minutes'], [59.4 * 60, '59 minutes'],
+    [2 * 3600, '2 hours'], [23.4 * 3600, '23 hours'],
+    [2 * 86400, '2 days'], [364 * 86400, '364 days'],
+    [2 * YEAR, '2 years'], [999.4 * YEAR, '999 years'],
+    [2e3 * YEAR, '2 thousand years'], [999.4e3 * YEAR, '999 thousand years'],
+    [2e6 * YEAR, '2 million years'], [999.4e6 * YEAR, '999 million years'],
+    [2e9 * YEAR, '2 billion years'], [999.4e9 * YEAR, '999 billion years'],
+    [2e12 * YEAR, 'trillions of years or more'], [1e30 * YEAR, 'trillions of years or more']
+  ];
+  for (const [seconds, text] of cases) assert.equal(Entropy.describeTime(bitsFor(seconds)), text, `${seconds} s`);
+});
+
+test('time to crack switches unit at 1 s, 1 min, 1 h, 1 day, 1 year and 1000×', () => {
+  const below = [[0.99, 'less than a second'], [59.4, '59 seconds'], [3540, '59 minutes'], [82800, '23 hours'],
+    [364 * 86400, '364 days'], [999 * YEAR, '999 years'], [999e3 * YEAR, '999 thousand years'],
+    [999e6 * YEAR, '999 million years'], [999e9 * YEAR, '999 billion years']];
+  for (const [seconds, text] of below) assert.equal(Entropy.describeTime(bitsFor(seconds)), text, `${seconds} s`);
+  const above = [[2, 'seconds'], [120, 'minutes'], [7200, 'hours'], [2 * 86400, 'days'], [2 * YEAR, 'years'],
+    [2e3 * YEAR, 'thousand years'], [2e6 * YEAR, 'million years'], [2e9 * YEAR, 'billion years']];
+  for (const [seconds, unit] of above) assert.ok(Entropy.describeTime(bitsFor(seconds)).endsWith(' ' + unit), `${seconds} s`);
 });

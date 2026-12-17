@@ -33,8 +33,9 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 │       ├── wordlists/
 │       │   └── current.js      # WordlistCurrent: the passphrase word list
 │       └── app.js              # App: the page UI
+├── .github/workflows/test.yml  # CI: unit, statistical and browser tests
 ├── tests/
-│   ├── unit/                   # Node unit tests (npm test)
+│   ├── unit/                   # Node unit tests (npm test), and known bugs as todo tests
 │   ├── slow/                   # Statistical checks with millions of samples (npm run test:slow)
 │   ├── browser/                # Playwright tests in Chromium and Firefox (npm run test:browser)
 │   ├── fixtures/               # Recorded outputs for a fixed random sequence
@@ -46,17 +47,40 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 
 Everything except `app.js` is plain logic with no DOM, so it runs in Node for the unit tests. The random source is passed in as a parameter: the page always uses `crypto.getRandomValues`, and tests can use a fixed sequence.
 
-## Running the tests
+## Running tests
 
-The page itself needs no installation. The tests need [Node.js](https://nodejs.org/) and Playwright:
+The page itself needs no installation. The tests need [Node.js](https://nodejs.org/) 22 or later, and Playwright's browsers for the browser tests:
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium firefox
-npm test                # unit tests
-npm run test:slow       # statistical checks
+npm test                # unit tests, a few seconds
+npm run test:slow       # statistical checks with millions of samples, under a minute
 npm run test:browser    # Chromium and Firefox, from file:// and over HTTP
+npm run test:chromium   # Chromium only
 ```
+
+- **Unit tests** (`tests/unit/`) use a fixed random sequence, so every result is exact and repeatable.
+- **Statistical tests** (`tests/slow/`) check that characters, words, numbers and shuffles are uniform, using the browser-grade random source. Each check has a fixed false-alarm rate of one in a million, and `tests/slow/power.test.js` shows that the same checks catch real bias. `npm test` runs a small sample of each.
+- **Known bugs** are recorded as tests that fail because of the bug: todo tests in `tests/unit/known-bugs.test.js`, and expected failures in `tests/browser/known-bugs.spec.js`. They don't fail the run. To see the browser ones fail, run `KNOWN_BUGS=show npm run test:browser`.
+- A failed browser test leaves a trace and a screenshot in `test-results/`. Open a trace with `npx playwright show-trace <file>`.
+
+### In the Playwright Docker image (Linux)
+
+The same image as CI, with the browsers already installed. Keep its tag in step with `@playwright/test` in `package-lock.json`. The extra `node_modules` volume keeps the container's Linux install apart from yours.
+
+```bash
+docker run --rm --ipc=host -e CI=1 -e HOME=/root \
+  -v "$PWD":/work -v /work/node_modules -w /work \
+  mcr.microsoft.com/playwright:v1.66.0-noble \
+  bash -c "npm ci && npx playwright test"
+```
+
+In PowerShell, use `${PWD}` in place of `"$PWD"` and a backtick in place of `\`. In Git Bash, put `MSYS_NO_PATHCONV=1` before the command.
+
+### On GitHub
+
+`.github/workflows/test.yml` runs on every push and pull request: unit tests on Node 22 and 24, the statistical tests, and the browser tests in Chromium and Firefox in the Playwright image, as parallel jobs of at most 5 minutes each. When a browser test fails, its trace and screenshot are kept as a build artifact for 14 days.
 
 ## Getting started
 

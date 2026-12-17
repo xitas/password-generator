@@ -6,39 +6,69 @@ const Random = require('../../assets/js/random.js');
 const Passphrase = require('../../assets/js/passphrase.js');
 const words = require('../../assets/js/wordlists/current.js');
 const { makeSequence } = require('../helpers/sequence.js');
+const { listSource } = require('../helpers/sources.js');
 
-const rng = (seed) => Random.create(makeSequence(seed));
+const LIST = ['alpha', 'beta', 'gamma'];
+const SEPARATORS = ['-', ' ', '.', '_', ''];
 
-test('picks the requested number of words from the list', () => {
-  for (const count of [3, 5, 10]) {
-    const parts = Passphrase.make(words, count, '-', false, false, rng(count)).split('-');
-    assert.equal(parts.length, count);
-    parts.forEach((w) => assert.ok(words.includes(w), w));
+test('exact output for every separator, capitalization and number', () => {
+  // Draws 2, 0, 1 pick gamma, alpha, beta; the number draw is 42.
+  const expected = {
+    'false,false': ['gamma', 'alpha', 'beta'],
+    'true,false': ['Gamma', 'Alpha', 'Beta'],
+    'false,true': ['gamma', 'alpha', 'beta', '42'],
+    'true,true': ['Gamma', 'Alpha', 'Beta', '42']
+  };
+  for (const sep of SEPARATORS) {
+    for (const cap of [false, true]) {
+      for (const num of [false, true]) {
+        const source = listSource([2, 0, 1, 42]);
+        const got = Passphrase.make(LIST, 3, sep, cap, num, Random.create(source));
+        assert.equal(got, expected[`${cap},${num}`].join(sep), JSON.stringify({ sep, cap, num }));
+        assert.equal(source.used(), num ? 4 : 3);
+      }
+    }
   }
 });
 
-test('every separator, including none and space', () => {
-  for (const sep of ['-', ' ', '.', '_']) {
-    const parts = Passphrase.make(words, 4, sep, false, false, rng(9)).split(sep);
-    assert.equal(parts.length, 4);
+test('the number runs from 0 to 99, without leading zeros', () => {
+  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 0]))), 'alpha-0');
+  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 7]))), 'alpha-7');
+  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 99]))), 'alpha-99');
+  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 199]))), 'alpha-99'); // 199 % 100
+});
+
+test('capitalization changes only the first letter', () => {
+  assert.equal(Passphrase.make(['hello', 'wORLD'], 2, ' ', true, false, Random.create(listSource([0, 1]))), 'Hello WORLD');
+});
+
+test('picks the requested number of words from the list, 3 to 10', () => {
+  for (let count = 3; count <= 10; count++) {
+    for (const sep of ['-', ' ', '.', '_']) {
+      const parts = Passphrase.make(words, count, sep, false, false, Random.create(makeSequence(count))).split(sep);
+      assert.equal(parts.length, count);
+      parts.forEach((w) => assert.ok(words.includes(w), w));
+    }
   }
-  const joined = Passphrase.make(['ab', 'cd'], 3, '', false, false, Random.create(() => {}));
-  assert.equal(joined, 'ababab'); // a source of zeros always picks the first word
 });
 
-test('capitalizes the first letter only', () => {
-  const p = Passphrase.make(['hello', 'world'], 4, ' ', true, false, rng(2));
-  p.split(' ').forEach((w) => assert.match(w, /^(Hello|World)$/));
-});
-
-test('adds a number from 0 to 99 at the end', () => {
-  for (let seed = 1; seed <= 200; seed++) {
-    const parts = Passphrase.make(words, 3, '.', true, true, rng(seed)).split('.');
-    assert.equal(parts.length, 4);
-    assert.match(parts[3], /^(\d|[1-9]\d)$/);
+test('with real words: every option combination has the right shape', () => {
+  let seed = 1;
+  for (const sep of SEPARATORS) {
+    for (const cap of [false, true]) {
+      for (const num of [false, true]) {
+        const p = Passphrase.make(words, 5, sep, cap, num, Random.create(makeSequence(seed++)));
+        const word = cap ? '[A-Z][a-z]+' : '[a-z]+';
+        const escaped = sep.replace(/[.\-]/g, '\\$&');
+        const shape = new RegExp(`^${word}(${escaped}${word}){4}${num ? `${escaped}(\\d|[1-9]\\d)` : ''}$`);
+        assert.match(p, shape, JSON.stringify({ sep, cap, num }));
+      }
+    }
   }
 });
 
 test('the same sequence gives the same passphrase', () => {
-  assert.equal(Passphrase.make(words, 6, '-', true, true, rng(11)), Passphrase.make(words, 6, '-', true, true, rng(11)));
+  const make = (seed) => Passphrase.make(words, 6, '-', true, true, Random.create(makeSequence(seed)));
+  assert.equal(make(11), make(11));
+  assert.notEqual(make(11), make(12));
 });
