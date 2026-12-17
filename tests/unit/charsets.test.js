@@ -3,35 +3,73 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Charsets = require('../../assets/js/charsets.js');
+const { typeCombinations, TYPES } = require('../helpers/sources.js');
 
-const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?', ambiguous: false };
+const SYMBOLS = '!@#$%^&*-_+=?';
+const FULL = {
+  upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  lower: 'abcdefghijklmnopqrstuvwxyz',
+  digits: '0123456789',
+  symbols: SYMBOLS
+};
+const NO_LOOKALIKES = {
+  upper: 'ABCDEFGHJKLMNPQRSTUVWXYZ', // no I, O
+  lower: 'abcdefghijkmnopqrstuvwxyz', // no l
+  digits: '23456789', // no 0, 1
+  symbols: SYMBOLS
+};
+const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars: SYMBOLS, ambiguous: false };
 
-test('each chosen type is one pool, in a fixed order', () => {
-  const pools = Charsets.buildPools(ALL);
-  assert.deepEqual(pools.map((p) => p.join('')), [
-    'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', '0123456789', '!@#$%^&*-_+=?'
-  ]);
-  assert.deepEqual(Charsets.buildPools({ ...ALL, upper: false, symbols: false }).map((p) => p.length), [26, 10]);
-  assert.deepEqual(Charsets.buildPools({ ...ALL, upper: false, lower: false, digits: false, symbols: false }), []);
+test('every type combination gives one pool per chosen type, in a fixed order', () => {
+  for (const ambiguous of [false, true]) {
+    for (const options of typeCombinations({ symbolChars: SYMBOLS, ambiguous })) {
+      const expected = TYPES.filter((t) => options[t]).map((t) => (ambiguous ? NO_LOOKALIKES : FULL)[t]);
+      assert.deepEqual(Charsets.buildPools(options).map((p) => p.join('')), expected, JSON.stringify(options));
+    }
+  }
 });
 
-test('look-alikes I l 1 O 0 are left out when asked, also from symbols', () => {
+test('the character sets', () => {
+  assert.equal(Charsets.SETS.upper, FULL.upper);
+  assert.equal(Charsets.SETS.lower, FULL.lower);
+  assert.equal(Charsets.SETS.digits, FULL.digits);
+});
+
+test('look-alikes I l 1 O 0 are left out when asked, also from custom symbols', () => {
   const pools = Charsets.buildPools({ ...ALL, symbolChars: 'O0Il1#', ambiguous: true });
-  const joined = pools.map((p) => p.join(''));
-  assert.equal(joined[0].length, 24);
-  assert.equal(joined[1].length, 25);
-  assert.equal(joined[2], '23456789');
-  assert.equal(joined[3], '#');
-  assert.doesNotMatch(joined.join(''), /[Il1O0]/);
+  assert.deepEqual(pools.map((p) => p.join('')), [NO_LOOKALIKES.upper, NO_LOOKALIKES.lower, NO_LOOKALIKES.digits, '#']);
+  assert.doesNotMatch(pools.flat().join(''), /[Il1O0]/);
+  // Other characters that can look alike (o, i, L, 5, S) stay: only these five are filtered.
+  assert.deepEqual(Charsets.buildPools({ ...ALL, upper: false, lower: false, digits: false, symbolChars: 'oiLS5|', ambiguous: true })[0], ['o', 'i', 'L', 'S', '5', '|']);
 });
 
-test('custom symbols drop white space and repeats, keep order and whole characters', () => {
-  assert.deepEqual(Charsets.symbolPool(' !! ?\t! '), ['!', '?']);
-  assert.deepEqual(Charsets.symbolPool('😀a😀§'), ['😀', 'a', '§']);
+test('custom symbols: white space is removed', () => {
+  assert.deepEqual(Charsets.symbolPool(' ! ?\t#\n'), ['!', '?', '#']);
   assert.deepEqual(Charsets.symbolPool('   '), []);
+  assert.deepEqual(Charsets.symbolPool('  '), []); // no-break space, em space
+});
+
+test('custom symbols: repeats count once, first-seen order is kept', () => {
+  assert.deepEqual(Charsets.symbolPool('!!?!#?'), ['!', '?', '#']);
+});
+
+test('custom symbols: emoji and other characters beyond U+FFFF stay whole', () => {
+  assert.deepEqual(Charsets.symbolPool('😀🔒😀'), ['😀', '🔒']);
+  assert.deepEqual(Charsets.symbolPool('§€£'), ['§', '€', '£']);
+});
+
+test('custom symbols: letters and digits typed as symbols are kept as symbols', () => {
+  assert.deepEqual(Charsets.buildPools({ ...ALL, upper: false, lower: false, digits: false, symbolChars: 'a1' }), [['a', '1']]);
 });
 
 test('empty pools are dropped', () => {
-  assert.equal(Charsets.buildPools({ ...ALL, symbolChars: '  ' }).length, 3);
+  assert.deepEqual(Charsets.buildPools({ ...ALL, symbolChars: '  ' }).map((p) => p.length), [26, 26, 10]);
   assert.deepEqual(Charsets.buildPools({ ...ALL, upper: false, lower: false, digits: false, symbolChars: 'O0', ambiguous: true }), []);
+  assert.deepEqual(Charsets.buildPools({ ...ALL, upper: false, lower: false, digits: false, symbols: false }), []);
+});
+
+test('buildPools returns new arrays each time', () => {
+  const a = Charsets.buildPools(ALL);
+  a[0].push('!');
+  assert.equal(Charsets.buildPools(ALL)[0].length, 26);
 });

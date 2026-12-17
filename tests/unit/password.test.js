@@ -6,40 +6,75 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const { makeSequence } = require('../helpers/sequence.js');
+const { listSource, typeCombinations } = require('../helpers/sources.js');
 
-const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?', ambiguous: false };
+const SYMBOLS = '!@#$%^&*-_+=?';
+const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars: SYMBOLS, ambiguous: false };
 
-test('has the requested length, using only pool characters', () => {
-  const pools = Charsets.buildPools(ALL);
-  const allowed = new Set([].concat(...pools));
-  const rng = Random.create(makeSequence(3));
-  for (const length of [8, 20, 64]) {
-    const pw = Password.make(length, pools, rng);
-    assert.equal(Array.from(pw).length, length);
-    for (const ch of pw) assert.ok(allowed.has(ch), ch);
+/* Checks one password against its pools: length, allowed characters, every pool present. */
+function check(pw, length, pools, what) {
+  const chars = Array.from(pw);
+  assert.equal(chars.length, length, what);
+  const allowed = new Set(pools.flat());
+  for (const ch of chars) assert.ok(allowed.has(ch), `${what}: ${ch} is not allowed in ${pw}`);
+  for (const p of pools) assert.ok(p.some((c) => chars.includes(c)), `${what}: ${pw} has none of ${p.join('')}`);
+}
+
+test('exact output: one from each pool, the rest from all, then shuffled', () => {
+  // Pools AB and 12, length 4. One from each: AB[1] = B, 12[0] = 1.
+  // The rest from all of A B 1 2: [3] = 2, [0] = A, giving B 1 2 A.
+  // Shuffle: i=3 int(4)=0 -> A 1 2 B; i=2 int(3)=2 -> same; i=1 int(2)=0 -> 1 A 2 B.
+  const pools = [['A', 'B'], ['1', '2']];
+  const source = listSource([1, 0, 3, 0, 0, 2, 0]);
+  assert.equal(Password.make(4, pools, Random.create(source)), '1A2B');
+  assert.equal(source.used(), 7);
+});
+
+test('every type combination, with and without look-alikes, at lengths 8 and 64', () => {
+  let seed = 1;
+  for (const ambiguous of [false, true]) {
+    for (const options of typeCombinations({ symbolChars: SYMBOLS, ambiguous }).slice(1)) {
+      const pools = Charsets.buildPools(options);
+      for (const length of [8, 64]) {
+        for (let n = 0; n < 25; n++) {
+          const pw = Password.make(length, pools, Random.create(makeSequence(seed++)));
+          check(pw, length, pools, JSON.stringify({ ...options, length }));
+          if (ambiguous) assert.doesNotMatch(pw, /[Il1O0]/);
+        }
+      }
+    }
   }
 });
 
-test('every chosen type appears, even at the shortest length', () => {
-  const pools = Charsets.buildPools({ ...ALL, symbolChars: '#' });
-  for (let seed = 1; seed <= 300; seed++) {
-    const pw = Password.make(8, pools, Random.create(makeSequence(seed)));
-    for (const p of pools) assert.ok(p.some((c) => pw.includes(c)), `${pw} lacks one of ${p.join('')}`);
+test('custom symbols: spaces, repeats, emoji, and letters or digits typed as symbols', () => {
+  const cases = [' ! ? ', '!!!?', '😀🔒', '§€£', 'a1', 'Z', '😀'];
+  let seed = 100;
+  for (const symbolChars of cases) {
+    for (const onlySymbols of [false, true]) {
+      const options = { ...ALL, symbolChars, upper: !onlySymbols, lower: !onlySymbols, digits: !onlySymbols };
+      const pools = Charsets.buildPools(options);
+      for (const length of [8, 64]) {
+        for (let n = 0; n < 20; n++) {
+          const pw = Password.make(length, pools, Random.create(makeSequence(seed++)));
+          check(pw, length, pools, `symbols ${JSON.stringify(symbolChars)}, only symbols ${onlySymbols}`);
+          assert.doesNotMatch(pw, /\s/);
+        }
+      }
+    }
   }
 });
 
-test('the same sequence gives the same password', () => {
+test('with as many types as characters, each type appears exactly once', () => {
+  const pools = Charsets.buildPools({ ...ALL, symbolChars: '#' }).slice(0, 4);
+  for (let seed = 1; seed <= 50; seed++) {
+    const pw = Password.make(4, pools, Random.create(makeSequence(seed)));
+    assert.equal(pools.filter((p) => p.some((c) => pw.includes(c))).length, 4, pw);
+  }
+});
+
+test('the same sequence gives the same password; another gives another', () => {
   const pools = Charsets.buildPools(ALL);
   const a = Password.make(20, pools, Random.create(makeSequence(42)));
-  const b = Password.make(20, pools, Random.create(makeSequence(42)));
-  const c = Password.make(20, pools, Random.create(makeSequence(43)));
-  assert.equal(a, b);
-  assert.notEqual(a, c);
-});
-
-test('multi-unit symbols stay whole', () => {
-  const pools = Charsets.buildPools({ ...ALL, upper: false, lower: false, digits: false, symbolChars: '😀🔒' });
-  const pw = Password.make(10, pools, Random.create(makeSequence(5)));
-  assert.equal(Array.from(pw).length, 10);
-  assert.match(pw, /^(😀|🔒)+$/u);
+  assert.equal(a, Password.make(20, pools, Random.create(makeSequence(42))));
+  assert.notEqual(a, Password.make(20, pools, Random.create(makeSequence(43))));
 });

@@ -6,21 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Random = require('../../assets/js/random.js');
 const { makeSequence } = require('../helpers/sequence.js');
+const { listSource } = require('../helpers/sources.js');
 const { chiSquareUniform, assertFair } = require('../helpers/stats.js');
-
-/* A source that returns the given values, in order, and counts how many it gave. */
-function listSource(values) {
-  let i = 0;
-  const source = (buf) => {
-    for (let k = 0; k < buf.length; k++) {
-      if (i >= values.length) throw new Error('source ran out of values');
-      buf[k] = values[i++];
-    }
-    return buf;
-  };
-  source.used = () => i;
-  return source;
-}
 
 test('the fixed sequence is mulberry32, so expected values can be worked out by hand', () => {
   const buf = new Uint32Array(5);
