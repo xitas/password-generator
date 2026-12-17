@@ -105,3 +105,21 @@ test('symbols that are all look-alikes, with look-alikes left out, show the symb
   await expect(page.locator('#output')).toHaveText(/^[^!@#$%^&*\-_+=?]{20}$/);
   expect(await page.locator('#optsNote').isVisible()).toBe(true);
 });
+
+test('copying twice keeps "Copied" for the full time after the second copy', async ({ page, context, browserName }, testInfo) => {
+  test.skip(!chromiumServer(browserName, testInfo), 'clipboard permissions: Chromium over HTTP');
+  knownBug(); // the first copy's timer still runs and resets the button early
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openWithPausedClock(page, testInfo);
+  const note = page.locator('#copyNote');
+  await page.locator('#copy').click();
+  await expect(note).toHaveText('Copied to clipboard');
+  await page.clock.runFor(1000);
+  // Clear the note, so its return shows the second copy has finished.
+  await note.evaluate((n) => { n.textContent = ''; });
+  await page.locator('#copy').click();
+  await expect(note).toHaveText('Copied to clipboard');
+  await page.clock.runFor(1000); // 2000 ms after the first copy, 1000 ms after the second
+  expect(await page.locator('#copy').textContent()).toBe('Copied');
+  expect(await note.textContent()).toBe('Copied to clipboard');
+});
