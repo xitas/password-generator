@@ -7,7 +7,6 @@ const path = require('node:path');
 const Random = require('../../assets/js/random.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { listSource } = require('../helpers/sources.js');
-const { chiSquareUniform, assertFair } = require('../helpers/stats.js');
 
 test('the fixed sequence is mulberry32, so expected values can be worked out by hand', () => {
   const buf = new Uint32Array(5);
@@ -87,16 +86,6 @@ test('the default source is crypto.getRandomValues', (t) => {
   assert.ok(v >= 0 && v < 10);
   assert.ok(spy.mock.callCount() >= 1);
   assert.ok(spy.mock.calls[0].arguments[0] instanceof Uint32Array);
-});
-
-test('int is uniform (quick sample on the fixed sequence; millions in test:slow)', () => {
-  const rng = Random.create(makeSequence(2024));
-  for (const max of [2, 3, 7, 62, 2 ** 31 + 1]) {
-    const bins = Math.min(max, 100);
-    const counts = new Array(bins).fill(0);
-    for (let i = 0; i < 50000; i++) counts[Math.floor(rng.int(max) * bins / max)]++;
-    assertFair(chiSquareUniform(counts), `max ${max}`);
-  }
 });
 
 test('no page script uses Math.random', () => {
