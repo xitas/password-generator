@@ -1,0 +1,16 @@
+{
+  "name": "password-generator",
+  "private": true,
+  "description": "Password and passphrase generator that runs entirely in the browser.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "test": "node --test --test-timeout=10000 \"tests/unit/**/*.test.js\"",
+    "test:slow": "node --test --test-timeout=120000 \"tests/slow/**/*.test.js\"",
+    "test:browser": "playwright test",
+    "test:chromium": "playwright test --project=chromium-file --project=chromium-server",
+    "serve": "node tools/serve.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

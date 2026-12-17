@@ -1,0 +1,146 @@
+'use strict';
+
+/*
+ * Golden outputs: for a fixed random sequence, what the page shows for many settings.
+ * Recorded once from the original single-file app (tools/record-golden.js) into
+ * tests/fixtures/golden.json, and checked against the page and the pure modules since.
+ */
+
+const TYPES = ['upper', 'lower', 'digits', 'symbols'];
+const DEFAULT_SYMBOLS = '!@#$%^&*-_+=?';
+
+function combos() {
+  const list = [];
+  let seed = 1;
+
+  // Every type combination (including none), look-alikes on and off, three lengths.
+  for (let mask = 0; mask < 16; mask++) {
+    for (const ambiguous of [false, true]) {
+      for (const length of [8, 20, 64]) {
+        const c = { mode: 'password', length, ambiguous, symbolChars: DEFAULT_SYMBOLS, seed: seed++ };
+        TYPES.forEach((t, i) => { c[t] = Boolean(mask & (1 << i)); });
+        list.push(c);
+      }
+    }
+  }
+
+  // Custom symbols, including empty, spaces, repeats, letters, digits and non-ASCII.
+  const customSymbols = ['', '   ', '!!!', '#', '~`|\\/<>', 'a b c', 'O0Il1', '§€£', '😀🔒', '-_.', ' ! ? '];
+  for (const symbolChars of customSymbols) {
+    for (const ambiguous of [false, true]) {
+      for (const onlySymbols of [false, true]) {
+        list.push({
+          mode: 'password', length: 20, ambiguous, symbolChars,
+          upper: !onlySymbols, lower: !onlySymbols, digits: !onlySymbols, symbols: true, seed: seed++
+        });
+      }
+    }
+  }
+
+  // Every separator, capitalization and number, at three word counts.
+  for (const sep of ['-', ' ', '.', '_', '']) {
+    for (const cap of [false, true]) {
+      for (const num of [false, true]) {
+        for (const words of [3, 5, 10]) {
+          list.push({ mode: 'passphrase', words, sep, cap, num, seed: seed++ });
+        }
+      }
+    }
+  }
+  return list;
+}
+
+/*
+ * Runs in the page (sent by Playwright, so it must be self-contained).
+ * For each combo: set the controls like a user would (input and change events),
+ * reset the fixed sequence, press Generate and read everything the page shows.
+ */
+function runCombosInPage(list) {
+  const $ = (id) => document.getElementById(id);
+  const fire = (node) => {
+    node.dispatchEvent(new Event('input', { bubbles: true }));
+    node.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  const setCheck = (id, value) => { $(id).checked = value; fire($(id)); };
+  const setValue = (id, value) => { $(id).value = String(value); fire($(id)); };
+
+  function read() {
+    let saved = null;
+    try { saved = localStorage.getItem('password-generator'); } catch (e) { saved = 'unavailable'; }
+    return {
+      outputHTML: $('output').innerHTML,
+      outputLabel: $('output').getAttribute('aria-label'),
+      level: document.querySelector('.strength').dataset.level,
+      label: $('strengthLabel').textContent,
+      bits: $('bits').textContent,
+      crack: $('crack').textContent,
+      meter: $('meterFill').style.width,
+      note: $('optsNote').hidden ? null : $('optsNote').textContent,
+      copyDisabled: $('copy').disabled,
+      generateDisabled: $('generate').disabled,
+      lengthOut: $('lengthOut').textContent,
+      wordsOut: $('wordsOut').textContent,
+      saved
+    };
+  }
+
+  const results = [];
+  for (const c of list) {
+    $(c.mode === 'password' ? 'modePassword' : 'modePassphrase').click();
+    if (c.mode === 'password') {
+      ['upper', 'lower', 'digits', 'symbols', 'ambiguous'].forEach((k) => setCheck(k, c[k]));
+      setValue('symbolChars', c.symbolChars);
+      setValue('length', c.length);
+    } else {
+      setValue('words', c.words);
+      setValue('sep', c.sep);
+      setCheck('cap', c.cap);
+      setCheck('num', c.num);
+    }
+    window.__sequence.reset(c.seed);
+    $('generate').click();
+    results.push(read());
+  }
+  return results;
+}
+
+/* Runs in the page: the state right after load, and a few interactions that are not generation. */
+function readExtrasInPage() {
+  const $ = (id) => document.getElementById(id);
+  const out = {};
+  out.initial = {
+    outputHTML: $('output').innerHTML,
+    label: $('strengthLabel').textContent,
+    bits: $('bits').textContent,
+    crack: $('crack').textContent,
+    wordlistNote: $('wordlistNote').textContent,
+    modePassword: $('modePassword').getAttribute('aria-pressed'),
+    passwordOptsHidden: $('passwordOpts').hidden,
+    passphraseOptsHidden: $('passphraseOpts').hidden
+  };
+
+  // Typing in the number box: valid values follow live, invalid ones are clamped on change.
+  const num = $('lengthNum');
+  const lengths = [];
+  for (const typed of ['30', '7', '65', 'abc', '12.6', '']) {
+    num.value = typed;
+    num.dispatchEvent(new Event('input', { bubbles: true }));
+    const afterInput = { range: $('length').value, out: $('lengthOut').textContent, box: num.value };
+    num.dispatchEvent(new Event('change', { bubbles: true }));
+    lengths.push({ typed, afterInput, afterChange: { range: $('length').value, out: $('lengthOut').textContent, box: num.value } });
+  }
+  out.lengths = lengths;
+
+  // Hide and Show.
+  window.__sequence.reset(999);
+  $('generate').click();
+  $('toggle').click();
+  out.hidden = { text: $('output').textContent, button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed') };
+  $('modePassphrase').click();
+  out.hiddenPassphrase = { text: $('output').textContent, label: $('output').getAttribute('aria-label') };
+  $('toggle').click();
+  out.shown = { button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed'), html: $('output').innerHTML };
+  return out;
+}
+
+module.exports = { combos, runCombosInPage, readExtrasInPage };

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <main class="app">
@@ -98,6 +98,26 @@
     </footer>
   </main>
 
-  <script src="script.js" defer></script>
+  <!--
+    Plain scripts, run in this order (defer keeps it), each exposing one global.
+    Pure logic, no DOM:
+      1. assets/js/random.js              Random           uniform random integers and shuffles
+      2. assets/js/charsets.js            Charsets         character sets and look-alike filtering
+      3. assets/js/password.js            Password         random passwords from character pools
+      4. assets/js/passphrase.js          Passphrase       random words joined by a separator
+      5. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+      6. assets/js/settings.js            Settings         saves and loads the options, never a password
+      7. assets/js/wordlists/current.js   WordlistCurrent  the passphrase word list
+    Page UI, uses all of the above:
+      8. assets/js/app.js                 App
+  -->
+  <script src="assets/js/random.js" defer></script>
+  <script src="assets/js/charsets.js" defer></script>
+  <script src="assets/js/password.js" defer></script>
+  <script src="assets/js/passphrase.js" defer></script>
+  <script src="assets/js/entropy.js" defer></script>
+  <script src="assets/js/settings.js" defer></script>
+  <script src="assets/js/wordlists/current.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
