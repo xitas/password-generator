@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Random = require('../../assets/js/random.js');
-const { chiSquareUniform, bufferedSecureSource } = require('../helpers/stats.js');
+const { chiSquareUniform, assertFair, bufferedSecureSource } = require('../helpers/stats.js');
 
 const TIMEOUT = { timeout: 120000 };
 
@@ -15,8 +15,7 @@ test('int is uniform for many ranges', TIMEOUT, () => {
     const bins = Math.min(max, 1000);
     const counts = new Array(bins).fill(0);
     for (let i = 0; i < 5000000; i++) counts[Math.floor(rng.int(max) * bins / max)]++;
-    const { chi, limit } = chiSquareUniform(counts);
-    assert.ok(chi < limit, `max ${max}: chi-square ${chi.toFixed(1)} over ${limit.toFixed(1)}`);
+    assertFair(chiSquareUniform(counts), `max ${max}`);
   }
 });
 
@@ -30,6 +29,5 @@ test('shuffle makes every order of 5 items equally likely', TIMEOUT, () => {
     counts[index.get(key)]++;
   }
   assert.equal(index.size, 120);
-  const { chi, limit } = chiSquareUniform(counts);
-  assert.ok(chi < limit, `chi-square ${chi.toFixed(1)} over ${limit.toFixed(1)}`);
+  assertFair(chiSquareUniform(counts), 'orders of 5 items');
 });

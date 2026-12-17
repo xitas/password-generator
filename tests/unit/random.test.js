@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Random = require('../../assets/js/random.js');
 const { makeSequence } = require('../helpers/sequence.js');
-const { chiSquareUniform, bufferedSecureSource } = require('../helpers/stats.js');
+const { chiSquareUniform, assertFair, bufferedSecureSource } = require('../helpers/stats.js');
 
 /* A source that returns the given values, in order. */
 function listSource(values) {
@@ -58,8 +58,7 @@ test('int is uniform (quick sample; millions in test:slow)', () => {
   for (const max of [3, 7, 62]) {
     const counts = new Array(max).fill(0);
     for (let i = 0; i < 30000; i++) counts[rng.int(max)]++;
-    const { chi, limit } = chiSquareUniform(counts);
-    assert.ok(chi < limit, `max ${max}: chi-square ${chi.toFixed(1)} over ${limit.toFixed(1)}`);
+    assertFair(chiSquareUniform(counts), `max ${max}`);
   }
 });
 
