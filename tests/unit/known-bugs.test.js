@@ -7,6 +7,8 @@
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
@@ -181,4 +183,12 @@ test('with no separator and no capitals, different words never give the same pas
       seen.set(joined, pair);
     }
   }
+});
+
+test('the result box has a role, so its label is read out', {
+  todo: 'Known bug: #output is a plain div with aria-label, and ARIA does not allow a name on a generic element'
+}, () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
+  const tag = html.match(/<[a-z]+[^>]*\bid="output"[^>]*>/)[0];
+  assert.match(tag, /\brole="[a-z]+"|^<(output|textarea|input)\b/, tag);
 });
