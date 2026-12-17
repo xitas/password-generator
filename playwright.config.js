@@ -18,7 +18,8 @@ module.exports = defineConfig({
   retries: 0,
   reporter: 'list',
   outputDir: 'test-results',
-  use: { locale: 'en-US' },
+  // A failed test leaves a trace and a screenshot in test-results/ (uploaded by CI).
+  use: { locale: 'en-US', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   webServer: {
     command: `node tools/serve.js ${PORT}`,
     url: serverUrl,
