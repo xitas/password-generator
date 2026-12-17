@@ -20,10 +20,42 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 
 ```
 .
-├── index.html   # Page markup
-├── style.css    # Styles
-├── script.js    # Generation, strength estimate and UI
+├── index.html                  # Page markup; lists the script load order
+├── assets/
+│   ├── css/style.css           # Styles
+│   └── js/                     # Plain scripts, loaded in this order, one global each
+│       ├── random.js           # Random: uniform random integers and shuffles
+│       ├── charsets.js         # Charsets: character sets and look-alike filtering
+│       ├── password.js         # Password: random passwords from character pools
+│       ├── passphrase.js       # Passphrase: random words joined by a separator
+│       ├── entropy.js          # Entropy: strength, bits and time to crack
+│       ├── settings.js         # Settings: saves and loads the options, never a password
+│       ├── wordlists/
+│       │   └── current.js      # WordlistCurrent: the passphrase word list
+│       └── app.js              # App: the page UI
+├── tests/
+│   ├── unit/                   # Node unit tests (npm test)
+│   ├── slow/                   # Statistical checks with millions of samples (npm run test:slow)
+│   ├── browser/                # Playwright tests in Chromium and Firefox (npm run test:browser)
+│   ├── fixtures/               # Recorded outputs for a fixed random sequence
+│   └── helpers/
+├── tools/                      # Dev scripts: local server, golden recorder, screenshots
+├── LICENSE
 └── README.md
+```
+
+Everything except `app.js` is plain logic with no DOM, so it runs in Node for the unit tests. The random source is passed in as a parameter: the page always uses `crypto.getRandomValues`, and tests can use a fixed sequence.
+
+## Running the tests
+
+The page itself needs no installation. The tests need [Node.js](https://nodejs.org/) and Playwright:
+
+```bash
+npm install
+npx playwright install chromium firefox
+npm test                # unit tests
+npm run test:slow       # statistical checks
+npm run test:browser    # Chromium and Firefox, from file:// and over HTTP
 ```
 
 ## Getting started
