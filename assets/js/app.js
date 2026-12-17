@@ -1,4 +1,10 @@
-(function () {
+/*
+ * App: the page UI. Reads the controls, calls the pure modules (Random, Charsets, Password,
+ * Passphrase, Entropy, Settings, WordlistCurrent), renders the result and handles events.
+ * The only script that touches the DOM. It starts as soon as it runs (deferred, so the
+ * page is parsed by then).
+ */
+const App = (function () {
   'use strict';
 
   /* ---------- Data ---------- */
@@ -212,4 +218,6 @@
   loadSettings();
   el.wordlistNote.textContent = 'Words are picked at random from a list of ' + WORDS.length + ' (about ' + Math.log2(WORDS.length).toFixed(1) + ' bits per word). Use 6 or more words for important accounts.';
   setMode(mode);
+
+  return Object.freeze({ generate, setMode });
 })();

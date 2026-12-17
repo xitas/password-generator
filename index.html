@@ -99,15 +99,17 @@
   </main>
 
   <!--
-    Plain scripts, run in this order (defer keeps it), each exposing one global:
-      1. assets/js/random.js    Random    uniform random integers and shuffles
-      2. assets/js/charsets.js  Charsets  character sets and look-alike filtering
-      3. assets/js/password.js  Password  random passwords from character pools
-      4. assets/js/passphrase.js  Passphrase  random words joined by a separator
-      5. assets/js/entropy.js  Entropy  strength: bits, labels and time to crack
-      6. assets/js/settings.js  Settings  saves and loads the options, never a password
-      7. assets/js/wordlists/current.js  WordlistCurrent  the passphrase word list
-      8. assets/js/app.js                 the page UI, uses the globals above
+    Plain scripts, run in this order (defer keeps it), each exposing one global.
+    Pure logic, no DOM:
+      1. assets/js/random.js              Random           uniform random integers and shuffles
+      2. assets/js/charsets.js            Charsets         character sets and look-alike filtering
+      3. assets/js/password.js            Password         random passwords from character pools
+      4. assets/js/passphrase.js          Passphrase       random words joined by a separator
+      5. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+      6. assets/js/settings.js            Settings         saves and loads the options, never a password
+      7. assets/js/wordlists/current.js   WordlistCurrent  the passphrase word list
+    Page UI, uses all of the above:
+      8. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
