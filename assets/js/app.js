@@ -24,22 +24,16 @@
   let hidden = false;
 
   /* ---------- Settings (saved without the password itself) ---------- */
-  const KEY = 'password-generator';
-  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num'];
-
   function saveSettings() {
-    try {
-      const data = { mode };
-      FIELDS.forEach((k) => { data[k] = el[k].type === 'checkbox' ? el[k].checked : el[k].value; });
-      localStorage.setItem(KEY, JSON.stringify(data));
-    } catch (e) { /* storage not available */ }
+    const data = { mode };
+    Settings.FIELDS.forEach((k) => { data[k] = el[k].type === 'checkbox' ? el[k].checked : el[k].value; });
+    Settings.save(data);
   }
 
   function loadSettings() {
-    let data = null;
-    try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* ignore */ }
+    const data = Settings.load();
     if (!data) return;
-    FIELDS.forEach((k) => {
+    Settings.FIELDS.forEach((k) => {
       if (!(k in data)) return;
       if (el[k].type === 'checkbox') el[k].checked = !!data[k];
       else el[k].value = data[k];
