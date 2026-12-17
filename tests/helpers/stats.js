@@ -8,7 +8,7 @@
  * fails one check in a million runs. A whole test:slow run has a few dozen checks, so it
  * fails by chance about once in 30,000 runs. Sample sizes are chosen so the biases we care
  * about (modulo bias, a duplicated character or word, a broken shuffle) push the statistic
- * far past the limit.
+ * far past the limit; tests/slow/power.test.js proves that for each check.
  * Quick samples in npm test use the fixed sequence, so they give the same result every run.
  */
 
