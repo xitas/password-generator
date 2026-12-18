@@ -15,19 +15,6 @@ function checkInt(rng, max, n) {
   assertFair(chiSquareUniform(counts), `int(${max})`);
 }
 
-/* shuffle(array) gives every order of `size` items equally often. */
-function checkShuffle(shuffle, size, n) {
-  const index = new Map();
-  for (let i = 0; i < n; i++) {
-    const key = shuffle(Array.from({ length: size }, (_, k) => k)).join(',');
-    index.set(key, (index.get(key) || 0) + 1);
-  }
-  let orders = 1;
-  for (let k = 2; k <= size; k++) orders *= k;
-  if (index.size !== orders) throw new Error(`shuffle of ${size}: ${index.size} of ${orders} orders seen`);
-  assertFair(chiSquareUniform(Array.from(index.values())), `shuffle of ${size}`);
-}
-
 /* Counts, for passwords from make(), how often each character appears at each position. */
 function countPositions(make, length, n) {
   const counts = new Map();
@@ -144,4 +131,4 @@ function checkWords(pick, words, n) {
   assertFair(chiSquareUniform(counts), `words (${distinct.length})`);
 }
 
-module.exports = { checkInt, checkShuffle, checkPositions, checkWholePasswords, checkWords, countPositions, countValid, cellProbabilities };
+module.exports = { checkInt, checkPositions, checkWholePasswords, checkWords, countPositions, countValid, cellProbabilities };

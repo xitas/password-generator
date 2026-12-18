@@ -50,36 +50,6 @@ test('int skips values at or above the limit, with no modulo', () => {
   assert.equal(source.used(), 2);
 });
 
-test('shuffle is Fisher-Yates from the last position down', () => {
-  // i = 3: int(4) = 2, swap 3 and 2 -> a b d c
-  // i = 2: int(3) = 0, swap 2 and 0 -> d b a c
-  // i = 1: int(2) = 1, no change
-  const source = listSource([2, 0, 1]);
-  assert.deepEqual(Random.create(source).shuffle(['a', 'b', 'c', 'd']), ['d', 'b', 'a', 'c']);
-  assert.equal(source.used(), 3);
-  // All zeros: each element moves to the front in turn, a rotation by one.
-  assert.deepEqual(Random.create(listSource([0, 0, 0, 0])).shuffle([1, 2, 3, 4, 5]), [2, 3, 4, 5, 1]);
-});
-
-test('shuffle: empty and one-element arrays use no randomness; the array is shuffled in place', () => {
-  const source = listSource([]);
-  const rng = Random.create(source);
-  assert.deepEqual(rng.shuffle([]), []);
-  assert.deepEqual(rng.shuffle(['x']), ['x']);
-  assert.equal(source.used(), 0);
-  const arr = [1, 2, 3];
-  assert.equal(Random.create(listSource([0, 0])).shuffle(arr), arr);
-});
-
-test('shuffle is a permutation and repeatable for a fixed sequence', () => {
-  const input = Array.from({ length: 50 }, (_, i) => i);
-  const a = Random.create(makeSequence(7)).shuffle(input.slice());
-  const b = Random.create(makeSequence(7)).shuffle(input.slice());
-  assert.deepEqual(a, b);
-  assert.deepEqual(a.slice().sort((x, y) => x - y), input);
-  assert.notDeepEqual(a, input);
-});
-
 test('the default source is crypto.getRandomValues', (t) => {
   const spy = t.mock.method(globalThis.crypto, 'getRandomValues');
   const v = Random.create().int(10);

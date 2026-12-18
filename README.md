@@ -25,7 +25,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 ├── assets/
 │   ├── css/style.css           # Styles
 │   └── js/                     # Plain scripts, loaded in this order, one global each
-│       ├── random.js           # Random: uniform random integers and shuffles
+│       ├── random.js           # Random: uniform random integers
 │       ├── charsets.js         # Charsets: character sets and look-alike filtering
 │       ├── password.js         # Password: random passwords from character pools
 │       ├── passphrase.js       # Passphrase: random words joined by a separator
@@ -62,7 +62,7 @@ npm run test:chromium   # Chromium only
 ```
 
 - **Unit tests** (`tests/unit/`) use a fixed random sequence, so every result is exact and repeatable.
-- **Statistical tests** (`tests/slow/`) check that characters, words, numbers and shuffles are uniform, using the browser-grade random source. Each check has a fixed false-alarm rate of one in a million, and `tests/slow/power.test.js` shows that the same checks catch real bias. `npm test` runs a small sample of each.
+- **Statistical tests** (`tests/slow/`) check that numbers, characters, words and whole passwords are uniform, using the browser-grade random source. Each check has a fixed false-alarm rate of one in a million, and `tests/slow/power.test.js` shows that the same checks catch real bias. `npm test` runs a small sample of each.
 - **Known bugs** are recorded as tests that fail because of the bug: todo tests in `tests/unit/known-bugs.test.js`, and expected failures in `tests/browser/known-bugs.spec.js`. They don't fail the run. To see the browser ones fail, run `KNOWN_BUGS=show npm run test:browser`.
 - A failed browser test leaves a trace and a screenshot in `test-results/`. Open a trace with `npx playwright show-trace <file>`.
 

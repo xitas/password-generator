@@ -11,10 +11,19 @@ const Charsets = require('../../assets/js/charsets.js');
 const Passphrase = require('../../assets/js/passphrase.js');
 const words = require('../../assets/js/wordlists/current.js');
 const { makeSequence } = require('../helpers/sequence.js');
-const { checkInt, checkShuffle, checkPositions, checkWholePasswords, checkWords } = require('../helpers/checks.js');
+const { checkInt, checkPositions, checkWholePasswords, checkWords } = require('../helpers/checks.js');
 
 const TIMEOUT = { timeout: 120000 };
-const fails = (fn) => assert.throws(fn, /over the limit|orders seen/);
+const fails = (fn) => assert.throws(fn, /over the limit/);
+
+/* Fisher-Yates, as the old password method used it (the page no longer shuffles). */
+function shuffle(rng, arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = rng.int(i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 test('int: modulo without rejection is caught', TIMEOUT, () => {
   const source = makeSequence(1);
@@ -31,19 +40,6 @@ test('int: one value of ten 3 % more likely is caught', TIMEOUT, () => {
   fails(() => checkInt(skewed, 10, 3000000));
 });
 
-test('shuffle: the classic mistake (swap with any position) is caught', TIMEOUT, () => {
-  const rng = Random.create(makeSequence(3));
-  const naive = (arr) => {
-    for (let i = 0; i < arr.length; i++) {
-      const j = rng.int(arr.length);
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  };
-  fails(() => checkShuffle(naive, 3, 600000));
-  fails(() => checkShuffle(naive, 5, 6000000));
-});
-
 test('passwords: a character in the pool twice is caught', TIMEOUT, () => {
   // How a symbol that was also a letter used to behave: the letter is drawn twice as often.
   const rng = Random.create(makeSequence(4));
@@ -57,12 +53,12 @@ test('passwords: the old method (one of each type, the rest at random, shuffled)
   const rng = Random.create(makeSequence(5));
   const pools = Charsets.buildPools({ upper: true, lower: true, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?' });
   const all = pools.flat();
-  const old = () => rng.shuffle(pools.map((p) => p[rng.int(p.length)]).concat(Array.from({ length: 4 }, () => all[rng.int(all.length)]))).join('');
+  const old = () => shuffle(rng, pools.map((p) => p[rng.int(p.length)]).concat(Array.from({ length: 4 }, () => all[rng.int(all.length)]))).join('');
   fails(() => checkPositions(old, pools, 8, 400000, 'old method'));
   // Whole passwords too: on a small alphabet the old method favours some passwords.
   const small = [['a', 'b', 'c'], ['1', '2']];
   const smallAll = small.flat();
-  const oldSmall = () => rng.shuffle(small.map((p) => p[rng.int(p.length)]).concat(Array.from({ length: 2 }, () => smallAll[rng.int(smallAll.length)]))).join('');
+  const oldSmall = () => shuffle(rng, small.map((p) => p[rng.int(p.length)]).concat(Array.from({ length: 2 }, () => smallAll[rng.int(smallAll.length)]))).join('');
   fails(() => checkWholePasswords(oldSmall, small, 4, 1000000, 'old method, small'));
 });
 
