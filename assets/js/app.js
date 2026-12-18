@@ -204,12 +204,14 @@ const App = (function () {
     renderOutput();
   });
 
+  let copiedTimer = 0;
   el.copy.addEventListener('click', () => {
     if (!current) return;
     const done = () => {
       el.copyNote.textContent = 'Copied to clipboard';
       el.copy.textContent = 'Copied';
-      setTimeout(() => { el.copy.textContent = 'Copy'; el.copyNote.textContent = ''; }, 1800);
+      clearTimeout(copiedTimer); // a second copy gets its own full message
+      copiedTimer = setTimeout(() => { el.copy.textContent = 'Copy'; el.copyNote.textContent = ''; }, 1800);
     };
     const fallback = () => {
       if (hidden) el.toggle.click();
