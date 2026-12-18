@@ -157,3 +157,16 @@ test('under a second, the crack text reads "less than a second" without "about"'
   assert.equal(Entropy.describe(20).crackText, 'Time to crack: less than a second, at 10 billion guesses per second.');
   assert.equal(Entropy.describe(40).crackText, 'Time to crack: about 55 seconds, at 10 billion guesses per second.');
 });
+
+test('time to crack uses the singular for one: "1 minute", not "1 minutes"', () => {
+  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
+  for (const seconds of [1.2, 61, 3700, 90000, 31557600 * 1.2]) {
+    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds)), /^1 (seconds|minutes|hours|days|years)$/);
+  }
+});
+
+test('one bit of entropy is "1 bit"', () => {
+  assert.equal(Entropy.describe(1).bitsText, '1 bit of entropy');
+  assert.equal(Entropy.describe(0).bitsText, '0 bits of entropy');
+  assert.equal(Entropy.describe(2).bitsText, '2 bits of entropy');
+});

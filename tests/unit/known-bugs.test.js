@@ -94,15 +94,6 @@ test('the rounded bits shown never contradict the label', {
   }
 });
 
-test('time to crack uses the singular for one: "1 minute", not "1 minutes"', {
-  todo: 'Known bug: the crack text says "1 seconds", "1 minutes", "1 hours", "1 days", "1 years"'
-}, () => {
-  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
-  for (const seconds of [1.2, 61, 3700, 90000, 31557600 * 1.2]) {
-    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds)), /^1 (seconds|minutes|hours|days|years)$/);
-  }
-});
-
 test('time to crack never rounds up to the size of the next unit ("60 seconds", "24 hours")', {
   todo: 'Known bug: values just under a unit edge round to "60 seconds", "60 minutes", "24 hours", "365 days"'
 }, () => {

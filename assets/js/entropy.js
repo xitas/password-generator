@@ -56,15 +56,20 @@ const Entropy = (function () {
     return LEVELS.findIndex((l) => bits < l.max);
   }
 
+  /* "1 minute", "2 minutes". */
+  function count(n, one, many) {
+    return n.toLocaleString() + ' ' + (n === 1 ? one : many);
+  }
+
   function describeTime(bits) {
     const seconds = Math.pow(2, bits - 1) / GUESSES_PER_SECOND; // on average half the space is searched
     if (seconds < 1) return 'less than a second';
-    if (seconds < 60) return Math.round(seconds) + ' seconds';
-    if (seconds < 3600) return Math.round(seconds / 60) + ' minutes';
-    if (seconds < 86400) return Math.round(seconds / 3600) + ' hours';
+    if (seconds < 60) return count(Math.round(seconds), 'second', 'seconds');
+    if (seconds < 3600) return count(Math.round(seconds / 60), 'minute', 'minutes');
+    if (seconds < 86400) return count(Math.round(seconds / 3600), 'hour', 'hours');
     const years = seconds / 31557600;
-    if (years < 1) return Math.round(seconds / 86400) + ' days';
-    if (years < 1000) return Math.round(years).toLocaleString() + ' years';
+    if (years < 1) return count(Math.round(seconds / 86400), 'day', 'days');
+    if (years < 1000) return count(Math.round(years), 'year', 'years');
     if (years < 1e6) return Math.round(years / 1e3).toLocaleString() + ' thousand years';
     if (years < 1e9) return Math.round(years / 1e6).toLocaleString() + ' million years';
     if (years < 1e12) return Math.round(years / 1e9).toLocaleString() + ' billion years';
@@ -78,7 +83,7 @@ const Entropy = (function () {
     return {
       level: lvl,
       label: LEVELS[lvl].label,
-      bitsText: Math.round(bits) + ' bits of entropy',
+      bitsText: count(Math.round(bits), 'bit', 'bits') + ' of entropy',
       crackText: 'Time to crack: ' + (time === 'less than a second' ? '' : 'about ') + time + ', at 10 billion guesses per second.'
     };
   }
