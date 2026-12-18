@@ -2,6 +2,7 @@
 
 /* The look: readable without color, in both themes. */
 const { test, expect } = require('@playwright/test');
+const { settled, contrast } = require('../helpers/page.js');
 
 test('digits and symbols differ from letters by more than color', async ({ page }, testInfo) => {
   await page.goto(testInfo.project.metadata.url);
@@ -85,37 +86,55 @@ for (const scheme of ['light', 'dark']) {
   });
 }
 
+/* Settings that give each meter level; bits in brackets. */
+const LEVELS = [
+  ['none', { digits: false, lower: false }, null], // no type chosen: no password
+  [0, { digits: true, lower: false }, '8'], // 26.6 bits, Very weak
+  [1, { digits: false, lower: true }, '8'], // 37.6, Weak
+  [2, { digits: false, lower: true }, '10'], // 47.0, Fair
+  [3, { digits: false, lower: true }, '14'], // 65.8, Good
+  [4, { digits: false, lower: true }, '18'], // 84.6, Strong
+  [5, { digits: false, lower: true }, '22'] // 103.4, Excellent
+];
+
 for (const scheme of ['light', 'dark']) {
-  test(`the strength meter is gray segments that follow the level, ${scheme} theme`, async ({ page }, testInfo) => {
+  test(`the strength meter: gray segments that follow every level, and stand out from the panel, ${scheme} theme`, async ({ page }, testInfo) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto(testInfo.project.metadata.url);
-    for (const length of ['8', '20']) {
-      await page.locator('#lengthNum').fill(length);
+    for (const id of ['upper', 'symbols']) await page.locator('#' + id).uncheck();
+    for (const [level, types, length] of LEVELS) {
+      for (const [id, on] of Object.entries(types)) await page.locator('#' + id).setChecked(on);
+      if (length) await page.locator('#lengthNum').fill(length);
+      // The segments fade between colors: read them only once that is over.
+      await settled(page);
       const state = await page.evaluate(() => {
         const segments = [...document.querySelectorAll('#meter span')];
-        const colors = segments.map((s) => getComputedStyle(s).backgroundColor);
         return {
-          level: Number(document.querySelector('.strength').dataset.level),
-          on: segments.filter((s) => s.classList.contains('on')).length,
-          total: segments.length,
-          onColor: colors[0],
-          offColor: colors[colors.length - 1],
+          level: document.querySelector('.strength').dataset.level,
+          colors: segments.map((s) => getComputedStyle(s).backgroundColor),
+          on: segments.map((s) => s.classList.contains('on')),
           panel: getComputedStyle(document.querySelector('.result')).backgroundColor
         };
       });
-      expect(state.total).toBe(6);
-      expect(state.on).toBe(state.level + 1);
-      for (const c of [state.onColor, state.offColor]) {
+      const what = `level ${level}`;
+      expect(state.level, what).toBe(String(level));
+      expect(state.colors, what).toHaveLength(6);
+      const filled = level === 'none' ? 0 : level + 1;
+      expect(state.on, what).toEqual(state.on.map((_, i) => i < filled));
+      for (const c of state.colors) {
         const [r, g, b] = c.match(/\d+/g).map(Number);
-        expect(r === g && g === b, `${c} is gray`).toBe(true);
+        expect(r === g && g === b, `${what}: ${c} is gray`).toBe(true);
       }
-      // A filled segment stands out from the panel at 3:1 at least (non-text contrast).
-      const lum = (c) => c.match(/\d+/g).slice(0, 3).map(Number).map((v) => {
-        v /= 255;
-        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-      }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-      const [hi, lo] = [lum(state.onColor), lum(state.panel)].sort((x, y) => y - x);
-      expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(3);
+      const onColors = new Set(state.colors.filter((_, i) => state.on[i]));
+      const offColors = new Set(state.colors.filter((_, i) => !state.on[i]));
+      expect(onColors.size, what).toBeLessThanOrEqual(1);
+      expect(offColors.size, what).toBeLessThanOrEqual(1);
+      // Filled segments meet the 3:1 rule for graphics, with margin: against the panel, and
+      // against empty ones, so the level can be seen without the word.
+      for (const on of onColors) {
+        expect(contrast(on, state.panel), `${what}: filled vs panel`).toBeGreaterThanOrEqual(3.2);
+        for (const off of offColors) expect(contrast(on, off), `${what}: filled vs empty`).toBeGreaterThanOrEqual(3.2);
+      }
     }
   });
 }
