@@ -18,7 +18,7 @@ const App = (function () {
   const el = {
     modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
     output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
-    strength: document.querySelector('.strength'), meterFill: $('meterFill'), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
+    strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'),
@@ -72,7 +72,7 @@ const App = (function () {
     el.strength.dataset.level = String(strength.level);
     el.strengthLabel.textContent = strength.label;
     el.bits.textContent = strength.bitsText;
-    el.meterFill.style.width = strength.meterPercent + '%';
+    el.meterSegments.forEach((seg, i) => seg.classList.toggle('on', i <= strength.level));
     el.crack.textContent = strength.crackText;
   }
 
@@ -110,10 +110,10 @@ const App = (function () {
     el.outputText.textContent = text;
     el.copy.disabled = true;
     el.generate.disabled = true;
-    el.strength.dataset.level = '0';
+    el.strength.dataset.level = 'none';
     el.strengthLabel.textContent = '—';
     el.bits.textContent = '';
-    el.meterFill.style.width = '0';
+    el.meterSegments.forEach((seg) => seg.classList.remove('on'));
     el.crack.textContent = '';
   }
 

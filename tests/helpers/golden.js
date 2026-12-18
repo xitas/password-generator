@@ -76,7 +76,7 @@ function runCombosInPage(list) {
       label: $('strengthLabel').textContent,
       bits: $('bits').textContent,
       crack: $('crack').textContent,
-      meter: $('meterFill').style.width,
+      segments: document.querySelectorAll('#meter span.on').length,
       note: $('optsNote').hidden ? null : $('optsNote').textContent,
       copyDisabled: $('copy').disabled,
       generateDisabled: $('generate').disabled,

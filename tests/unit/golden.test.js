@@ -41,6 +41,6 @@ test('every recorded combination is reproduced by the modules', () => {
     assert.equal(strength.label, expected.label, what);
     assert.equal(strength.bitsText, expected.bits, what);
     assert.equal(strength.crackText, expected.crack, what);
-    assert.ok(Math.abs(strength.meterPercent - parseFloat(expected.meter)) < 0.0005, what);
+    assert.equal(expected.segments, strength.level + 1, what);
   });
 });

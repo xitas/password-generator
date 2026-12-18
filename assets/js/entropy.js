@@ -3,7 +3,7 @@
  *
  *   Entropy.passwordBits(length, pools)
  *   Entropy.passphraseBits(wordCount, listSize, withNumber)
- *   Entropy.describe(bits) -> { level, label, bitsText, meterPercent, crackText }
+ *   Entropy.describe(bits) -> { level, label, bitsText, crackText }
  */
 const Entropy = (function () {
   'use strict';
@@ -58,7 +58,6 @@ const Entropy = (function () {
       level: lvl,
       label: LEVELS[lvl].label,
       bitsText: Math.round(bits) + ' bits of entropy',
-      meterPercent: Math.min(bits / 128, 1) * 100,
       crackText: 'Time to crack: about ' + describeTime(bits) + ', at 10 billion guesses per second.'
     };
   }

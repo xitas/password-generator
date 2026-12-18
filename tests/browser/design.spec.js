@@ -84,3 +84,38 @@ for (const scheme of ['light', 'dark']) {
     expect(result.failures).toEqual([]);
   });
 }
+
+for (const scheme of ['light', 'dark']) {
+  test(`the strength meter is gray segments that follow the level, ${scheme} theme`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(testInfo.project.metadata.url);
+    for (const length of ['8', '20']) {
+      await page.locator('#lengthNum').fill(length);
+      const state = await page.evaluate(() => {
+        const segments = [...document.querySelectorAll('#meter span')];
+        const colors = segments.map((s) => getComputedStyle(s).backgroundColor);
+        return {
+          level: Number(document.querySelector('.strength').dataset.level),
+          on: segments.filter((s) => s.classList.contains('on')).length,
+          total: segments.length,
+          onColor: colors[0],
+          offColor: colors[colors.length - 1],
+          panel: getComputedStyle(document.querySelector('.result')).backgroundColor
+        };
+      });
+      expect(state.total).toBe(6);
+      expect(state.on).toBe(state.level + 1);
+      for (const c of [state.onColor, state.offColor]) {
+        const [r, g, b] = c.match(/\d+/g).map(Number);
+        expect(r === g && g === b, `${c} is gray`).toBe(true);
+      }
+      // A filled segment stands out from the panel at 3:1 at least (non-text contrast).
+      const lum = (c) => c.match(/\d+/g).slice(0, 3).map(Number).map((v) => {
+        v /= 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const [hi, lo] = [lum(state.onColor), lum(state.panel)].sort((x, y) => y - x);
+      expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(3);
+    }
+  });
+}

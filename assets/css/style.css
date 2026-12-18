@@ -127,15 +127,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, .output:focus-v
 .copy-note { font-size: 12px; color: var(--muted); min-width: 0; }
 
 .strength { display: flex; flex-direction: column; gap: 6px; }
-.meter { height: 8px; background: var(--meter-off); border-radius: 99px; overflow: hidden; }
-.meter span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--meter-on);
-  border-radius: 99px;
-  transition: width 0.25s ease;
-}
+/* Segmented gray bar: no red, yellow or green, the level word carries the meaning. */
+.meter { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: 8px; }
+.meter span { background: var(--meter-off); border-radius: 2px; transition: background-color 0.2s ease; }
+.meter span.on { background: var(--meter-on); }
 .strength-text { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .strength-text strong { color: var(--fg); }
 .strength-text span { font-family: var(--font-code); font-size: 12px; color: var(--muted); }

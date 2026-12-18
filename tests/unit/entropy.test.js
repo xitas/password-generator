@@ -51,13 +51,6 @@ test('every level boundary: label, bits text and time to crack, under and at it'
   }
 });
 
-test('meter width: bits / 128, at most 100 %', () => {
-  assert.equal(Entropy.describe(0).meterPercent, 0);
-  assert.equal(Entropy.describe(64).meterPercent, 50);
-  assert.equal(Entropy.describe(128).meterPercent, 100);
-  assert.equal(Entropy.describe(400).meterPercent, 100);
-});
-
 test('time to crack in every unit, away from the unit edges', () => {
   const cases = [
     [0.5, 'less than a second'],

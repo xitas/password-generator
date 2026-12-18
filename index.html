@@ -39,7 +39,8 @@
       </div>
 
       <div class="strength">
-        <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+        <!-- One segment per level, filled up to the current one; the level word says the same. -->
+        <div class="meter" id="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <p class="strength-text">
           <strong id="strengthLabel">Strong</strong>
           <span id="bits"></span>
