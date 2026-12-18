@@ -3,7 +3,7 @@
  *
  *   Entropy.passwordBits(length, pools)
  *   Entropy.passphraseBits(wordCount, listSize, withNumber)
- *   Entropy.describe(bits) -> { level, label, bitsText, meterPercent, crackText }
+ *   Entropy.describe(bits) -> { level, label, bitsText, crackText }
  */
 const Entropy = (function () {
   'use strict';
@@ -19,10 +19,30 @@ const Entropy = (function () {
     { max: Infinity, label: 'Excellent' }
   ];
 
-  /* length × log2(number of different characters); 0 when only one character is possible. */
+  /* log2 of a BigInt, accurate to about 1e-15 relative. */
+  function log2Big(n) {
+    const bits = n.toString(2).length;
+    if (bits <= 52) return Math.log2(Number(n));
+    return Math.log2(Number(n >> BigInt(bits - 52))) + (bits - 52);
+  }
+
+  /*
+   * Exact: log2 of the number of passwords of this length that use every pool, which
+   * Password.make picks from uniformly. Counted by inclusion-exclusion: all strings, minus
+   * those missing one pool, plus those missing two, and so on. Pools must not share characters.
+   */
   function passwordBits(length, pools) {
-    const size = new Set([].concat(...pools)).size;
-    return size > 1 ? length * Math.log2(size) : 0;
+    const sizes = pools.map((p) => p.length);
+    const total = sizes.reduce((a, b) => a + b, 0);
+    if (total === 0) return 0;
+    let count = 0n;
+    for (let subset = 0; subset < 1 << sizes.length; subset++) {
+      let left = total;
+      let sign = 1n;
+      sizes.forEach((s, i) => { if (subset & (1 << i)) { left -= s; sign = -sign; } });
+      count += sign * BigInt(left) ** BigInt(length);
+    }
+    return count > 0n ? log2Big(count) : 0;
   }
 
   /* words × log2(list size), plus log2(100) for the number. */
@@ -36,30 +56,55 @@ const Entropy = (function () {
     return LEVELS.findIndex((l) => bits < l.max);
   }
 
+  /* "1 minute", "2 minutes". */
+  function count(n, one, many) {
+    return n + ' ' + (n === 1 ? one : many);
+  }
+
+  const YEAR = 31557600; // 365.25 days
+  const UNITS = [
+    { size: 1, one: 'second', many: 'seconds' },
+    { size: 60, one: 'minute', many: 'minutes' },
+    { size: 3600, one: 'hour', many: 'hours' },
+    { size: 86400, one: 'day', many: 'days' },
+    { size: YEAR, one: 'year', many: 'years' },
+    { size: 1e3 * YEAR, one: 'thousand years', many: 'thousand years' },
+    { size: 1e6 * YEAR, one: 'million years', many: 'million years' },
+    { size: 1e9 * YEAR, one: 'billion years', many: 'billion years' }
+  ];
+  const TRILLION_YEARS = 1e12 * YEAR;
+
+  /*
+   * Rounded in the largest unit that fits. A value that rounds up to a whole next unit is
+   * said in that unit: 59.7 seconds is "1 minute", never "60 seconds"; 364.8 days is "1 year".
+   */
   function describeTime(bits) {
     const seconds = Math.pow(2, bits - 1) / GUESSES_PER_SECOND; // on average half the space is searched
     if (seconds < 1) return 'less than a second';
-    if (seconds < 60) return Math.round(seconds) + ' seconds';
-    if (seconds < 3600) return Math.round(seconds / 60) + ' minutes';
-    if (seconds < 86400) return Math.round(seconds / 3600) + ' hours';
-    const years = seconds / 31557600;
-    if (years < 1) return Math.round(seconds / 86400) + ' days';
-    if (years < 1000) return Math.round(years).toLocaleString() + ' years';
-    if (years < 1e6) return Math.round(years / 1e3).toLocaleString() + ' thousand years';
-    if (years < 1e9) return Math.round(years / 1e6).toLocaleString() + ' million years';
-    if (years < 1e12) return Math.round(years / 1e9).toLocaleString() + ' billion years';
-    return 'trillions of years or more';
+    let i = UNITS.length - 1;
+    while (i > 0 && seconds < UNITS[i].size) i--;
+    let n = Math.round(seconds / UNITS[i].size);
+    const next = i + 1 < UNITS.length ? UNITS[i + 1].size : TRILLION_YEARS;
+    if (n >= Math.floor(next / UNITS[i].size)) {
+      if (i + 1 === UNITS.length) return 'trillions of years or more';
+      i++;
+      n = 1;
+    }
+    return count(n, UNITS[i].one, UNITS[i].many);
   }
 
   /* Everything the strength meter shows for a number of bits. */
   function describe(bits) {
-    const lvl = level(bits);
+    // The level comes from the same rounded number that is shown, so they always agree:
+    // 59.54 bits shows as 60 and is Good, like 60.
+    const lvl = level(Math.round(bits));
+    const time = describeTime(bits);
     return {
       level: lvl,
       label: LEVELS[lvl].label,
-      bitsText: Math.round(bits) + ' bits of entropy',
-      meterPercent: Math.min(bits / 128, 1) * 100,
-      crackText: 'Time to crack: about ' + describeTime(bits) + ', at 10 billion guesses per second.'
+      bitsText: count(Math.round(bits), 'bit', 'bits') + ' of entropy',
+      // "about" only before an amount: not before "less than a second" or "trillions of years or more".
+      crackText: 'Time to crack: ' + (/^\d/.test(time) ? 'about ' : '') + time + ', at 10 billion guesses per second.'
     };
   }
 

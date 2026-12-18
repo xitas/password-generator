@@ -5,7 +5,7 @@
  * (test:slow, secure source) and the power tests (biased generators that must fail).
  * Each check throws when a chi-square statistic is over its limit (see stats.js).
  */
-const { chiSquareUniform, chiSquareHomogeneity, assertFair } = require('./stats.js');
+const { ALPHA, chiSquare, chiSquareUniform, assertFair } = require('./stats.js');
 
 /* rng.int(max) gives every value equally often. Large ranges are grouped into 1000 equal bins. */
 function checkInt(rng, max, n) {
@@ -13,19 +13,6 @@ function checkInt(rng, max, n) {
   const counts = new Array(bins).fill(0);
   for (let i = 0; i < n; i++) counts[Math.floor(rng.int(max) * bins / max)]++;
   assertFair(chiSquareUniform(counts), `int(${max})`);
-}
-
-/* shuffle(array) gives every order of `size` items equally often. */
-function checkShuffle(shuffle, size, n) {
-  const index = new Map();
-  for (let i = 0; i < n; i++) {
-    const key = shuffle(Array.from({ length: size }, (_, k) => k)).join(',');
-    index.set(key, (index.get(key) || 0) + 1);
-  }
-  let orders = 1;
-  for (let k = 2; k <= size; k++) orders *= k;
-  if (index.size !== orders) throw new Error(`shuffle of ${size}: ${index.size} of ${orders} orders seen`);
-  assertFair(chiSquareUniform(Array.from(index.values())), `shuffle of ${size}`);
 }
 
 /* Counts, for passwords from make(), how often each character appears at each position. */
@@ -42,29 +29,93 @@ function countPositions(make, length, n) {
   return counts;
 }
 
+/* Number of strings of the given length over the pools that use every pool (inclusion-exclusion). */
+function countValid(sizes, length) {
+  const total = sizes.reduce((a, b) => a + b, 0);
+  let count = 0n;
+  for (let subset = 0; subset < 1 << sizes.length; subset++) {
+    let left = total;
+    let sign = 1n;
+    sizes.forEach((s, i) => { if (subset & (1 << i)) { left -= s; sign = -sign; } });
+    count += sign * BigInt(left) ** BigInt(length);
+  }
+  return count;
+}
+
 /*
- * Passwords from make() use the characters of `pools`:
- * - within each pool, every character is equally likely at every position;
- * - the share of each pool is the same at every position (the shuffle leaves no trace).
- * With one pool, or pools of equal size, that means every character is equally likely at every
- * position. With pools of different sizes it does not: one character of each type is always
- * included, so characters of small types are more likely than those of large ones.
+ * If every valid password (one that uses every pool) is equally likely, the chance that a given
+ * position holds a given character c of pool i is N_i / N, where N counts valid passwords and
+ * N_i counts the ways to fill the other positions so that every pool but i is used.
+ * Returns that chance for one character of each pool. With one pool, or very long passwords,
+ * it is 1 / (all characters); with pools of different sizes, characters of small pools are
+ * a little more likely, because passwords that miss a small pool are the ones thrown away.
+ */
+function cellProbabilities(pools, length) {
+  const sizes = pools.map((p) => p.length);
+  const valid = countValid(sizes, length);
+  return sizes.map((_, i) => {
+    const others = sizes.filter((__, j) => j !== i);
+    const rest = sizes[i] + others.reduce((a, b) => a + b, 0);
+    // Fill length - 1 positions from all characters, using every pool other than i.
+    let count = 0n;
+    for (let subset = 0; subset < 1 << others.length; subset++) {
+      let left = rest;
+      let sign = 1n;
+      others.forEach((s, j) => { if (subset & (1 << j)) { left -= s; sign = -sign; } });
+      count += sign * BigInt(left) ** BigInt(length - 1);
+    }
+    return Number((count * 10n ** 18n) / valid) / 1e18;
+  });
+}
+
+/*
+ * Passwords from make() are uniform over all valid passwords, seen position by position:
+ * at every position, each character comes up as often as cellProbabilities predicts.
+ * One chi-square test per position (each password gives one sample per position); the
+ * false-alarm rate 1e-6 is shared out between the positions.
  */
 function checkPositions(make, pools, length, n, what) {
   const counts = countPositions(make, length, n);
-  const distinct = new Set(pools.flat());
+  const chars = pools.flat();
+  const known = new Set(chars);
   for (const ch of counts.keys()) {
-    if (!distinct.has(ch)) throw new Error(`${what}: unexpected character ${ch}`);
+    if (!known.has(ch)) throw new Error(`${what}: unexpected character ${ch}`);
   }
+  const perPool = cellProbabilities(pools, length);
+  const probabilities = pools.flatMap((pool, i) => pool.map(() => perPool[i]));
   const zeros = new Array(length).fill(0);
-  pools.forEach((pool, p) => {
-    const cells = [...new Set(pool)].flatMap((ch) => counts.get(ch) || zeros);
-    assertFair(chiSquareUniform(cells), `${what}: characters of pool ${p} by position`);
-  });
-  if (pools.length > 1) {
-    const table = zeros.map((_, pos) => pools.map((pool) => [...new Set(pool)].reduce((a, ch) => a + (counts.get(ch) || zeros)[pos], 0)));
-    assertFair(chiSquareHomogeneity(table), `${what}: share of each pool by position`);
+  for (let pos = 0; pos < length; pos++) {
+    const cells = chars.map((ch) => (counts.get(ch) || zeros)[pos]);
+    assertFair(chiSquare(cells, probabilities, ALPHA / length), `${what}: characters at position ${pos + 1}`);
   }
+}
+
+/*
+ * Whole passwords: make() gives every valid password equally often. Only for small
+ * alphabets, where every valid password can be listed.
+ */
+function checkWholePasswords(make, pools, length, n, what) {
+  const chars = pools.flat();
+  const poolOf = new Map();
+  pools.forEach((pool, i) => pool.forEach((c) => poolOf.set(c, i)));
+  const valid = [];
+  const build = (prefix) => {
+    if (prefix.length === length) {
+      if (new Set(prefix.map((c) => poolOf.get(c))).size === pools.length) valid.push(prefix.join(''));
+      return;
+    }
+    for (const c of chars) build(prefix.concat(c));
+  };
+  build([]);
+  if (BigInt(valid.length) !== countValid(pools.map((p) => p.length), length)) throw new Error('count mismatch');
+  const index = new Map(valid.map((v, i) => [v, i]));
+  const counts = new Array(valid.length).fill(0);
+  for (let i = 0; i < n; i++) {
+    const pw = make();
+    if (!index.has(pw)) throw new Error(`${what}: ${pw} is not a valid password`);
+    counts[index.get(pw)]++;
+  }
+  assertFair(chiSquareUniform(counts), `${what}: ${valid.length} passwords`);
 }
 
 /* pick() returns one word of `words`; every word must come up equally often. */
@@ -80,4 +131,4 @@ function checkWords(pick, words, n) {
   assertFair(chiSquareUniform(counts), `words (${distinct.length})`);
 }
 
-module.exports = { checkInt, checkShuffle, checkPositions, checkWords, countPositions };
+module.exports = { checkInt, checkPositions, checkWholePasswords, checkWords, countPositions, countValid, cellProbabilities };

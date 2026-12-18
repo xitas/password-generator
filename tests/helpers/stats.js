@@ -7,7 +7,7 @@
  * The limit is the exact chi-square critical value for that rate, so a fair generator
  * fails one check in a million runs. A whole test:slow run has a few dozen checks, so it
  * fails by chance about once in 30,000 runs. Sample sizes are chosen so the biases we care
- * about (modulo bias, a duplicated character or word, a broken shuffle) push the statistic
+ * about (modulo bias, a duplicated character or word, the old password method) push the statistic
  * far past the limit; tests/slow/power.test.js proves that for each check.
  * Quick samples in npm test use the fixed sequence, so they give the same result every run.
  */
@@ -81,7 +81,7 @@ function chiSquareCritical(df, alpha = ALPHA) {
 }
 
 /* Chi-square goodness of fit of counts against probabilities (uniform when left out). */
-function chiSquare(counts, probabilities) {
+function chiSquare(counts, probabilities, alpha = ALPHA) {
   const total = counts.reduce((a, b) => a + b, 0);
   let chi = 0;
   counts.forEach((c, i) => {
@@ -89,7 +89,7 @@ function chiSquare(counts, probabilities) {
     chi += (c - expected) ** 2 / expected;
   });
   const df = counts.length - 1;
-  return { chi, df, limit: chiSquareCritical(df) };
+  return { chi, df, limit: chiSquareCritical(df, alpha) };
 }
 
 const chiSquareUniform = (counts) => chiSquare(counts);

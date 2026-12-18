@@ -66,16 +66,19 @@ function runCombosInPage(list) {
 
   function read() {
     let saved = null;
-    try { saved = localStorage.getItem('password-generator'); } catch (e) { saved = 'unavailable'; }
+    try { saved = localStorage.getItem('password-generator.settings') ?? localStorage.getItem('password-generator'); } catch (e) { saved = 'unavailable'; }
     return {
+      // The password as read out: #outputText when the page has it, else the box's text.
+      text: ($('outputText') || $('output')).textContent,
       outputHTML: $('output').innerHTML,
       outputLabel: $('output').getAttribute('aria-label'),
       level: document.querySelector('.strength').dataset.level,
       label: $('strengthLabel').textContent,
       bits: $('bits').textContent,
       crack: $('crack').textContent,
-      meter: $('meterFill').style.width,
+      segments: document.querySelectorAll('#meter span.on').length,
       note: $('optsNote').hidden ? null : $('optsNote').textContent,
+      symbolsNote: !$('symbolsNote') || $('symbolsNote').hidden ? null : $('symbolsNote').textContent,
       copyDisabled: $('copy').disabled,
       generateDisabled: $('generate').disabled,
       lengthOut: $('lengthOut').textContent,
@@ -135,9 +138,10 @@ function readExtrasInPage() {
   window.__sequence.reset(999);
   $('generate').click();
   $('toggle').click();
-  out.hidden = { text: $('output').textContent, button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed') };
+  const plain = () => ($('outputText') || $('output')).textContent;
+  out.hidden = { text: plain(), shown: $('output').textContent.replace(plain(), ''), button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed') };
   $('modePassphrase').click();
-  out.hiddenPassphrase = { text: $('output').textContent, label: $('output').getAttribute('aria-label') };
+  out.hiddenPassphrase = { text: plain(), label: $('output').getAttribute('aria-label') };
   $('toggle').click();
   out.shown = { button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed'), html: $('output').innerHTML };
   return out;

@@ -17,13 +17,7 @@ test('every settings combination gives the recorded output', async ({ page }, te
   const results = await page.evaluate(runCombosInPage, inputs);
   expect(results.length).toBe(inputs.length);
   golden.combos.forEach((c, i) => {
-    const what = `combo ${i}: ${JSON.stringify(c.input)}`;
-    // Browsers round the inline width style differently in the last digit, so compare it as a number.
-    const { meter, ...rest } = results[i];
-    const { meter: expectedMeter, ...expectedRest } = c.expected;
-    expect(rest, what).toEqual(expectedRest);
-    expect(meter.replace(/[\d.]+/, ''), what).toBe(expectedMeter.replace(/[\d.]+/, ''));
-    expect(parseFloat(meter), what).toBeCloseTo(parseFloat(expectedMeter), 3);
+    expect(results[i], `combo ${i}: ${JSON.stringify(c.input)}`).toEqual(c.expected);
   });
 });
 

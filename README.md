@@ -9,12 +9,13 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - **Two modes:** random passwords and word-based passphrases
 - **Password options:** length from 8 to 64, uppercase, lowercase, numbers and symbols, a custom symbol list, and an option to leave out look-alike characters (`I`, `l`, `1`, `O`, `0`)
 - **Passphrase options:** 3 to 10 words, choice of separator, capitalized words and an optional number
-- **Strength meter** with estimated entropy in bits and an estimated time to crack
-- **Color-coded output:** letters, numbers and symbols are easy to tell apart
-- **Copy** with one click, and **Hide** the result when someone is looking over your shoulder
-- Every selected character type is guaranteed to appear in the password
+- **Exact strength:** entropy in bits, a level word with a segmented meter, and an estimated time to crack
+- **Readable output:** digits are bold and, in passwords, symbols are underlined, so they stand out without relying on color; screen readers get the password as plain text
+- **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
+- Every selected character type appears in the password, and every such password is equally likely
 - Remembers your settings (never the passwords)
-- **Light and dark** themes that follow your system setting
+- **System, light and dark** themes in soft grays, chosen with three icon buttons (monitor, sun, moon)
+- Works offline: nothing is loaded from or sent to any other site
 
 ## Project structure
 
@@ -24,7 +25,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 ├── assets/
 │   ├── css/style.css           # Styles
 │   └── js/                     # Plain scripts, loaded in this order, one global each
-│       ├── random.js           # Random: uniform random integers and shuffles
+│       ├── random.js           # Random: uniform random integers
 │       ├── charsets.js         # Charsets: character sets and look-alike filtering
 │       ├── password.js         # Password: random passwords from character pools
 │       ├── passphrase.js       # Passphrase: random words joined by a separator
@@ -61,7 +62,7 @@ npm run test:chromium   # Chromium only
 ```
 
 - **Unit tests** (`tests/unit/`) use a fixed random sequence, so every result is exact and repeatable.
-- **Statistical tests** (`tests/slow/`) check that characters, words, numbers and shuffles are uniform, using the browser-grade random source. Each check has a fixed false-alarm rate of one in a million, and `tests/slow/power.test.js` shows that the same checks catch real bias. `npm test` runs a small sample of each.
+- **Statistical tests** (`tests/slow/`) check that numbers, characters, words and whole passwords are uniform, using the browser-grade random source. Each check has a fixed false-alarm rate of one in a million, and `tests/slow/power.test.js` shows that the same checks catch real bias. `npm test` runs a small sample of each.
 - **Known bugs** are recorded as tests that fail because of the bug: todo tests in `tests/unit/known-bugs.test.js`, and expected failures in `tests/browser/known-bugs.spec.js`. They don't fail the run. To see the browser ones fail, run `KNOWN_BUGS=show npm run test:browser`.
 - A failed browser test leaves a trace and a screenshot in `test-results/`. Open a trace with `npx playwright show-trace <file>`.
 
@@ -105,15 +106,16 @@ Then visit `http://localhost:8000`.
 
 - Random numbers come from `crypto.getRandomValues`, the browser's secure random number generator. `Math.random` is never used.
 - Picking a character or word uses rejection sampling, so every option is equally likely and there is no modulo bias.
-- A password takes one character from each chosen type, fills the rest from all chosen types, and then shuffles the result with a Fisher-Yates shuffle.
-- Entropy is `length × log2(number of possible characters)` for passwords, and `words × log2(word list size)` for passphrases, plus about 6.6 bits when a number is added.
+- A password draws every character from all chosen types together. If a chosen type is missing, it is thrown away and drawn again, so every password that has every chosen type is equally likely. A custom symbol that is also a chosen letter or digit counts once.
+- Password entropy is exact: `log2` of the number of passwords that have every chosen type, counted by inclusion-exclusion. Passphrase entropy is `words × log2(word list size)`, plus about 6.6 bits when a number is added.
 - Time to crack assumes an attacker making 10 billion guesses per second and finding the password after searching half of all possibilities. It is a rough guide, not a guarantee.
+- A Content-Security-Policy forbids the page to fetch, post or embed anything, and no referrer is sent.
 
 ## Notes
 
 - The passphrase word list has a few hundred words (about 9 bits per word), so a passphrase needs more words than you might expect. Use 6 or more for important accounts.
-- Because every chosen type must appear, the real entropy is very slightly lower than the estimate shown.
-- Passwords are only kept in memory while the page is open. Only your settings are saved in `localStorage`.
+- Passwords are only kept in memory while the page is open. Only your settings and theme are saved in `localStorage`, under `password-generator.settings` and `password-generator.theme`.
+- **Clearing the clipboard** is off by default. It works only where the browser lets the page check that the clipboard still holds the password, so nothing you copied since is lost. When you turn it on in Chrome, Edge or another Chromium browser, the browser asks you to let the page read the clipboard; if you say no, the option turns itself off. In Firefox and Safari the page can't check, so the option stays off. Copying never asks for permission.
 - If **Copy** is blocked when the page is opened as a local file, the page selects the text so you can press `Ctrl/Cmd + C`.
 
 ## Deploy with GitHub Pages

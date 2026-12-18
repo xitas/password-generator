@@ -21,7 +21,7 @@ const ORDER = [
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('index.html loads every script in order, deferred, as a classic script', () => {
-  const tags = read('index.html').match(/<script\b[^>]*>/g);
+  const tags = read('index.html').match(/<script\b[^>]+>/g); // <script> alone is the inline theme script
   assert.deepEqual(tags, ORDER.map(([file]) => `<script src="${file}" defer></script>`.replace('</script>', '')));
 });
 
@@ -44,4 +44,22 @@ test('pure scripts end with a guarded module.exports, and run in order without a
 
 test('app.js parses', () => {
   assert.doesNotThrow(() => new vm.Script(read('assets/js/app.js'), { filename: 'app.js' }));
+});
+
+test('the one inline script sets the theme in <head>, before the stylesheet, and adds no global', () => {
+  const html = read('index.html');
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(inline.length, 1);
+  const head = html.slice(0, html.indexOf('</head>'));
+  assert.ok(head.includes(inline[0][0]), 'in <head>');
+  assert.ok(head.indexOf(inline[0][0]) < head.indexOf('assets/css/style.css'), 'before the stylesheet');
+  const code = inline[0][1].trim().replace(/^\/\*[\s\S]*?\*\/\s*/, '');
+  assert.match(code, /^\(function \(\) \{[\s\S]*\}\)\(\);$/, 'wrapped in a function, so nothing leaks');
+  assert.ok(code.includes("'password-generator.theme'"));
+});
+
+test('the result box has a role, so its label is read out', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
+  const tag = html.match(/<[a-z]+[^>]*\bid="output"[^>]*>/)[0];
+  assert.match(tag, /\brole="[a-z]+"|^<(output|textarea|input)\b/, tag);
 });

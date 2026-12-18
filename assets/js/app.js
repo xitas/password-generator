@@ -17,12 +17,13 @@ const App = (function () {
   const $ = (id) => document.getElementById(id);
   const el = {
     modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
-    output: $('output'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
-    strength: document.querySelector('.strength'), meterFill: $('meterFill'), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
+    output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
+    strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
-    upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'),
-    words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote')
+    upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
+    words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote'),
+    clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
   let mode = 'password';
@@ -53,8 +54,8 @@ const App = (function () {
     return Charsets.symbolPool(el.symbolChars.value);
   }
 
-  function buildPools() {
-    return Charsets.buildPools({
+  function analyzePools() {
+    return Charsets.analyze({
       upper: el.upper.checked, lower: el.lower.checked, digits: el.digits.checked, symbols: el.symbols.checked,
       symbolChars: el.symbolChars.value, ambiguous: el.ambiguous.checked
     });
@@ -72,43 +73,49 @@ const App = (function () {
     el.strength.dataset.level = String(strength.level);
     el.strengthLabel.textContent = strength.label;
     el.bits.textContent = strength.bitsText;
-    el.meterFill.style.width = strength.meterPercent + '%';
+    el.meterSegments.forEach((seg, i) => seg.classList.toggle('on', i <= strength.level));
     el.crack.textContent = strength.crackText;
   }
 
   /* ---------- Rendering ---------- */
+  /* Sighted users see digits in bold and, in passwords, symbols underlined (a passphrase's
+     separators stay plain); screen readers get plain text. */
   function renderOutput() {
-    el.output.textContent = '';
+    el.outputShown.textContent = '';
+    el.outputText.textContent = '';
     if (!current) return;
     if (hidden) {
-      el.output.textContent = '•'.repeat(Array.from(current).length);
+      el.outputShown.textContent = '•'.repeat(Array.from(current).length);
+      el.outputText.textContent = 'Hidden';
       return;
     }
     Array.from(current).forEach((ch) => {
-      if (/[A-Za-z]/.test(ch)) {
-        el.output.appendChild(document.createTextNode(ch));
+      if (/[A-Za-z]/.test(ch) || (mode === 'passphrase' && !/[0-9]/.test(ch))) {
+        el.outputShown.appendChild(document.createTextNode(ch));
       } else {
         const span = document.createElement('span');
         span.className = /[0-9]/.test(ch) ? 'd' : 's';
         span.textContent = ch;
-        el.output.appendChild(span);
+        el.outputShown.appendChild(span);
       }
     });
+    el.outputText.textContent = current;
   }
 
   function showPlaceholder(text) {
     current = '';
-    el.output.innerHTML = '';
+    el.outputShown.textContent = '';
     const p = document.createElement('span');
     p.className = 'ph';
     p.textContent = text;
-    el.output.appendChild(p);
+    el.outputShown.appendChild(p);
+    el.outputText.textContent = text;
     el.copy.disabled = true;
     el.generate.disabled = true;
-    el.strength.dataset.level = '0';
+    el.strength.dataset.level = 'none';
     el.strengthLabel.textContent = '—';
     el.bits.textContent = '';
-    el.meterFill.style.width = '0';
+    el.meterSegments.forEach((seg) => seg.classList.remove('on'));
     el.crack.textContent = '';
   }
 
@@ -119,10 +126,16 @@ const App = (function () {
 
     if (mode === 'password') {
       el.lengthOut.textContent = el.length.value;
-      const pools = buildPools();
+      const { pools, repeated, onlyLookalikes } = analyzePools();
+      el.symbolsNote.hidden = repeated.length === 0;
+      el.symbolsNote.textContent = repeated.length === 0 ? '' :
+        `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
 
       if (el.symbols.checked && symbolPool().length === 0) {
         el.optsNote.textContent = 'Enter at least one symbol, or turn Symbols off.';
+        el.optsNote.hidden = false;
+      } else if (onlyLookalikes) {
+        el.optsNote.textContent = 'All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.';
         el.optsNote.hidden = false;
       }
       if (pools.length === 0) {
@@ -149,6 +162,7 @@ const App = (function () {
     el.modePassphrase.setAttribute('aria-pressed', String(next === 'passphrase'));
     el.passwordOpts.hidden = next !== 'password';
     el.passphraseOpts.hidden = next !== 'passphrase';
+    el.legendSymbols.hidden = next !== 'password';
     el.output.setAttribute('aria-label', next === 'password' ? 'Generated password' : 'Generated passphrase');
     generate();
     saveSettings();
@@ -181,6 +195,8 @@ const App = (function () {
     saveSettings();
   });
 
+  el.clearClip.addEventListener('change', saveSettings);
+
   ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
@@ -193,17 +209,142 @@ const App = (function () {
     renderOutput();
   });
 
+  /* ---------- Clearing the clipboard ----------
+     An option, off by default. Turning it on asks the browser, right then, to let the page read
+     the clipboard; refused or impossible (Firefox, Safari), the option goes back off with a note.
+     Copy itself never asks. The clipboard is cleared 30 s after copying only if it still holds
+     the copied password, so nothing the user copied since is lost. */
+  const CLEAR_AFTER = 30; // seconds
+  let watch = null; // { value, endsAt, ticker }: the copy being watched, kept in memory only
+
+  function clipMessage(text) {
+    el.clipNote.textContent = text;
+    el.clipCountdown.textContent = '';
+  }
+
+  function stopWatching() {
+    if (watch) clearInterval(watch.ticker);
+    watch = null;
+    el.clipCountdown.textContent = '';
+  }
+
+  /* The clipboard-read permission, without asking: granted, prompt, denied, or unsupported
+     where the browser has no such permission (Firefox, Safari). */
+  async function clipboardPermission() {
+    if (!navigator.clipboard || !navigator.clipboard.readText || !navigator.permissions) return 'unsupported';
+    try {
+      return (await navigator.permissions.query({ name: 'clipboard-read' })).state;
+    } catch (e) {
+      return 'unsupported';
+    }
+  }
+
+  function turnClearingOff(note) {
+    el.clearClip.checked = false;
+    saveSettings();
+    clipMessage(note);
+  }
+
+  /* Turning the option on: say why the browser will ask, then ask while the click still counts
+     as the user's own action. */
+  async function askForClipboard() {
+    clipMessage('Your browser will ask to let this page read the clipboard, so it can check the clipboard still holds your password before clearing it.');
+    const state = await clipboardPermission();
+    if (!el.clearClip.checked) return; // turned off again meanwhile
+    if (state === 'unsupported') {
+      turnClearingOff('This browser doesn\'t let the page check the clipboard, so the option is off. Clear it yourself after pasting.');
+      return;
+    }
+    if (state === 'denied') {
+      turnClearingOff('Clipboard permission is blocked for this page, so the option is off.');
+      return;
+    }
+    if (state === 'prompt') {
+      try {
+        await navigator.clipboard.readText();
+      } catch (e) {
+        if (el.clearClip.checked) turnClearingOff('Clipboard permission was refused, so the option is off.');
+        return;
+      }
+    }
+    if (el.clearClip.checked) clipMessage(`The clipboard will be cleared ${CLEAR_AFTER} seconds after each copy.`);
+  }
+
+  function clearIfUnchanged(w) {
+    navigator.clipboard.readText()
+      .then((text) => {
+        if (watch !== w) return;
+        if (text !== w.value) {
+          clipMessage('The clipboard was left as it is: it no longer holds the password.');
+          return;
+        }
+        return navigator.clipboard.writeText('').then(() => { if (watch === w) clipMessage('Clipboard cleared.'); });
+      })
+      .catch(() => { if (watch === w) clipMessage('The clipboard could not be checked, so it was left as it is.'); })
+      .finally(() => { if (watch === w) stopWatching(); });
+  }
+
+  function tick(w) {
+    const left = Math.ceil((w.endsAt - Date.now()) / 1000);
+    if (left > 0) {
+      el.clipCountdown.textContent = `${left} s`;
+      return;
+    }
+    clearInterval(w.ticker);
+    el.clipCountdown.textContent = '';
+    if (document.hasFocus()) {
+      clearIfUnchanged(w);
+    } else {
+      // The browser only lets a focused page read the clipboard: check when the user is back.
+      clipMessage('The clipboard will be cleared when you come back to this page.');
+      window.addEventListener('focus', () => { if (watch === w) clearIfUnchanged(w); }, { once: true });
+    }
+  }
+
+  function startWatching(value) {
+    stopWatching();
+    const w = { value };
+    watch = w;
+    clipMessage('');
+    clipboardPermission().then((state) => {
+      if (watch !== w) return;
+      if (state !== 'granted') {
+        // Never ask here: only turning the option on asks.
+        clipMessage('The page can\'t check the clipboard any more, so it won\'t be cleared. Turn the option off and on again to allow it.');
+        watch = null;
+        return;
+      }
+      clipMessage(`The clipboard will be cleared in ${CLEAR_AFTER} seconds.`);
+      w.endsAt = Date.now() + CLEAR_AFTER * 1000;
+      tick(w);
+      w.ticker = setInterval(() => tick(w), 1000);
+    });
+  }
+
+  el.clearClip.addEventListener('change', () => {
+    if (el.clearClip.checked) {
+      askForClipboard();
+      return;
+    }
+    stopWatching();
+    clipMessage('');
+  });
+
+  let copiedTimer = 0;
   el.copy.addEventListener('click', () => {
     if (!current) return;
+    const copied = current;
     const done = () => {
+      if (el.clearClip.checked) startWatching(copied);
       el.copyNote.textContent = 'Copied to clipboard';
       el.copy.textContent = 'Copied';
-      setTimeout(() => { el.copy.textContent = 'Copy'; el.copyNote.textContent = ''; }, 1800);
+      clearTimeout(copiedTimer); // a second copy gets its own full message
+      copiedTimer = setTimeout(() => { el.copy.textContent = 'Copy'; el.copyNote.textContent = ''; }, 1800);
     };
     const fallback = () => {
       if (hidden) el.toggle.click();
       const range = document.createRange();
-      range.selectNodeContents(el.output);
+      range.selectNodeContents(el.outputShown);
       const sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
@@ -214,7 +355,40 @@ const App = (function () {
     } catch (e) { fallback(); }
   });
 
+  /* ---------- Theme: System, Light or Dark ---------- */
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeButtons = Array.from(document.querySelectorAll('[data-theme-choice]'));
+  let theme = Settings.loadTheme();
+
+  function applyTheme() {
+    const dark = theme === 'dark' || (theme === 'system' && darkQuery.matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }
+
+  function showTheme() {
+    themeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === theme)));
+  }
+
+  themeButtons.forEach((button, i) => {
+    button.addEventListener('click', () => {
+      theme = button.dataset.themeChoice;
+      Settings.saveTheme(theme);
+      showTheme();
+      applyTheme();
+    });
+    // Left and right arrows move between the three; Enter or Space chooses.
+    button.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      themeButtons[(i + step + themeButtons.length) % themeButtons.length].focus();
+    });
+  });
+  showTheme();
+  darkQuery.addEventListener('change', applyTheme); // follow the system while on System
+
   /* ---------- Start ---------- */
+  applyTheme();
   loadSettings();
   el.wordlistNote.textContent = 'Words are picked at random from a list of ' + WORDS.length + ' (about ' + Math.log2(WORDS.length).toFixed(1) + ' bits per word). Use 6 or more words for important accounts.';
   setMode(mode);

@@ -9,17 +9,18 @@ function memoryStorage(initial = {}) {
   return {
     items,
     getItem: (k) => (k in items ? items[k] : null),
-    setItem: (k, v) => { items[k] = String(v); }
+    setItem: (k, v) => { items[k] = String(v); },
+    removeItem: (k) => { delete items[k]; }
   };
 }
 
-test('saves under the key the original version used', () => {
-  assert.equal(Settings.KEY, 'password-generator');
-  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num']);
+test('saves under password-generator.settings', () => {
+  assert.equal(Settings.KEY, 'password-generator.settings');
+  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num', 'clearClip']);
   const storage = memoryStorage();
   Settings.save({ mode: 'password', length: '20', upper: true }, () => storage);
-  assert.deepEqual(Object.keys(storage.items), ['password-generator']);
-  assert.equal(storage.items['password-generator'], '{"mode":"password","length":"20","upper":true}');
+  assert.deepEqual(Object.keys(storage.items), ['password-generator.settings']);
+  assert.equal(storage.items['password-generator.settings'], '{"mode":"password","length":"20","upper":true}');
 });
 
 test('loads what was saved, or null when nothing was', () => {
@@ -27,12 +28,12 @@ test('loads what was saved, or null when nothing was', () => {
   assert.equal(Settings.load(() => storage), null);
   const data = { mode: 'passphrase', words: '7', sep: '.', cap: false };
   Settings.save(data, () => storage);
-  assert.deepEqual(Settings.load(() => storage), data);
+  assert.deepEqual(Settings.load(() => storage), { ...Settings.DEFAULTS, ...data }); // the rest get defaults
 });
 
 test('loads a value written by the original version', () => {
   const old = '{"mode":"password","length":"33","upper":false,"lower":true,"digits":true,"symbols":true,"symbolChars":"#$","ambiguous":true,"words":"5","sep":"-","cap":true,"num":true}';
-  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), JSON.parse(old));
+  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), { ...JSON.parse(old), clearClip: false });
 });
 
 test('blocked storage and bad data are ignored', () => {
@@ -49,7 +50,7 @@ test('round trip of every field, both modes', () => {
   for (const mode of ['password', 'passphrase']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, words: '10', sep: '', cap: false, num: true
+      ambiguous: true, words: '10', sep: '', cap: false, num: true, clearClip: false
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
@@ -64,7 +65,7 @@ test('every value the original version saved loads unchanged', () => {
   assert.ok(saved.size > 100);
   for (const value of saved) {
     const data = Settings.load(() => memoryStorage({ 'password-generator': value }));
-    assert.deepEqual(data, JSON.parse(value));
+    assert.deepEqual(data, { ...JSON.parse(value), clearClip: false }); // the option they didn't have is off
     assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS]);
   }
 });
@@ -74,9 +75,105 @@ test('the default storage is localStorage, read inside try', (t) => {
   t.after(() => { delete globalThis.localStorage; });
   globalThis.localStorage = storage;
   Settings.save({ mode: 'passphrase' });
-  assert.equal(storage.items['password-generator'], '{"mode":"passphrase"}');
-  assert.deepEqual(Settings.load(), { mode: 'passphrase' });
+  assert.equal(storage.items['password-generator.settings'], '{"mode":"passphrase"}');
+  assert.deepEqual(Settings.load(), { ...Settings.DEFAULTS, mode: 'passphrase' });
   delete globalThis.localStorage; // reading it now throws a ReferenceError, which is caught
   assert.doesNotThrow(() => Settings.save({ mode: 'password' }));
   assert.equal(Settings.load(), null);
+});
+
+test('the theme is saved under password-generator.theme, and only a known value loads', () => {
+  const storage = memoryStorage();
+  assert.equal(Settings.THEME_KEY, 'password-generator.theme');
+  assert.equal(Settings.loadTheme(() => storage), 'system');
+  for (const theme of ['light', 'dark', 'system']) {
+    Settings.saveTheme(theme, () => storage);
+    assert.equal(storage.items['password-generator.theme'], theme);
+    assert.equal(Settings.loadTheme(() => storage), theme);
+  }
+  Settings.saveTheme('purple', () => storage);
+  assert.equal(storage.items['password-generator.theme'], 'system');
+  for (const bad of ['purple', '', 'DARK', '{"x":1}']) {
+    assert.equal(Settings.loadTheme(() => memoryStorage({ 'password-generator.theme': bad })), 'system', bad);
+  }
+  assert.equal(Settings.loadTheme(() => { throw new Error('blocked'); }), 'system');
+});
+
+test('settings under the old key move to the new one, and the old key is deleted', () => {
+  const old = '{"mode":"passphrase","words":"7"}';
+  const storage = memoryStorage({ 'password-generator': old });
+  assert.deepEqual(Settings.load(() => storage), { ...Settings.DEFAULTS, ...JSON.parse(old) });
+  assert.deepEqual(storage.items, { 'password-generator.settings': old });
+  // Read once: the next load finds only the new key.
+  assert.deepEqual(Settings.load(() => storage), { ...Settings.DEFAULTS, ...JSON.parse(old) });
+  // When both exist, the new key wins and the old one still goes.
+  const both = memoryStorage({ 'password-generator': old, 'password-generator.settings': '{"mode":"password"}' });
+  assert.deepEqual(Settings.load(() => both), { ...Settings.DEFAULTS, mode: 'password' });
+  assert.deepEqual(Object.keys(both.items), ['password-generator.settings']);
+  // A store that can't be written still gives the old settings.
+  const readOnly = { getItem: (k) => (k === 'password-generator' ? old : null), setItem: () => { throw new Error('full'); }, removeItem: () => {} };
+  assert.deepEqual(Settings.load(() => readOnly), { ...Settings.DEFAULTS, ...JSON.parse(old) });
+});
+
+test('the storage key starts with password-generator.', () => {
+  assert.ok(Settings.KEY.startsWith('password-generator.'), Settings.KEY);
+});
+
+/* What a loaded value may look like: no field at all, or a valid one. */
+function assertValidSettings(data, what) {
+  if (data === null) return;
+  assert.ok(typeof data === 'object' && !Array.isArray(data), `${what}: ${JSON.stringify(data)} is not a settings object`);
+  if ('length' in data) assert.ok(Number(data.length) >= 8 && Number(data.length) <= 64, `${what}: length ${data.length}`);
+  if ('words' in data) assert.ok(Number(data.words) >= 3 && Number(data.words) <= 10, `${what}: words ${data.words}`);
+  if ('sep' in data) assert.ok(['-', ' ', '.', '_', ''].includes(data.sep), `${what}: separator ${JSON.stringify(data.sep)}`);
+  for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num']) {
+    if (k in data) assert.equal(typeof data[k], 'boolean', `${what}: ${k}`);
+  }
+  if ('symbolChars' in data) assert.equal(typeof data.symbolChars, 'string', `${what}: symbolChars`);
+}
+
+const stored = (value) => () => ({ getItem: () => value, setItem: () => {} });
+
+test('saved settings are checked when loaded: length out of range', () => {
+  for (const length of ['9999', '-5', '0', 'abc', 1e9]) {
+    assertValidSettings(Settings.load(stored(JSON.stringify({ mode: 'password', length }))), `length ${length}`);
+  }
+});
+
+test('saved settings are checked when loaded: unknown separator', () => {
+  assertValidSettings(Settings.load(stored('{"mode":"passphrase","sep":"%"}')), 'separator %');
+});
+
+test('saved settings are checked when loaded: a value that is not an object', () => {
+  for (const value of ['5', '"x"', 'true', '[]', '[1,2]']) {
+    assertValidSettings(Settings.load(stored(value)), value);
+  }
+});
+
+test('each invalid field gets its default; valid ones are kept', () => {
+  const saved = {
+    mode: 'other', length: '12', upper: 'yes', lower: false, digits: 1, symbols: true, symbolChars: 'x'.repeat(101),
+    ambiguous: true, words: 7, sep: '%', cap: null, num: false, clearClip: 'no'
+  };
+  assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
+    mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
+    ambiguous: true, words: '7', sep: '-', cap: true, num: false, clearClip: false
+  });
+});
+
+test('limits: length 8 to 64, words 3 to 10, whole numbers only, symbols up to 100 characters', () => {
+  const lengthOf = (length) => Settings.load(stored(JSON.stringify({ length }))).length;
+  assert.deepEqual(['8', '64', 8, 64, '7', '65', '12.5', 12.5, ' 20', '1e1', '', true].map(lengthOf),
+    ['8', '64', '8', '64', '20', '20', '20', '20', '20', '20', '20', '20']);
+  const wordsOf = (words) => Settings.load(stored(JSON.stringify({ words }))).words;
+  assert.deepEqual(['3', '10', '2', '11'].map(wordsOf), ['3', '10', '5', '5']);
+  assert.equal(Settings.load(stored(JSON.stringify({ symbolChars: 'x'.repeat(100) }))).symbolChars.length, 100);
+  assert.equal(Settings.load(stored(JSON.stringify({ symbolChars: '' }))).symbolChars, '');
+  for (const sep of Settings.SEPARATORS) assert.equal(Settings.load(stored(JSON.stringify({ sep }))).sep, sep);
+});
+
+test('a missing field gets its default, and nothing saved gives null', () => {
+  assert.deepEqual(Settings.load(stored('{}')), { ...Settings.DEFAULTS });
+  assert.equal(Settings.load(stored(null)), null);
+  assert.equal(Settings.load(stored('null')), null);
 });
