@@ -18,31 +18,6 @@ async function openWithPausedClock(page, testInfo) {
   await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
 }
 
-async function openWithSaved(page, testInfo, saved) {
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  await page.addInitScript((value) => {
-    // Seed only an empty store, so a reload keeps what the page saved.
-    if (localStorage.getItem('password-generator.settings') === null) localStorage.setItem('password-generator.settings', value);
-  }, saved);
-  await page.goto(testInfo.project.metadata.url);
-  return errors;
-}
-
-test('the page starts when saved settings are not an object', async ({ page }, testInfo) => {
-  knownBug(); // saved settings aren't checked: `'length' in 5` throws and the page never starts
-  const errors = await openWithSaved(page, testInfo, '5');
-  // Deferred scripts have run by the load event, so read the result at once.
-  expect(errors).toEqual([]);
-  expect(await page.locator('#outputText').textContent()).toMatch(/^.{20}$/);
-});
-
-test('an unknown saved separator falls back to one in the list', async ({ page }, testInfo) => {
-  knownBug(); // saved settings aren't checked: the select shows nothing and words run together
-  await openWithSaved(page, testInfo, JSON.stringify({ mode: 'passphrase', sep: '%', cap: false, num: false }));
-  expect(await page.locator('#sep').evaluate((s) => s.selectedIndex)).toBeGreaterThanOrEqual(0);
-});
-
 test('a copied password does not stay on the clipboard', async ({ page, context, browserName }, testInfo) => {
   test.skip(!chromiumServer(browserName, testInfo), 'clipboard permissions: Chromium over HTTP');
   knownBug(); // nothing clears the clipboard after copying

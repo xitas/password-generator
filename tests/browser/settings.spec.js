@@ -60,3 +60,45 @@ test('every storage key the page writes starts with password-generator.', async 
   const session = await page.evaluate(() => Object.keys(sessionStorage));
   expect(session).toEqual([]);
 });
+
+async function openWithSaved(page, testInfo, saved) {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.addInitScript((value) => {
+    // Seed only an empty store, so a reload keeps what the page saved.
+    if (localStorage.getItem('password-generator.settings') === null) localStorage.setItem('password-generator.settings', value);
+  }, saved);
+  await page.goto(testInfo.project.metadata.url);
+  return errors;
+}
+
+test('the page starts with its defaults when saved settings are not an object', async ({ page }, testInfo) => {
+  for (const saved of ['5', '"x"', 'true', '[]']) {
+    const fresh = await page.context().browser().newContext();
+    const p = await fresh.newPage();
+    const errors = await openWithSaved(p, testInfo, saved);
+    // Deferred scripts have run by the load event, so read the result at once.
+    expect(errors, saved).toEqual([]);
+    expect(await p.locator('#outputText').textContent(), saved).toMatch(/^.{20}$/);
+    expect(await p.locator('#length').inputValue(), saved).toBe('20'); // not 8, as "[]" used to give
+    await fresh.close();
+  }
+});
+
+test('an unknown saved separator falls back to one in the list', async ({ page }, testInfo) => {
+  await openWithSaved(page, testInfo, JSON.stringify({ mode: 'passphrase', sep: '%', cap: false, num: false }));
+  expect(await page.locator('#sep').evaluate((s) => s.selectedIndex)).toBe(0);
+  await expect(page.locator('#outputText')).toHaveText(/^[a-z]+(-[a-z]+){4}$/);
+});
+
+test('the defaults in Settings match the page as it is written', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  const page_ = await page.evaluate(() => {
+    const v = (id) => document.getElementById(id);
+    const out = { mode: v('modePassword').getAttribute('aria-pressed') === 'true' ? 'password' : 'passphrase' };
+    for (const k of Settings.FIELDS) out[k] = v(k).type === 'checkbox' ? v(k).defaultChecked : (v(k).tagName === 'SELECT' ? v(k).options[0].value : v(k).defaultValue);
+    return { page: out, defaults: { ...Settings.DEFAULTS }, maxlength: v('symbolChars').maxLength, max: Settings.MAX_SYMBOL_CHARS };
+  });
+  expect(page_.page).toEqual(page_.defaults);
+  expect(page_.maxlength).toBe(page_.max);
+});

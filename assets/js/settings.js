@@ -2,7 +2,8 @@
  * Settings: saves and loads the options, never a password. No DOM.
  *
  *   Settings.save(data[, getStorage])   data: { mode, ...one value per Settings.FIELDS }
- *   Settings.load([getStorage])         the saved object, or null
+ *   Settings.load([getStorage])         the saved object, every field checked against what is
+ *                                       allowed (invalid ones get their default), or null
  *   Settings.saveTheme(theme[, getStorage]) / Settings.loadTheme([getStorage])
  *                                       'system', 'light' or 'dark', under password-generator.theme
  *
@@ -34,6 +35,39 @@ const Settings = (function () {
     storage.removeItem(OLD_KEY);
   }
 
+  /* What the page starts with; also what replaces any saved value that isn't allowed. */
+  const DEFAULTS = Object.freeze({
+    mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, words: '5', sep: '-', cap: true, num: true
+  });
+  const SEPARATORS = ['-', ' ', '.', '_', ''];
+  const MAX_SYMBOL_CHARS = 100; // also the field's maxlength
+
+  /* A whole number from min to max, as a number or a string of digits; returned as a string. */
+  function wholeNumber(value, min, max) {
+    const n = typeof value === 'number' ? value : (typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : NaN);
+    return Number.isInteger(n) && n >= min && n <= max ? String(n) : null;
+  }
+
+  /* Every field checked; anything missing or not allowed gets its default. */
+  function check(data) {
+    if (data === null || typeof data !== 'object' || Array.isArray(data)) return null;
+    const valid = {
+      mode: ['password', 'passphrase'].includes(data.mode) ? data.mode : null,
+      length: wholeNumber(data.length, 8, 64),
+      words: wholeNumber(data.words, 3, 10),
+      sep: SEPARATORS.includes(data.sep) ? data.sep : null,
+      symbolChars: typeof data.symbolChars === 'string' && data.symbolChars.length <= MAX_SYMBOL_CHARS ? data.symbolChars : null
+    };
+    for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num']) {
+      valid[k] = typeof data[k] === 'boolean' ? data[k] : null;
+    }
+    const result = {};
+    for (const k of ['mode', ...FIELDS]) result[k] = valid[k] === null ? DEFAULTS[k] : valid[k];
+    return result;
+  }
+
+  /* The saved settings, checked; null when nothing usable is saved (the page keeps its defaults). */
   function load(getStorage = defaultStorage) {
     let data = null;
     try {
@@ -41,7 +75,7 @@ const Settings = (function () {
       try { migrate(storage); } catch (e) { /* storage full or read-only: still read what is there */ }
       data = JSON.parse(storage.getItem(KEY) ?? storage.getItem(OLD_KEY));
     } catch (e) { /* ignore */ }
-    return data;
+    return check(data);
   }
 
   /* The theme has its own key, read before the page is drawn (see the script in index.html). */
@@ -62,7 +96,7 @@ const Settings = (function () {
     return THEMES.includes(theme) ? theme : 'system';
   }
 
-  return { KEY, OLD_KEY, FIELDS, save, load, THEME_KEY, THEMES, saveTheme, loadTheme };
+  return { KEY, OLD_KEY, FIELDS, DEFAULTS, SEPARATORS, MAX_SYMBOL_CHARS, save, load, THEME_KEY, THEMES, saveTheme, loadTheme };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Settings;
