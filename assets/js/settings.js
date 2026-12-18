@@ -15,7 +15,7 @@ const Settings = (function () {
 
   const KEY = 'password-generator.settings';
   const OLD_KEY = 'password-generator'; // before step 2; read once, then deleted
-  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num'];
+  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num', 'clearClip'];
 
   function defaultStorage() {
     return localStorage;
@@ -38,7 +38,7 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, words: '5', sep: '-', cap: true, num: true
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, words: '5', sep: '-', cap: true, num: true, clearClip: true
   });
   const SEPARATORS = ['-', ' ', '.', '_', ''];
   const MAX_SYMBOL_CHARS = 100; // also the field's maxlength
@@ -59,7 +59,7 @@ const Settings = (function () {
       sep: SEPARATORS.includes(data.sep) ? data.sep : null,
       symbolChars: typeof data.symbolChars === 'string' && data.symbolChars.length <= MAX_SYMBOL_CHARS ? data.symbolChars : null
     };
-    for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num']) {
+    for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num', 'clearClip']) {
       valid[k] = typeof data[k] === 'boolean' ? data[k] : null;
     }
     const result = {};

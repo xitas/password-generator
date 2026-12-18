@@ -22,7 +22,8 @@ const App = (function () {
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
-    words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote')
+    words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote'),
+    clearClip: $('clearClip'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
   let mode = 'password';
@@ -192,6 +193,8 @@ const App = (function () {
     saveSettings();
   });
 
+  el.clearClip.addEventListener('change', saveSettings);
+
   ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
@@ -204,10 +207,99 @@ const App = (function () {
     renderOutput();
   });
 
+  /* ---------- Clearing the clipboard ----------
+     Only where the page can check that the clipboard still holds the copied password: then it
+     is cleared 30 s after copying. Elsewhere the page says so and never writes to the clipboard,
+     so nothing the user copied since is lost. */
+  const CLEAR_AFTER = 30; // seconds
+  let watch = null; // { value, endsAt, ticker }: the copy being watched, kept in memory only
+
+  function clipMessage(text) {
+    el.clipNote.textContent = text;
+    el.clipCountdown.textContent = '';
+  }
+
+  function stopWatching() {
+    if (watch) clearInterval(watch.ticker);
+    watch = null;
+    el.clipCountdown.textContent = '';
+  }
+
+  /* Can the page read the clipboard later? Asks now if the browser would ask, while the
+     click still counts as the user's own action. Browsers without the clipboard-read
+     permission (Firefox, Safari) can't be checked quietly, so they count as no. */
+  async function canCheckClipboard() {
+    if (!navigator.clipboard || !navigator.clipboard.readText || !navigator.permissions) return false;
+    let state;
+    try { state = (await navigator.permissions.query({ name: 'clipboard-read' })).state; } catch (e) { return false; }
+    if (state === 'granted') return true;
+    if (state === 'denied') return false;
+    try { await navigator.clipboard.readText(); return true; } catch (e) { return false; }
+  }
+
+  function clearIfUnchanged(w) {
+    navigator.clipboard.readText()
+      .then((text) => {
+        if (watch !== w) return;
+        if (text !== w.value) {
+          clipMessage('The clipboard was left as it is: it no longer holds the password.');
+          return;
+        }
+        return navigator.clipboard.writeText('').then(() => { if (watch === w) clipMessage('Clipboard cleared.'); });
+      })
+      .catch(() => { if (watch === w) clipMessage('The clipboard could not be checked, so it was left as it is.'); })
+      .finally(() => { if (watch === w) stopWatching(); });
+  }
+
+  function tick(w) {
+    const left = Math.ceil((w.endsAt - Date.now()) / 1000);
+    if (left > 0) {
+      el.clipCountdown.textContent = `${left} s`;
+      return;
+    }
+    clearInterval(w.ticker);
+    el.clipCountdown.textContent = '';
+    if (document.hasFocus()) {
+      clearIfUnchanged(w);
+    } else {
+      // The browser only lets a focused page read the clipboard: check when the user is back.
+      clipMessage('The clipboard will be cleared when you come back to this page.');
+      window.addEventListener('focus', () => { if (watch === w) clearIfUnchanged(w); }, { once: true });
+    }
+  }
+
+  function startWatching(value) {
+    stopWatching();
+    const w = { value };
+    watch = w;
+    clipMessage('');
+    canCheckClipboard().then((ok) => {
+      if (watch !== w) return;
+      if (!ok) {
+        clipMessage('This browser doesn\'t let the page check the clipboard later, so it won\'t be cleared. Clear it yourself after pasting.');
+        watch = null;
+        return;
+      }
+      clipMessage(`The clipboard will be cleared in ${CLEAR_AFTER} seconds.`);
+      w.endsAt = Date.now() + CLEAR_AFTER * 1000;
+      tick(w);
+      w.ticker = setInterval(() => tick(w), 1000);
+    });
+  }
+
+  el.clearClip.addEventListener('change', () => {
+    if (!el.clearClip.checked && watch) {
+      stopWatching();
+      clipMessage('');
+    }
+  });
+
   let copiedTimer = 0;
   el.copy.addEventListener('click', () => {
     if (!current) return;
+    const copied = current;
     const done = () => {
+      if (el.clearClip.checked) startWatching(copied);
       el.copyNote.textContent = 'Copied to clipboard';
       el.copy.textContent = 'Copied';
       clearTimeout(copiedTimer); // a second copy gets its own full message
