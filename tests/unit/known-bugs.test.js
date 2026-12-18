@@ -75,12 +75,6 @@ test('saved settings are checked when loaded: a value that is not an object', {
   }
 });
 
-test('the crack text never reads "about less than a second"', {
-  todo: 'Known bug: the crack text can read "about less than a second"'
-}, () => {
-  for (const bits of [0, 10, 27.9]) assert.doesNotMatch(Entropy.describe(bits).crackText, /about less than/);
-});
-
 test('the storage key starts with password-generator.', {
   todo: 'Known bug: the storage key is "password-generator", without the dot every key on xitas.github.io needs'
 }, () => {

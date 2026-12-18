@@ -44,7 +44,7 @@ test('every level boundary: label, bits text and time to crack, under and at it'
     assert.equal(d.label, label, `${bits} bits`);
     assert.equal(d.bitsText, `${Math.round(bits)} bits of entropy`, `${bits} bits`);
     assert.equal(Entropy.describeTime(bits), time, `${bits} bits`);
-    if (time !== 'less than a second') { // "about less than a second" is a known bug, recorded as a todo test
+    if (time !== 'less than a second') { // checked below: no "about" before it
       assert.equal(d.crackText, `Time to crack: about ${time}, at 10 billion guesses per second.`, `${bits} bits`);
     }
   }
@@ -147,4 +147,13 @@ test('password bits stay exact for long passwords with every type', () => {
   // ((65/75)^64), so the count is just under 75^64, by about 0.00016 bits.
   assert.ok(bits < 64 * Math.log2(75) && bits > 64 * Math.log2(75) - 0.001, String(bits));
   assert.ok(Entropy.passwordBits(8, pools) < 8 * Math.log2(75) - 1);
+});
+
+test('the crack text never reads "about less than a second"', () => {
+  for (const bits of [0, 10, 27.9]) assert.doesNotMatch(Entropy.describe(bits).crackText, /about less than/);
+});
+
+test('under a second, the crack text reads "less than a second" without "about"', () => {
+  assert.equal(Entropy.describe(20).crackText, 'Time to crack: less than a second, at 10 billion guesses per second.');
+  assert.equal(Entropy.describe(40).crackText, 'Time to crack: about 55 seconds, at 10 billion guesses per second.');
 });

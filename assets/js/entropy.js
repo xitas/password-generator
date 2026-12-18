@@ -74,11 +74,12 @@ const Entropy = (function () {
   /* Everything the strength meter shows for a number of bits. */
   function describe(bits) {
     const lvl = level(bits);
+    const time = describeTime(bits);
     return {
       level: lvl,
       label: LEVELS[lvl].label,
       bitsText: Math.round(bits) + ' bits of entropy',
-      crackText: 'Time to crack: about ' + describeTime(bits) + ', at 10 billion guesses per second.'
+      crackText: 'Time to crack: ' + (time === 'less than a second' ? '' : 'about ') + time + ', at 10 billion guesses per second.'
     };
   }
 
