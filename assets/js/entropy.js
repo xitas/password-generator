@@ -103,7 +103,8 @@ const Entropy = (function () {
       level: lvl,
       label: LEVELS[lvl].label,
       bitsText: count(Math.round(bits), 'bit', 'bits') + ' of entropy',
-      crackText: 'Time to crack: ' + (time === 'less than a second' ? '' : 'about ') + time + ', at 10 billion guesses per second.'
+      // "about" only before an amount: not before "less than a second" or "trillions of years or more".
+      crackText: 'Time to crack: ' + (/^\d/.test(time) ? 'about ' : '') + time + ', at 10 billion guesses per second.'
     };
   }
 

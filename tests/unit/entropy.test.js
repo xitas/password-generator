@@ -45,7 +45,7 @@ test('every level boundary: label, bits text and time to crack, under and at it'
     assert.equal(d.label, label, `${bits} bits`);
     assert.equal(d.bitsText, `${Math.round(bits)} bits of entropy`, `${bits} bits`);
     assert.equal(Entropy.describeTime(bits), time, `${bits} bits`);
-    if (time !== 'less than a second') { // checked below: no "about" before it
+    if (/^\d/.test(time)) { // checked below: no "about" before the other two
       assert.equal(d.crackText, `Time to crack: about ${time}, at 10 billion guesses per second.`, `${bits} bits`);
     }
   }
@@ -199,4 +199,8 @@ test('the rounded bits shown never contradict the label', () => {
     const d = Entropy.describe(tenths / 10);
     assert.equal(d.label, Entropy.describe(Math.round(tenths / 10)).label, `${tenths / 10} bits: ${d.bitsText}, ${d.label}`);
   }
+});
+
+test('no "about" before "trillions of years or more"', () => {
+  assert.equal(Entropy.describe(120).crackText, 'Time to crack: trillions of years or more, at 10 billion guesses per second.');
 });
