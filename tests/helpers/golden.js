@@ -78,6 +78,7 @@ function runCombosInPage(list) {
       crack: $('crack').textContent,
       segments: document.querySelectorAll('#meter span.on').length,
       note: $('optsNote').hidden ? null : $('optsNote').textContent,
+      symbolsNote: !$('symbolsNote') || $('symbolsNote').hidden ? null : $('symbolsNote').textContent,
       copyDisabled: $('copy').disabled,
       generateDisabled: $('generate').disabled,
       lengthOut: $('lengthOut').textContent,

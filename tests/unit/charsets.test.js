@@ -73,3 +73,30 @@ test('buildPools returns new arrays each time', () => {
   a[0].push('!');
   assert.equal(Charsets.buildPools(ALL)[0].length, 26);
 });
+
+test('a custom symbol that a chosen type already has counts once, as that type', () => {
+  const result = Charsets.analyze({ ...ALL, symbolChars: '#a1Z#' });
+  assert.deepEqual(result.pools.map((p) => p.join('')), [FULL.upper, FULL.lower, FULL.digits, '#']);
+  assert.deepEqual(result.repeated, ['a', '1', 'Z']);
+  // No character is in two pools, for every type combination.
+  for (const options of typeCombinations({ symbolChars: 'aZ9#lO', ambiguous: false })) {
+    const flat = Charsets.buildPools(options).flat();
+    assert.equal(new Set(flat).size, flat.length, JSON.stringify(options));
+  }
+});
+
+test('a letter typed as a symbol stays a symbol when letters of that case are off', () => {
+  const result = Charsets.analyze({ ...ALL, lower: false, symbolChars: 'a#' });
+  assert.deepEqual(result.pools.at(-1), ['a', '#']);
+  assert.deepEqual(result.repeated, []);
+});
+
+test('symbols that are all repeats leave the symbols pool empty, and it is dropped', () => {
+  const result = Charsets.analyze({ ...ALL, symbolChars: 'abc' });
+  assert.equal(result.pools.length, 3);
+  assert.deepEqual(result.repeated, ['a', 'b', 'c']);
+});
+
+test('a look-alike left out is not reported as a repeat', () => {
+  assert.deepEqual(Charsets.analyze({ ...ALL, symbolChars: 'l#', ambiguous: true }).repeated, []);
+});

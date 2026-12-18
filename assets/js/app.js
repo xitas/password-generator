@@ -21,7 +21,7 @@ const App = (function () {
     strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
-    upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'),
+    upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
     words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote')
   };
 
@@ -53,8 +53,8 @@ const App = (function () {
     return Charsets.symbolPool(el.symbolChars.value);
   }
 
-  function buildPools() {
-    return Charsets.buildPools({
+  function analyzePools() {
+    return Charsets.analyze({
       upper: el.upper.checked, lower: el.lower.checked, digits: el.digits.checked, symbols: el.symbols.checked,
       symbolChars: el.symbolChars.value, ambiguous: el.ambiguous.checked
     });
@@ -124,7 +124,10 @@ const App = (function () {
 
     if (mode === 'password') {
       el.lengthOut.textContent = el.length.value;
-      const pools = buildPools();
+      const { pools, repeated } = analyzePools();
+      el.symbolsNote.hidden = repeated.length === 0;
+      el.symbolsNote.textContent = repeated.length === 0 ? '' :
+        `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
 
       if (el.symbols.checked && symbolPool().length === 0) {
         el.optsNote.textContent = 'Enter at least one symbol, or turn Symbols off.';

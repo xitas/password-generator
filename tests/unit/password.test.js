@@ -7,6 +7,9 @@ const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { listSource, typeCombinations } = require('../helpers/sources.js');
+const { chiSquareUniform, assertFair } = require('../helpers/stats.js');
+
+const LOWER = 'abcdefghijklmnopqrstuvwxyz';
 
 const SYMBOLS = '!@#$%^&*-_+=?';
 const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars: SYMBOLS, ambiguous: false };
@@ -77,4 +80,15 @@ test('the same sequence gives the same password; another gives another', () => {
   const a = Password.make(20, pools, Random.create(makeSequence(42)));
   assert.equal(a, Password.make(20, pools, Random.create(makeSequence(42))));
   assert.notEqual(a, Password.make(20, pools, Random.create(makeSequence(43))));
+});
+
+test('a letter typed as a symbol is no more likely than other letters', () => {
+  // Lowercase plus the symbols "#a": "a" is in the pool twice, and is the forced symbol half the time.
+  const pools = Charsets.buildPools({ ...ALL, upper: false, digits: false, symbolChars: '#a' });
+  const rng = Random.create(makeSequence(1));
+  const counts = new Map(Array.from(LOWER, (c) => [c, 0]));
+  for (let i = 0; i < 20000; i++) {
+    for (const ch of Password.make(16, pools, rng)) if (counts.has(ch)) counts.set(ch, counts.get(ch) + 1);
+  }
+  assertFair(chiSquareUniform([...counts.values()]), 'lowercase letters');
 });

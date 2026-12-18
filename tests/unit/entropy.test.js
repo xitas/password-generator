@@ -76,3 +76,26 @@ test('time to crack switches unit at 1 s, 1 min, 1 h, 1 day, 1 year and 1000×',
     [2e3 * YEAR, 'thousand years'], [2e6 * YEAR, 'million years'], [2e9 * YEAR, 'billion years']];
   for (const [seconds, unit] of above) assert.ok(Entropy.describeTime(bitsFor(seconds)).endsWith(' ' + unit), `${seconds} s`);
 });
+
+/* Shannon entropy in bits of one draw from a list where repeats count as extra weight. */
+function shannon(list) {
+  const counts = new Map();
+  for (const x of list) counts.set(x, (counts.get(x) || 0) + 1);
+  let h = 0;
+  for (const c of counts.values()) h -= (c / list.length) * Math.log2(c / list.length);
+  return h;
+}
+
+const SYMBOLS = '!@#$%^&*-_+=?';
+const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars: SYMBOLS, ambiguous: false };
+
+test('a letter or digit typed as a symbol does not overstate the strength', () => {
+  // Each character after the first few is drawn from all pools together, repeats included.
+  // Its entropy (Shannon) is at most log2(distinct characters), and less when some repeat.
+  for (const symbolChars of ['a', '1', 'aZ9#']) {
+    const pools = Charsets.buildPools({ ...ALL, symbolChars });
+    const perCharacter = Entropy.passwordBits(20, pools) / 20;
+    assert.ok(perCharacter <= shannon(pools.flat()) + 1e-9,
+      `symbols ${symbolChars}: ${perCharacter.toFixed(4)} bits per character claimed, a draw has ${shannon(pools.flat()).toFixed(4)}`);
+  }
+});

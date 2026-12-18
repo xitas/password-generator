@@ -1,8 +1,12 @@
 /*
  * Charsets: the character sets a password draws from. Pure: no DOM.
  *
- *   Charsets.buildPools({ upper, lower, digits, symbols, symbolChars, ambiguous })
- *   returns one array of characters per chosen type, leaving out empty ones.
+ *   Charsets.analyze({ upper, lower, digits, symbols, symbolChars, ambiguous })
+ *     -> { pools, repeated }
+ *   pools: one array of characters per chosen type, leaving out empty ones. No character is
+ *   in two pools: a custom symbol that a chosen type already has counts once, as that type,
+ *   and is listed in repeated.
+ *   Charsets.buildPools(options) is analyze(options).pools.
  */
 const Charsets = (function () {
   'use strict';
@@ -19,18 +23,27 @@ const Charsets = (function () {
     return Array.from(new Set(Array.from(symbolChars.replace(/\s/g, ''))));
   }
 
-  function buildPools(options) {
+  function analyze(options) {
+    const keep = (chars) => (options.ambiguous ? chars.filter((c) => !c.match(LOOKALIKES)) : chars);
     const pools = [];
-    if (options.upper) pools.push(Array.from(SETS.upper));
-    if (options.lower) pools.push(Array.from(SETS.lower));
-    if (options.digits) pools.push(Array.from(SETS.digits));
-    if (options.symbols) pools.push(symbolPool(options.symbolChars));
-    return pools
-      .map((p) => (options.ambiguous ? p.filter((c) => !c.match(LOOKALIKES)) : p))
-      .filter((p) => p.length > 0);
+    for (const type of ['upper', 'lower', 'digits']) {
+      if (options[type]) pools.push(keep(Array.from(SETS[type])));
+    }
+    let repeated = [];
+    if (options.symbols) {
+      const taken = new Set(pools.flat());
+      const symbols = keep(symbolPool(options.symbolChars));
+      repeated = symbols.filter((c) => taken.has(c));
+      pools.push(symbols.filter((c) => !taken.has(c)));
+    }
+    return { pools: pools.filter((p) => p.length > 0), repeated };
   }
 
-  return { SETS, LOOKALIKES, symbolPool, buildPools };
+  function buildPools(options) {
+    return analyze(options).pools;
+  }
+
+  return { SETS, LOOKALIKES, symbolPool, analyze, buildPools };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Charsets;
