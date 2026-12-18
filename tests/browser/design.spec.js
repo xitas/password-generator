@@ -29,3 +29,58 @@ test('digits and symbols differ from letters by more than color', async ({ page 
   expect(differences.symbolVsLetter.length, 'symbol vs letter').toBeGreaterThan(0);
   expect(differences.digitVsSymbol.length, 'digit vs symbol').toBeGreaterThan(0);
 });
+
+/*
+ * Runs in the page: every visible piece of text (and every input's value) against the
+ * background it is drawn on. AA: 4.5:1, or 3:1 for large text (24 px, or 18.66 px bold).
+ * Disabled controls are exempt, as WCAG allows.
+ */
+function contrastFailures() {
+  const rgb = (c) => c.match(/[\d.]+/g).map(Number);
+  const lum = ([r, g, b]) => [r, g, b].map((v) => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const background = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const c = rgb(getComputedStyle(e).backgroundColor);
+      if (c.length < 4 || c[3] > 0) return c.slice(0, 3);
+    }
+    return rgb(getComputedStyle(document.documentElement).backgroundColor);
+  };
+  const failures = [];
+  const seen = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const style = getComputedStyle(el);
+    if (!el.checkVisibility() || el.closest('.sr-only') || el.closest(':disabled')) continue;
+    const ownText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    const isField = el.matches('input[type="text"], input[type="number"], select');
+    if (!ownText && !isField) continue;
+    const size = parseFloat(style.fontSize);
+    const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+    const r = ratio(rgb(style.color), background(el));
+    seen.push(el.id || el.className || el.tagName);
+    if (r < (large ? 3 : 4.5)) failures.push(`${el.id || el.className || el.tagName} "${(el.textContent || el.value).trim().slice(0, 30)}": ${r.toFixed(2)}`);
+  }
+  return { failures, checked: seen.length };
+}
+
+for (const scheme of ['light', 'dark']) {
+  test(`all text meets WCAG AA contrast, ${scheme} theme`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(testInfo.project.metadata.url);
+    // Show the options note too: Symbols on with none to use.
+    await page.locator('#symbolChars').fill('');
+    await expect(page.locator('#optsNote')).toBeVisible();
+    let result = await page.evaluate(contrastFailures);
+    expect(result.failures).toEqual([]);
+    expect(result.checked).toBeGreaterThan(20);
+    await page.locator('#modePassphrase').click();
+    result = await page.evaluate(contrastFailures);
+    expect(result.failures).toEqual([]);
+  });
+}
