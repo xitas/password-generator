@@ -166,44 +166,98 @@ test('the saved theme, else the system one, is set before the page is drawn', as
     await watchFirstPaint(p, saved);
     await p.goto(testInfo.project.metadata.url);
     expect(await p.evaluate(() => window.__themeAtBody), `saved ${saved}, system ${system}`).toBe(expected);
-    expect(await p.locator(`input[name="theme"][value="${saved || 'system'}"]`).isChecked()).toBe(true);
+    await expect(p.locator(`[data-theme-choice="${saved || 'system'}"]`)).toHaveAttribute('aria-pressed', 'true');
     expect(await p.evaluate(() => window.__violations)).toEqual([]); // the inline script is allowed
     await fresh.close();
   }
 });
 
-test('the theme switch: System, Light and Dark, by mouse and keyboard, saved under its own key', async ({ page }, testInfo) => {
+test('the theme switch: three icon buttons, by mouse and keyboard, saved under its own key', async ({ page }, testInfo) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(testInfo.project.metadata.url);
   const html = page.locator('html');
+  const system = page.getByRole('button', { name: 'Use the system theme' });
+  const light = page.getByRole('button', { name: 'Light theme' });
+  const dark = page.getByRole('button', { name: 'Dark theme' });
+  const pressed = () => Promise.all([system, light, dark].map((b) => b.getAttribute('aria-pressed')));
   const bg = async () => {
     await settled(page);
     return page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   };
   const stored = () => page.evaluate(() => localStorage.getItem('password-generator.theme'));
 
+  await expect(page.getByRole('group', { name: 'Theme' })).toBeVisible();
+  expect(await pressed()).toEqual(['true', 'false', 'false']);
   await expect(html).toHaveAttribute('data-theme', 'light');
   const lightBg = await bg();
-  await page.getByLabel('Dark', { exact: true }).check();
+  await dark.click();
+  expect(await pressed()).toEqual(['false', 'false', 'true']);
   await expect(html).toHaveAttribute('data-theme', 'dark');
   expect(await bg()).not.toBe(lightBg);
   expect(await stored()).toBe('dark');
 
   // System follows the system setting as it changes.
-  await page.getByLabel('System', { exact: true }).check();
+  await system.click();
   expect(await stored()).toBe('system');
   await expect(html).toHaveAttribute('data-theme', 'light');
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(html).toHaveAttribute('data-theme', 'dark');
 
-  // Keyboard: the choices are one radio group; arrows move through it.
-  await page.getByLabel('System', { exact: true }).focus();
+  // Keyboard: arrows move between the buttons, Enter chooses.
+  await system.focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByLabel('Light', { exact: true })).toBeChecked();
+  await expect(light).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(dark).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
   await expect(html).toHaveAttribute('data-theme', 'light');
   expect(await stored()).toBe('light');
-  await expect(page.getByRole('group', { name: 'Theme' })).toBeVisible();
 });
+
+for (const scheme of ['light', 'dark']) {
+  test(`theme buttons: icons in the theme's colors, a tooltip that matches the label, and a mark that isn't color only, ${scheme} theme`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(testInfo.project.metadata.url);
+    await page.keyboard.press('Tab'); // focus the first button by keyboard, so its tooltip shows
+    await expect(page.getByRole('button', { name: 'Use the system theme' })).toBeFocused();
+    await settled(page);
+    const buttons = await page.evaluate(() => [...document.querySelectorAll('[data-theme-choice]')].map((b) => {
+      const svg = b.querySelector('svg');
+      let back = b;
+      while (getComputedStyle(back).backgroundColor === 'rgba(0, 0, 0, 0)') back = back.parentElement;
+      const tip = getComputedStyle(b, '::after');
+      return {
+        label: b.getAttribute('aria-label'),
+        pressed: b.getAttribute('aria-pressed'),
+        stroke: getComputedStyle(svg).stroke,
+        color: getComputedStyle(b).color,
+        background: getComputedStyle(back).backgroundColor,
+        svgHidden: svg.getAttribute('aria-hidden'),
+        tooltip: tip.content,
+        tooltipShown: tip.visibility === 'visible',
+        bar: getComputedStyle(b, '::before').content
+      };
+    }));
+    expect(buttons.map((b) => b.label)).toEqual(['Use the system theme', 'Light theme', 'Dark theme']);
+    for (const b of buttons) {
+      expect(b.svgHidden).toBe('true');
+      expect(b.stroke, b.label).toBe(b.color); // drawn in the button's text color, which follows the theme
+      expect(contrast(b.stroke, b.background), `${b.label}: icon vs background`).toBeGreaterThanOrEqual(3.2);
+      expect(b.tooltip, b.label).toBe(`"${b.label}"`);
+    }
+    expect(buttons[0].tooltipShown).toBe(true); // focused by keyboard
+    expect(buttons[1].tooltipShown).toBe(false);
+    // The chosen one has a bar under its icon; the others have none.
+    expect(buttons.map((b) => b.pressed)).toEqual(['true', 'false', 'false']);
+    expect(buttons[0].bar).not.toBe('none');
+    expect(buttons[1].bar).toBe('none');
+    expect(buttons[2].bar).toBe('none');
+  });
+}
 
 test('in a passphrase only the number is marked: separators are not underlined', async ({ page }, testInfo) => {
   await page.goto(testInfo.project.metadata.url);

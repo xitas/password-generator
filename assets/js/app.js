@@ -357,7 +357,7 @@ const App = (function () {
 
   /* ---------- Theme: System, Light or Dark ---------- */
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeRadios = Array.from(document.querySelectorAll('input[name="theme"]'));
+  const themeButtons = Array.from(document.querySelectorAll('[data-theme-choice]'));
   let theme = Settings.loadTheme();
 
   function applyTheme() {
@@ -365,15 +365,26 @@ const App = (function () {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   }
 
-  themeRadios.forEach((radio) => {
-    radio.checked = radio.value === theme;
-    radio.addEventListener('change', () => {
-      if (!radio.checked) return;
-      theme = radio.value;
+  function showTheme() {
+    themeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === theme)));
+  }
+
+  themeButtons.forEach((button, i) => {
+    button.addEventListener('click', () => {
+      theme = button.dataset.themeChoice;
       Settings.saveTheme(theme);
+      showTheme();
       applyTheme();
     });
+    // Left and right arrows move between the three; Enter or Space chooses.
+    button.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      themeButtons[(i + step + themeButtons.length) % themeButtons.length].focus();
+    });
   });
+  showTheme();
   darkQuery.addEventListener('change', applyTheme); // follow the system while on System
 
   /* ---------- Start ---------- */

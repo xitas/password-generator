@@ -53,7 +53,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
 test('every storage key the page writes starts with password-generator.', async ({ page }, testInfo) => {
   await page.goto(testInfo.project.metadata.url);
   await page.locator('#lengthNum').fill('30');
-  await page.getByLabel('Dark', { exact: true }).check();
+  await page.getByRole('button', { name: 'Dark theme' }).click();
   await page.locator('#modePassphrase').click();
   const keys = await page.evaluate(() => Object.keys(localStorage));
   expect(keys.sort()).toEqual(['password-generator.settings', 'password-generator.theme']);
