@@ -8,6 +8,7 @@ test('digits and symbols differ from letters by more than color', async ({ page 
   await page.goto(testInfo.project.metadata.url);
   await expect(page.locator('#outputShown .d').first()).toBeVisible();
   await expect(page.locator('#outputShown .s').first()).toBeVisible();
+  await settled(page);
   const differences = await page.evaluate(() => {
     // Letters are plain text in #outputShown, so compare text properties only, and for the spans
     // also a border or outline of their own.
@@ -77,10 +78,12 @@ for (const scheme of ['light', 'dark']) {
     // Show the options note too: Symbols on with none to use.
     await page.locator('#symbolChars').fill('');
     await expect(page.locator('#optsNote')).toBeVisible();
+    await settled(page);
     let result = await page.evaluate(contrastFailures);
     expect(result.failures).toEqual([]);
     expect(result.checked).toBeGreaterThan(20);
     await page.locator('#modePassphrase').click();
+    await settled(page);
     result = await page.evaluate(contrastFailures);
     expect(result.failures).toEqual([]);
   });
@@ -173,7 +176,10 @@ test('the theme switch: System, Light and Dark, by mouse and keyboard, saved und
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(testInfo.project.metadata.url);
   const html = page.locator('html');
-  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const bg = async () => {
+    await settled(page);
+    return page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  };
   const stored = () => page.evaluate(() => localStorage.getItem('password-generator.theme'));
 
   await expect(html).toHaveAttribute('data-theme', 'light');
@@ -206,6 +212,7 @@ test('in a passphrase only the number is marked: separators are not underlined',
   await expect(page.locator('#legendSymbols')).toBeHidden();
   for (const sep of ['-', ' ', '.', '_']) {
     await page.locator('#sep').selectOption(sep);
+    await settled(page);
     const marks = await page.evaluate(() => {
       const shown = document.getElementById('outputShown');
       return {
