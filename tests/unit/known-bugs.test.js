@@ -75,12 +75,6 @@ test('saved settings are checked when loaded: a value that is not an object', {
   }
 });
 
-test('the storage key starts with password-generator.', {
-  todo: 'Known bug: the storage key is "password-generator", without the dot every key on xitas.github.io needs'
-}, () => {
-  assert.ok(Settings.KEY.startsWith('password-generator.'), Settings.KEY);
-});
-
 test('with no separator and no capitals, different words never give the same passphrase', {
   todo: 'Known bug: "star" + "table" and "start" + "able" both give "startable", so the strength is a little high'
 }, () => {

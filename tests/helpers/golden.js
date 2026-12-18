@@ -66,7 +66,7 @@ function runCombosInPage(list) {
 
   function read() {
     let saved = null;
-    try { saved = localStorage.getItem('password-generator'); } catch (e) { saved = 'unavailable'; }
+    try { saved = localStorage.getItem('password-generator.settings') ?? localStorage.getItem('password-generator'); } catch (e) { saved = 'unavailable'; }
     return {
       // The password as read out: #outputText when the page has it, else the box's text.
       text: ($('outputText') || $('output')).textContent,

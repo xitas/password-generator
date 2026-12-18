@@ -9,17 +9,18 @@ function memoryStorage(initial = {}) {
   return {
     items,
     getItem: (k) => (k in items ? items[k] : null),
-    setItem: (k, v) => { items[k] = String(v); }
+    setItem: (k, v) => { items[k] = String(v); },
+    removeItem: (k) => { delete items[k]; }
   };
 }
 
-test('saves under the key the original version used', () => {
-  assert.equal(Settings.KEY, 'password-generator');
+test('saves under password-generator.settings', () => {
+  assert.equal(Settings.KEY, 'password-generator.settings');
   assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num']);
   const storage = memoryStorage();
   Settings.save({ mode: 'password', length: '20', upper: true }, () => storage);
-  assert.deepEqual(Object.keys(storage.items), ['password-generator']);
-  assert.equal(storage.items['password-generator'], '{"mode":"password","length":"20","upper":true}');
+  assert.deepEqual(Object.keys(storage.items), ['password-generator.settings']);
+  assert.equal(storage.items['password-generator.settings'], '{"mode":"password","length":"20","upper":true}');
 });
 
 test('loads what was saved, or null when nothing was', () => {
@@ -74,7 +75,7 @@ test('the default storage is localStorage, read inside try', (t) => {
   t.after(() => { delete globalThis.localStorage; });
   globalThis.localStorage = storage;
   Settings.save({ mode: 'passphrase' });
-  assert.equal(storage.items['password-generator'], '{"mode":"passphrase"}');
+  assert.equal(storage.items['password-generator.settings'], '{"mode":"passphrase"}');
   assert.deepEqual(Settings.load(), { mode: 'passphrase' });
   delete globalThis.localStorage; // reading it now throws a ReferenceError, which is caught
   assert.doesNotThrow(() => Settings.save({ mode: 'password' }));
@@ -96,4 +97,24 @@ test('the theme is saved under password-generator.theme, and only a known value 
     assert.equal(Settings.loadTheme(() => memoryStorage({ 'password-generator.theme': bad })), 'system', bad);
   }
   assert.equal(Settings.loadTheme(() => { throw new Error('blocked'); }), 'system');
+});
+
+test('settings under the old key move to the new one, and the old key is deleted', () => {
+  const old = '{"mode":"passphrase","words":"7"}';
+  const storage = memoryStorage({ 'password-generator': old });
+  assert.deepEqual(Settings.load(() => storage), JSON.parse(old));
+  assert.deepEqual(storage.items, { 'password-generator.settings': old });
+  // Read once: the next load finds only the new key.
+  assert.deepEqual(Settings.load(() => storage), JSON.parse(old));
+  // When both exist, the new key wins and the old one still goes.
+  const both = memoryStorage({ 'password-generator': old, 'password-generator.settings': '{"mode":"password"}' });
+  assert.deepEqual(Settings.load(() => both), { mode: 'password' });
+  assert.deepEqual(Object.keys(both.items), ['password-generator.settings']);
+  // A store that can't be written still gives the old settings.
+  const readOnly = { getItem: (k) => (k === 'password-generator' ? old : null), setItem: () => { throw new Error('full'); }, removeItem: () => {} };
+  assert.deepEqual(Settings.load(() => readOnly), JSON.parse(old));
+});
+
+test('the storage key starts with password-generator.', () => {
+  assert.ok(Settings.KEY.startsWith('password-generator.'), Settings.KEY);
 });

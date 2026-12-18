@@ -12,7 +12,8 @@
 const Settings = (function () {
   'use strict';
 
-  const KEY = 'password-generator';
+  const KEY = 'password-generator.settings';
+  const OLD_KEY = 'password-generator'; // before step 2; read once, then deleted
   const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num'];
 
   function defaultStorage() {
@@ -25,9 +26,21 @@ const Settings = (function () {
     } catch (e) { /* storage not available */ }
   }
 
+  /* Settings saved under the old key move to the new one: used if there are no new ones, then deleted. */
+  function migrate(storage) {
+    const old = storage.getItem(OLD_KEY);
+    if (old === null) return;
+    if (storage.getItem(KEY) === null) storage.setItem(KEY, old);
+    storage.removeItem(OLD_KEY);
+  }
+
   function load(getStorage = defaultStorage) {
     let data = null;
-    try { data = JSON.parse(getStorage().getItem(KEY)); } catch (e) { /* ignore */ }
+    try {
+      const storage = getStorage();
+      try { migrate(storage); } catch (e) { /* storage full or read-only: still read what is there */ }
+      data = JSON.parse(storage.getItem(KEY) ?? storage.getItem(OLD_KEY));
+    } catch (e) { /* ignore */ }
     return data;
   }
 
@@ -49,7 +62,7 @@ const Settings = (function () {
     return THEMES.includes(theme) ? theme : 'system';
   }
 
-  return { KEY, FIELDS, save, load, THEME_KEY, THEMES, saveTheme, loadTheme };
+  return { KEY, OLD_KEY, FIELDS, save, load, THEME_KEY, THEMES, saveTheme, loadTheme };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Settings;

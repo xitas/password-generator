@@ -1,6 +1,6 @@
 'use strict';
 
-/* Settings saved by the original app (key "password-generator") still load. */
+/* Settings saved by the original app (key "password-generator") still load, under the new key. */
 const { test, expect } = require('@playwright/test');
 
 const OLD_SAVED = {
@@ -11,7 +11,9 @@ const OLD_SAVED = {
 test('settings saved by the original app load', async ({ page }, testInfo) => {
   await page.addInitScript((saved) => {
     // Seed only an empty store, so a reload keeps what the page saved.
-    if (localStorage.getItem('password-generator') === null) localStorage.setItem('password-generator', saved);
+    if (localStorage.getItem('password-generator') === null && localStorage.getItem('password-generator.settings') === null) {
+      localStorage.setItem('password-generator', saved);
+    }
   }, JSON.stringify(OLD_SAVED));
   await page.goto(testInfo.project.metadata.url);
 
@@ -37,7 +39,8 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
 
   // Changes are saved under the same key at once.
   await page.locator('#lengthNum').fill('41');
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('password-generator')));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('password-generator.settings')));
+  expect(await page.evaluate(() => localStorage.getItem('password-generator'))).toBeNull();
   expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41' });
 
   // And they survive a reload. Chromium from file:// on Linux can lose a localStorage write
@@ -45,4 +48,15 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   if (testInfo.project.name === 'chromium-file') return;
   await page.reload();
   await expect(page.locator('#length')).toHaveValue('41');
+});
+
+test('every storage key the page writes starts with password-generator.', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  await page.locator('#lengthNum').fill('30');
+  await page.getByLabel('Dark', { exact: true }).check();
+  await page.locator('#modePassphrase').click();
+  const keys = await page.evaluate(() => Object.keys(localStorage));
+  expect(keys.sort()).toEqual(['password-generator.settings', 'password-generator.theme']);
+  const session = await page.evaluate(() => Object.keys(sessionStorage));
+  expect(session).toEqual([]);
 });
