@@ -19,10 +19,30 @@ const Entropy = (function () {
     { max: Infinity, label: 'Excellent' }
   ];
 
-  /* length × log2(number of different characters); 0 when only one character is possible. */
+  /* log2 of a BigInt, accurate to about 1e-15 relative. */
+  function log2Big(n) {
+    const bits = n.toString(2).length;
+    if (bits <= 52) return Math.log2(Number(n));
+    return Math.log2(Number(n >> BigInt(bits - 52))) + (bits - 52);
+  }
+
+  /*
+   * Exact: log2 of the number of passwords of this length that use every pool, which
+   * Password.make picks from uniformly. Counted by inclusion-exclusion: all strings, minus
+   * those missing one pool, plus those missing two, and so on. Pools must not share characters.
+   */
   function passwordBits(length, pools) {
-    const size = new Set([].concat(...pools)).size;
-    return size > 1 ? length * Math.log2(size) : 0;
+    const sizes = pools.map((p) => p.length);
+    const total = sizes.reduce((a, b) => a + b, 0);
+    if (total === 0) return 0;
+    let count = 0n;
+    for (let subset = 0; subset < 1 << sizes.length; subset++) {
+      let left = total;
+      let sign = 1n;
+      sizes.forEach((s, i) => { if (subset & (1 << i)) { left -= s; sign = -sign; } });
+      count += sign * BigInt(left) ** BigInt(length);
+    }
+    return count > 0n ? log2Big(count) : 0;
   }
 
   /* words × log2(list size), plus log2(100) for the number. */

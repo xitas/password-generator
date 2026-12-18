@@ -9,13 +9,12 @@ const Charsets = require('../../assets/js/charsets.js');
 const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
 const YEAR = 31557600; // Julian year, 365.25 days
 
-test('password bits: length × log2(distinct characters)', () => {
-  assert.equal(Entropy.passwordBits(20, [Array.from('abcd'), Array.from('efgh')]), 60);
-  assert.equal(Entropy.passwordBits(10, [['a', 'b'], ['b']]), 10); // shared characters count once
+test('password bits: one type is length × log2(size); with more, only passwords that use every type count', () => {
+  assert.equal(Entropy.passwordBits(20, [Array.from('abcdefgh')]), 60);
+  // 8^20 strings, minus the 4^20 with no a-d and the 4^20 with no e-h.
+  assert.equal(Entropy.passwordBits(20, [Array.from('abcd'), Array.from('efgh')]), Math.log2(8 ** 20 - 2 * 4 ** 20));
   assert.equal(Entropy.passwordBits(64, [['x']]), 0); // one possible character: no entropy
   assert.equal(Entropy.passwordBits(8, []), 0);
-  const all = Charsets.buildPools({ upper: true, lower: true, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?' });
-  assert.equal(Entropy.passwordBits(20, all), 20 * Math.log2(75));
 });
 
 test('passphrase bits: words × log2(list size), plus log2(100) for the number', () => {
@@ -98,4 +97,54 @@ test('a letter or digit typed as a symbol does not overstate the strength', () =
     assert.ok(perCharacter <= shannon(pools.flat()) + 1e-9,
       `symbols ${symbolChars}: ${perCharacter.toFixed(4)} bits per character claimed, a draw has ${shannon(pools.flat()).toFixed(4)}`);
   }
+});
+
+test('the strength counts only passwords that have every chosen type', () => {
+  // At most log2(number of passwords that contain every chosen type), by inclusion-exclusion.
+  const types = ['upper', 'lower', 'digits', 'symbols'];
+  for (let mask = 3; mask < 16; mask++) {
+    const chosen = types.filter((_, i) => mask & (1 << i));
+    if (chosen.length < 2) continue;
+    const options = { ...ALL };
+    types.forEach((t) => { options[t] = chosen.includes(t); });
+    const sizes = Charsets.buildPools(options).map((p) => p.length);
+    const total = sizes.reduce((a, b) => a + b, 0);
+    for (const length of [8, 20]) {
+      let count = 0n;
+      for (let subset = 0; subset < 1 << sizes.length; subset++) {
+        let left = total;
+        let sign = 1n;
+        sizes.forEach((s, i) => { if (subset & (1 << i)) { left -= s; sign = -sign; } });
+        count += sign * BigInt(left) ** BigInt(length);
+      }
+      const possible = Math.log2(Number(count));
+      assert.ok(Entropy.passwordBits(length, Charsets.buildPools(options)) <= possible + 1e-9,
+        `${chosen.join('+')} length ${length}: ${Entropy.passwordBits(length, Charsets.buildPools(options)).toFixed(3)} bits claimed, only ${possible.toFixed(3)} possible`);
+    }
+  }
+});
+
+test('password bits equal log2 of a count of every valid password, on small alphabets', () => {
+  for (const [pools, length] of [[[['a', 'b', 'c'], ['1', '2']], 4], [[['a', 'b'], ['1', '2', '3'], ['#']], 5], [[['x']], 6], [[['a', 'b']], 3]]) {
+    const chars = pools.flat();
+    let valid = 0;
+    const walk = (prefix) => {
+      if (prefix.length === length) {
+        if (pools.every((p) => p.some((c) => prefix.includes(c)))) valid++;
+        return;
+      }
+      for (const c of chars) walk(prefix.concat(c));
+    };
+    walk([]);
+    assert.ok(Math.abs(Entropy.passwordBits(length, pools) - Math.log2(valid)) < 1e-12, `${pools.join('|')}: ${valid}`);
+  }
+});
+
+test('password bits stay exact for long passwords with every type', () => {
+  const pools = Charsets.buildPools(ALL);
+  const bits = Entropy.passwordBits(64, pools);
+  // Nearly every 64-character string has every type: about 1 in 10,000 misses the digits
+  // ((65/75)^64), so the count is just under 75^64, by about 0.00016 bits.
+  assert.ok(bits < 64 * Math.log2(75) && bits > 64 * Math.log2(75) - 0.001, String(bits));
+  assert.ok(Entropy.passwordBits(8, pools) < 8 * Math.log2(75) - 1);
 });
