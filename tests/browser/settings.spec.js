@@ -22,7 +22,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await expect(page.locator('#sep')).toHaveValue('.');
   await expect(page.locator('#cap')).not.toBeChecked();
   await expect(page.locator('#num')).not.toBeChecked();
-  const words = (await page.locator('#output').textContent()).split('.');
+  const words = (await page.locator('#outputText').textContent()).split('.');
   expect(words).toHaveLength(7);
   words.forEach((w) => expect(w).toMatch(/^[a-z]+$/));
 
@@ -33,7 +33,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await expect(page.locator('#lower')).toBeChecked();
   await expect(page.locator('#ambiguous')).toBeChecked();
   await expect(page.locator('#symbolChars')).toHaveValue('#$');
-  await expect(page.locator('#output')).toHaveText(/^[a-km-z2-9#$]{33}$/);
+  await expect(page.locator('#outputText')).toHaveText(/^[a-km-z2-9#$]{33}$/);
 
   // Changes are saved under the same key at once.
   await page.locator('#lengthNum').fill('41');

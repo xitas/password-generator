@@ -2,7 +2,7 @@
  "loadSeed": 4242,
  "extras": {
   "initial": {
-   "outputHTML": "kkK<span class=\"d\">4</span>sx<span class=\"d\">5</span>FK<span class=\"d\">8</span>EfuUhR<span class=\"s\">&amp;</span>l<span class=\"d\">7</span>o",
+   "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">kkK<span class=\"d\">4</span>sx<span class=\"d\">5</span>FK<span class=\"d\">8</span>EfuUhR<span class=\"s\">&amp;</span>l<span class=\"d\">7</span>o</span><span id=\"outputText\" class=\"sr-only\">kkK4sx5FK8EfuUhR&amp;l7o</span>",
    "label": "Excellent",
    "bits": "125 bits of entropy",
    "crack": "Time to crack: about trillions of years or more, at 10 billion guesses per second.",
@@ -92,18 +92,19 @@
    }
   ],
   "hidden": {
-   "text": "••••••••",
+   "text": "Hidden",
+   "shown": "••••••••",
    "button": "Show",
    "pressed": "true"
   },
   "hiddenPassphrase": {
-   "text": "•••••••••••••••••••••••••••••••",
+   "text": "Hidden",
    "label": "Generated passphrase"
   },
   "shown": {
    "button": "Hide",
    "pressed": "false",
-   "html": "Drum<span class=\"s\">-</span>Human<span class=\"s\">-</span>Under<span class=\"s\">-</span>Squad<span class=\"s\">-</span>Hedge<span class=\"s\">-</span><span class=\"d\">5</span><span class=\"d\">9</span>"
+   "html": "<span id=\"outputShown\" aria-hidden=\"true\">Drum<span class=\"s\">-</span>Human<span class=\"s\">-</span>Under<span class=\"s\">-</span>Squad<span class=\"s\">-</span>Hedge<span class=\"s\">-</span><span class=\"d\">5</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">Drum-Human-Under-Squad-Hedge-59</span>"
   }
  },
  "combos": [
@@ -120,7 +121,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -148,7 +150,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -176,7 +179,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -204,7 +208,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -232,7 +237,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -260,7 +266,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -288,7 +295,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "MBJMUQJK",
+    "text": "MBJMUQJK",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">MBJMUQJK</span><span id=\"outputText\" class=\"sr-only\">MBJMUQJK</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -316,7 +324,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "YMJZQDBFAUPODSPDIVDZ",
+    "text": "YMJZQDBFAUPODSPDIVDZ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">YMJZQDBFAUPODSPDIVDZ</span><span id=\"outputText\" class=\"sr-only\">YMJZQDBFAUPODSPDIVDZ</span>",
     "outputLabel": "Generated password",
     "level": "4",
     "label": "Strong",
@@ -344,7 +353,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "ICGDWQJHKXBICGYOTCRKDPAQWCYZANAXFHTQGCGDUNEJYHHUBWQBJEPJQCPVGEMK",
+    "text": "ICGDWQJHKXBICGYOTCRKDPAQWCYZANAXFHTQGCGDUNEJYHHUBWQBJEPJQCPVGEMK",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ICGDWQJHKXBICGYOTCRKDPAQWCYZANAXFHTQGCGDUNEJYHHUBWQBJEPJQCPVGEMK</span><span id=\"outputText\" class=\"sr-only\">ICGDWQJHKXBICGYOTCRKDPAQWCYZANAXFHTQGCGDUNEJYHHUBWQBJEPJQCPVGEMK</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -372,7 +382,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "GUGDXTWE",
+    "text": "GUGDXTWE",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">GUGDXTWE</span><span id=\"outputText\" class=\"sr-only\">GUGDXTWE</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -400,7 +411,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "KUMLDEHFWNXWFGGBAUGC",
+    "text": "KUMLDEHFWNXWFGGBAUGC",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">KUMLDEHFWNXWFGGBAUGC</span><span id=\"outputText\" class=\"sr-only\">KUMLDEHFWNXWFGGBAUGC</span>",
     "outputLabel": "Generated password",
     "level": "4",
     "label": "Strong",
@@ -428,7 +440,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "AMQUNQGCKTEVZCLLJDFXLXSPPZLGDPWXLJMTVPEBYWHBGRKLVTWTRSBERKQZSNWF",
+    "text": "AMQUNQGCKTEVZCLLJDFXLXSPPZLGDPWXLJMTVPEBYWHBGRKLVTWTRSBERKQZSNWF",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">AMQUNQGCKTEVZCLLJDFXLXSPPZLGDPWXLJMTVPEBYWHBGRKLVTWTRSBERKQZSNWF</span><span id=\"outputText\" class=\"sr-only\">AMQUNQGCKTEVZCLLJDFXLXSPPZLGDPWXLJMTVPEBYWHBGRKLVTWTRSBERKQZSNWF</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -456,7 +469,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "wapwiawj",
+    "text": "wapwiawj",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">wapwiawj</span><span id=\"outputText\" class=\"sr-only\">wapwiawj</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -484,7 +498,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "klvcetzpsdszblfinjza",
+    "text": "klvcetzpsdszblfinjza",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">klvcetzpsdszblfinjza</span><span id=\"outputText\" class=\"sr-only\">klvcetzpsdszblfinjza</span>",
     "outputLabel": "Generated password",
     "level": "4",
     "label": "Strong",
@@ -512,7 +527,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "blwbqnhpgjdwebgocfjyhakgoabhrsnysgpsgmjscjyhgqhasssgnheoxcfuwxmy",
+    "text": "blwbqnhpgjdwebgocfjyhakgoabhrsnysgpsgmjscjyhgqhasssgnheoxcfuwxmy",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">blwbqnhpgjdwebgocfjyhakgoabhrsnysgpsgmjscjyhgqhasssgnheoxcfuwxmy</span><span id=\"outputText\" class=\"sr-only\">blwbqnhpgjdwebgocfjyhakgoabhrsnysgpsgmjscjyhgqhasssgnheoxcfuwxmy</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -540,7 +556,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "smoibqur",
+    "text": "smoibqur",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">smoibqur</span><span id=\"outputText\" class=\"sr-only\">smoibqur</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -568,7 +585,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "aayjotidbdfwoxbmscax",
+    "text": "aayjotidbdfwoxbmscax",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">aayjotidbdfwoxbmscax</span><span id=\"outputText\" class=\"sr-only\">aayjotidbdfwoxbmscax</span>",
     "outputLabel": "Generated password",
     "level": "4",
     "label": "Strong",
@@ -596,7 +614,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "qnoqjyzktniscvntzozvyuopmopjqjmdkqeubngipuaqfvceuiviqcnsoiscausy",
+    "text": "qnoqjyzktniscvntzozvyuopmopjqjmdkqeubngipuaqfvceuiviqcnsoiscausy",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">qnoqjyzktniscvntzozvyuopmopjqjmdkqeubngipuaqfvceuiviqcnsoiscausy</span><span id=\"outputText\" class=\"sr-only\">qnoqjyzktniscvntzozvyuopmopjqjmdkqeubngipuaqfvceuiviqcnsoiscausy</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -624,7 +643,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "OUBwtqAE",
+    "text": "OUBwtqAE",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">OUBwtqAE</span><span id=\"outputText\" class=\"sr-only\">OUBwtqAE</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -652,7 +672,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "ZakgfVNZvvBLnWgLLSws",
+    "text": "ZakgfVNZvvBLnWgLLSws",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ZakgfVNZvvBLnWgLLSws</span><span id=\"outputText\" class=\"sr-only\">ZakgfVNZvvBLnWgLLSws</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -680,7 +701,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "ZanayLgmOuylFuprHKASCPAKraTEGwhINwaRnCXnClvnuELCyzRgNSLbrffTFDuk",
+    "text": "ZanayLgmOuylFuprHKASCPAKraTEGwhINwaRnCXnClvnuELCyzRgNSLbrffTFDuk",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ZanayLgmOuylFuprHKASCPAKraTEGwhINwaRnCXnClvnuELCyzRgNSLbrffTFDuk</span><span id=\"outputText\" class=\"sr-only\">ZanayLgmOuylFuprHKASCPAKraTEGwhINwaRnCXnClvnuELCyzRgNSLbrffTFDuk</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -708,7 +730,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "zRAaYcqY",
+    "text": "zRAaYcqY",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">zRAaYcqY</span><span id=\"outputText\" class=\"sr-only\">zRAaYcqY</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -736,7 +759,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "wacGLXyGFmFdpcSbTyEb",
+    "text": "wacGLXyGFmFdpcSbTyEb",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">wacGLXyGFmFdpcSbTyEb</span><span id=\"outputText\" class=\"sr-only\">wacGLXyGFmFdpcSbTyEb</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -764,7 +788,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "hqPSKxaLoYMEhmLppACVtEbtqTVqQmRZNQUVypgaySQQoLjBUCyrqxhFLXFWQexe",
+    "text": "hqPSKxaLoYMEhmLppACVtEbtqTVqQmRZNQUVypgaySQQoLjBUCyrqxhFLXFWQexe",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">hqPSKxaLoYMEhmLppACVtEbtqTVqQmRZNQUVypgaySQQoLjBUCyrqxhFLXFWQexe</span><span id=\"outputText\" class=\"sr-only\">hqPSKxaLoYMEhmLppACVtEbtqTVqQmRZNQUVypgaySQQoLjBUCyrqxhFLXFWQexe</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -792,7 +817,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">8</span><span class=\"d\">6</span><span class=\"d\">1</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">3</span><span class=\"d\">0</span><span class=\"d\">5</span>",
+    "text": "86169305",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"d\">1</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">3</span><span class=\"d\">0</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">86169305</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -820,7 +846,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">4</span><span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">1</span><span class=\"d\">7</span><span class=\"d\">2</span><span class=\"d\">1</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">4</span><span class=\"d\">5</span><span class=\"d\">0</span><span class=\"d\">3</span><span class=\"d\">1</span><span class=\"d\">5</span><span class=\"d\">7</span><span class=\"d\">0</span><span class=\"d\">3</span><span class=\"d\">2</span><span class=\"d\">3</span>",
+    "text": "43817219445031570323",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">4</span><span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">1</span><span class=\"d\">7</span><span class=\"d\">2</span><span class=\"d\">1</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">4</span><span class=\"d\">5</span><span class=\"d\">0</span><span class=\"d\">3</span><span class=\"d\">1</span><span class=\"d\">5</span><span class=\"d\">7</span><span class=\"d\">0</span><span class=\"d\">3</span><span class=\"d\">2</span><span class=\"d\">3</span></span><span id=\"outputText\" class=\"sr-only\">43817219445031570323</span>",
     "outputLabel": "Generated password",
     "level": "3",
     "label": "Good",
@@ -848,7 +875,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">3</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">1</span><span class=\"d\">3</span><span class=\"d\">9</span><span class=\"d\">1</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"d\">0</span><span class=\"d\">1</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">0</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">5</span><span class=\"d\">0</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">3</span><span class=\"d\">3</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">3</span><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">4</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">1</span><span class=\"d\">3</span><span class=\"d\">4</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">1</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">4</span><span class=\"d\">6</span><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">4</span><span class=\"d\">0</span><span class=\"d\">0</span><span class=\"d\">4</span><span class=\"d\">8</span><span class=\"d\">8</span>",
+    "text": "2537613912901294220907650223322230925426951342212646096966400488",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">3</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">1</span><span class=\"d\">3</span><span class=\"d\">9</span><span class=\"d\">1</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"d\">0</span><span class=\"d\">1</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">0</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">5</span><span class=\"d\">0</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">3</span><span class=\"d\">3</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">3</span><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">4</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">1</span><span class=\"d\">3</span><span class=\"d\">4</span><span class=\"d\">2</span><span class=\"d\">2</span><span class=\"d\">1</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">4</span><span class=\"d\">6</span><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">4</span><span class=\"d\">0</span><span class=\"d\">0</span><span class=\"d\">4</span><span class=\"d\">8</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">2537613912901294220907650223322230925426951342212646096966400488</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -876,7 +904,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">7</span><span class=\"d\">4</span><span class=\"d\">7</span><span class=\"d\">3</span><span class=\"d\">7</span><span class=\"d\">3</span>",
+    "text": "38747373",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">7</span><span class=\"d\">4</span><span class=\"d\">7</span><span class=\"d\">3</span><span class=\"d\">7</span><span class=\"d\">3</span></span><span id=\"outputText\" class=\"sr-only\">38747373</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -904,7 +933,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">5</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">7</span><span class=\"d\">4</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">3</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">9</span><span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">8</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">7</span>",
+    "text": "59594746953699988527",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">5</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">7</span><span class=\"d\">4</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">3</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">9</span><span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">8</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">59594746953699988527</span>",
     "outputLabel": "Generated password",
     "level": "3",
     "label": "Good",
@@ -932,7 +962,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">7</span><span class=\"d\">9</span><span class=\"d\">3</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"d\">7</span><span class=\"d\">7</span><span class=\"d\">8</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">3</span><span class=\"d\">4</span><span class=\"d\">3</span><span class=\"d\">5</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">3</span><span class=\"d\">6</span><span class=\"d\">7</span><span class=\"d\">5</span><span class=\"d\">8</span><span class=\"d\">2</span><span class=\"d\">7</span><span class=\"d\">5</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"d\">4</span><span class=\"d\">6</span><span class=\"d\">2</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"d\">3</span><span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">9</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">3</span><span class=\"d\">3</span><span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">7</span><span class=\"d\">3</span><span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">7</span>",
+    "text": "7939495263886778769834355247666367582755244627629325926335673567",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">7</span><span class=\"d\">9</span><span class=\"d\">3</span><span class=\"d\">9</span><span class=\"d\">4</span><span class=\"d\">9</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"d\">7</span><span class=\"d\">7</span><span class=\"d\">8</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">3</span><span class=\"d\">4</span><span class=\"d\">3</span><span class=\"d\">5</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">3</span><span class=\"d\">6</span><span class=\"d\">7</span><span class=\"d\">5</span><span class=\"d\">8</span><span class=\"d\">2</span><span class=\"d\">7</span><span class=\"d\">5</span><span class=\"d\">5</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"d\">4</span><span class=\"d\">6</span><span class=\"d\">2</span><span class=\"d\">7</span><span class=\"d\">6</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"d\">3</span><span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">9</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">3</span><span class=\"d\">3</span><span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">7</span><span class=\"d\">3</span><span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">7939495263886778769834355247666367582755244627629325926335673567</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -960,7 +991,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">3</span>M<span class=\"d\">9</span>RP<span class=\"d\">7</span><span class=\"d\">2</span><span class=\"d\">6</span>",
+    "text": "3M9RP726",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">3</span>M<span class=\"d\">9</span>RP<span class=\"d\">7</span><span class=\"d\">2</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">3M9RP726</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -988,7 +1020,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "R<span class=\"d\">1</span>CA<span class=\"d\">3</span><span class=\"d\">7</span>PJI<span class=\"d\">6</span>WGYFWUQQKU",
+    "text": "R1CA37PJI6WGYFWUQQKU",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">R<span class=\"d\">1</span>CA<span class=\"d\">3</span><span class=\"d\">7</span>PJI<span class=\"d\">6</span>WGYFWUQQKU</span><span id=\"outputText\" class=\"sr-only\">R1CA37PJI6WGYFWUQQKU</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1016,7 +1049,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">7</span>HLX<span class=\"d\">4</span>PISPDI<span class=\"d\">0</span>N<span class=\"d\">4</span>XRGJG<span class=\"d\">5</span>JD<span class=\"d\">5</span>TGY<span class=\"d\">8</span>IRJQ<span class=\"d\">3</span>YHFQM<span class=\"d\">0</span>EKDC<span class=\"d\">3</span>EWZS<span class=\"d\">9</span>NRMBCA<span class=\"d\">2</span>GI<span class=\"d\">4</span><span class=\"d\">4</span><span class=\"d\">4</span>IF<span class=\"d\">9</span><span class=\"d\">3</span>",
+    "text": "7HLX4PISPDI0N4XRGJG5JD5TGY8IRJQ3YHFQM0EKDC3EWZS9NRMBCA2GI444IF93",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">7</span>HLX<span class=\"d\">4</span>PISPDI<span class=\"d\">0</span>N<span class=\"d\">4</span>XRGJG<span class=\"d\">5</span>JD<span class=\"d\">5</span>TGY<span class=\"d\">8</span>IRJQ<span class=\"d\">3</span>YHFQM<span class=\"d\">0</span>EKDC<span class=\"d\">3</span>EWZS<span class=\"d\">9</span>NRMBCA<span class=\"d\">2</span>GI<span class=\"d\">4</span><span class=\"d\">4</span><span class=\"d\">4</span>IF<span class=\"d\">9</span><span class=\"d\">3</span></span><span id=\"outputText\" class=\"sr-only\">7HLX4PISPDI0N4XRGJG5JD5TGY8IRJQ3YHFQM0EKDC3EWZS9NRMBCA2GI444IF93</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1044,7 +1078,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "KK<span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">9</span>LRK",
+    "text": "KK669LRK",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">KK<span class=\"d\">6</span><span class=\"d\">6</span><span class=\"d\">9</span>LRK</span><span id=\"outputText\" class=\"sr-only\">KK669LRK</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1072,7 +1107,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "S<span class=\"d\">9</span>BH<span class=\"d\">6</span>ZJJUUY<span class=\"d\">7</span>EPDJEVHQ",
+    "text": "S9BH6ZJJUUY7EPDJEVHQ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">S<span class=\"d\">9</span>BH<span class=\"d\">6</span>ZJJUUY<span class=\"d\">7</span>EPDJEVHQ</span><span id=\"outputText\" class=\"sr-only\">S9BH6ZJJUUY7EPDJEVHQ</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1100,7 +1136,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">6</span>VBGV<span class=\"d\">5</span>F<span class=\"d\">3</span>AB<span class=\"d\">3</span>AUG<span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">6</span>CCTRFBG<span class=\"d\">5</span><span class=\"d\">8</span><span class=\"d\">6</span>FANZZQJA<span class=\"d\">4</span>QV<span class=\"d\">9</span><span class=\"d\">4</span>XJH<span class=\"d\">6</span>E<span class=\"d\">6</span><span class=\"d\">7</span>JKZPENS<span class=\"d\">4</span>DTSQSEEXJ",
+    "text": "6VBGV5F3AB3AUG986CCTRFBG586FANZZQJA4QV94XJH6E67JKZPENS4DTSQSEEXJ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">6</span>VBGV<span class=\"d\">5</span>F<span class=\"d\">3</span>AB<span class=\"d\">3</span>AUG<span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">6</span>CCTRFBG<span class=\"d\">5</span><span class=\"d\">8</span><span class=\"d\">6</span>FANZZQJA<span class=\"d\">4</span>QV<span class=\"d\">9</span><span class=\"d\">4</span>XJH<span class=\"d\">6</span>E<span class=\"d\">6</span><span class=\"d\">7</span>JKZPENS<span class=\"d\">4</span>DTSQSEEXJ</span><span id=\"outputText\" class=\"sr-only\">6VBGV5F3AB3AUG986CCTRFBG586FANZZQJA4QV94XJH6E67JKZPENS4DTSQSEEXJ</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1128,7 +1165,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">6</span><span class=\"d\">6</span>vjwn<span class=\"d\">5</span>v",
+    "text": "66vjwn5v",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">6</span><span class=\"d\">6</span>vjwn<span class=\"d\">5</span>v</span><span id=\"outputText\" class=\"sr-only\">66vjwn5v</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1156,7 +1194,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "phw<span class=\"d\">5</span><span class=\"d\">8</span>t<span class=\"d\">9</span>vjl<span class=\"d\">4</span>irtdxdmw<span class=\"d\">8</span>",
+    "text": "phw58t9vjl4irtdxdmw8",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">phw<span class=\"d\">5</span><span class=\"d\">8</span>t<span class=\"d\">9</span>vjl<span class=\"d\">4</span>irtdxdmw<span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">phw58t9vjl4irtdxdmw8</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1184,7 +1223,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "qqpiet<span class=\"d\">8</span>yokt<span class=\"d\">7</span>nbznfjj<span class=\"d\">8</span>e<span class=\"d\">2</span><span class=\"d\">5</span>fo<span class=\"d\">6</span>crfxiao<span class=\"d\">6</span>bwf<span class=\"d\">1</span>jndzin<span class=\"d\">4</span>fjn<span class=\"d\">7</span><span class=\"d\">9</span>we<span class=\"d\">9</span><span class=\"d\">7</span>oneyjt<span class=\"d\">3</span>wdb",
+    "text": "qqpiet8yokt7nbznfjj8e25fo6crfxiao6bwf1jndzin4fjn79we97oneyjt3wdb",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">qqpiet<span class=\"d\">8</span>yokt<span class=\"d\">7</span>nbznfjj<span class=\"d\">8</span>e<span class=\"d\">2</span><span class=\"d\">5</span>fo<span class=\"d\">6</span>crfxiao<span class=\"d\">6</span>bwf<span class=\"d\">1</span>jndzin<span class=\"d\">4</span>fjn<span class=\"d\">7</span><span class=\"d\">9</span>we<span class=\"d\">9</span><span class=\"d\">7</span>oneyjt<span class=\"d\">3</span>wdb</span><span id=\"outputText\" class=\"sr-only\">qqpiet8yokt7nbznfjj8e25fo6crfxiao6bwf1jndzin4fjn79we97oneyjt3wdb</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1212,7 +1252,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">3</span>temt<span class=\"d\">7</span>vv",
+    "text": "3temt7vv",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">3</span>temt<span class=\"d\">7</span>vv</span><span id=\"outputText\" class=\"sr-only\">3temt7vv</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1240,7 +1281,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "t<span class=\"d\">3</span>c<span class=\"d\">8</span>mtqmeqtkeocav<span class=\"d\">8</span><span class=\"d\">3</span>p",
+    "text": "t3c8mtqmeqtkeocav83p",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">t<span class=\"d\">3</span>c<span class=\"d\">8</span>mtqmeqtkeocav<span class=\"d\">8</span><span class=\"d\">3</span>p</span><span id=\"outputText\" class=\"sr-only\">t3c8mtqmeqtkeocav83p</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1268,7 +1310,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "nqatzxjwgcwve<span class=\"d\">8</span>e<span class=\"d\">3</span>x<span class=\"d\">8</span><span class=\"d\">7</span>rnm<span class=\"d\">6</span>fsgfpa<span class=\"d\">2</span>j<span class=\"d\">5</span><span class=\"d\">9</span>avehm<span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">4</span>kvf<span class=\"d\">4</span>o<span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">6</span>hmdh<span class=\"d\">9</span>j<span class=\"d\">8</span><span class=\"d\">4</span>hjw<span class=\"d\">9</span>gaj",
+    "text": "nqatzxjwgcwve8e3x87rnm6fsgfpa2j59avehm564kvf4o566hmdh9j84hjw9gaj",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">nqatzxjwgcwve<span class=\"d\">8</span>e<span class=\"d\">3</span>x<span class=\"d\">8</span><span class=\"d\">7</span>rnm<span class=\"d\">6</span>fsgfpa<span class=\"d\">2</span>j<span class=\"d\">5</span><span class=\"d\">9</span>avehm<span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">4</span>kvf<span class=\"d\">4</span>o<span class=\"d\">5</span><span class=\"d\">6</span><span class=\"d\">6</span>hmdh<span class=\"d\">9</span>j<span class=\"d\">8</span><span class=\"d\">4</span>hjw<span class=\"d\">9</span>gaj</span><span id=\"outputText\" class=\"sr-only\">nqatzxjwgcwve8e3x87rnm6fsgfpa2j59avehm564kvf4o566hmdh9j84hjw9gaj</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1296,7 +1339,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "jTj<span class=\"d\">8</span>QQXP",
+    "text": "jTj8QQXP",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">jTj<span class=\"d\">8</span>QQXP</span><span id=\"outputText\" class=\"sr-only\">jTj8QQXP</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1324,7 +1368,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "imcvlpJ<span class=\"d\">5</span>R<span class=\"d\">0</span>GT<span class=\"d\">6</span>LqRYHtl",
+    "text": "imcvlpJ5R0GT6LqRYHtl",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">imcvlpJ<span class=\"d\">5</span>R<span class=\"d\">0</span>GT<span class=\"d\">6</span>LqRYHtl</span><span id=\"outputText\" class=\"sr-only\">imcvlpJ5R0GT6LqRYHtl</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1352,7 +1397,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "KLc<span class=\"d\">8</span>EF<span class=\"d\">4</span>DaibUDrQHrMerLME<span class=\"d\">4</span>xgffAZvIQdOAx<span class=\"d\">2</span>i<span class=\"d\">6</span>GlGCc<span class=\"d\">4</span>g<span class=\"d\">2</span>ZjRzEgo<span class=\"d\">0</span>TIPmDnAO",
+    "text": "KLc8EF4DaibUDrQHrMerLME4xgffAZvIQdOAx2i6GlGCc4g2ZjRzEgo0TIPmDnAO",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">KLc<span class=\"d\">8</span>EF<span class=\"d\">4</span>DaibUDrQHrMerLME<span class=\"d\">4</span>xgffAZvIQdOAx<span class=\"d\">2</span>i<span class=\"d\">6</span>GlGCc<span class=\"d\">4</span>g<span class=\"d\">2</span>ZjRzEgo<span class=\"d\">0</span>TIPmDnAO</span><span id=\"outputText\" class=\"sr-only\">KLc8EF4DaibUDrQHrMerLME4xgffAZvIQdOAx2i6GlGCc4g2ZjRzEgo0TIPmDnAO</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1380,7 +1426,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "ew<span class=\"d\">9</span>VSxCE",
+    "text": "ew9VSxCE",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ew<span class=\"d\">9</span>VSxCE</span><span id=\"outputText\" class=\"sr-only\">ew9VSxCE</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1408,7 +1455,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "R<span class=\"d\">2</span>UYC<span class=\"d\">4</span>KcbixpmfFizQ<span class=\"d\">5</span>j",
+    "text": "R2UYC4KcbixpmfFizQ5j",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">R<span class=\"d\">2</span>UYC<span class=\"d\">4</span>KcbixpmfFizQ<span class=\"d\">5</span>j</span><span id=\"outputText\" class=\"sr-only\">R2UYC4KcbixpmfFizQ5j</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1436,7 +1484,8 @@
     "symbols": false
    },
    "expected": {
-    "outputHTML": "qnZrbtdyC<span class=\"d\">4</span>u<span class=\"d\">3</span>d<span class=\"d\">5</span>RLU<span class=\"d\">5</span>zxDgBmttoetJ<span class=\"d\">2</span>gegzhVCvthP<span class=\"d\">8</span>T<span class=\"d\">8</span>rzVMqDaxakyGF<span class=\"d\">5</span>YWBbM",
+    "text": "qnZrbtdyC4u3d5RLU5zxDgBmttoetJ2gegzhVCvthP8T8rzVMqDaxakyGF5YWBbM",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">qnZrbtdyC<span class=\"d\">4</span>u<span class=\"d\">3</span>d<span class=\"d\">5</span>RLU<span class=\"d\">5</span>zxDgBmttoetJ<span class=\"d\">2</span>gegzhVCvthP<span class=\"d\">8</span>T<span class=\"d\">8</span>rzVMqDaxakyGF<span class=\"d\">5</span>YWBbM</span><span id=\"outputText\" class=\"sr-only\">qnZrbtdyC4u3d5RLU5zxDgBmttoetJ2gegzhVCvthP8T8rzVMqDaxakyGF5YWBbM</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1464,7 +1513,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"s\">_</span><span class=\"s\">@</span><span class=\"s\">_</span>",
+    "text": "__?$&_@_",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"s\">_</span><span class=\"s\">@</span><span class=\"s\">_</span></span><span id=\"outputText\" class=\"sr-only\">__?$&amp;_@_</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -1492,7 +1542,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">@</span><span class=\"s\">?</span><span class=\"s\">%</span><span class=\"s\">+</span><span class=\"s\">_</span><span class=\"s\">@</span><span class=\"s\">_</span><span class=\"s\">^</span><span class=\"s\">*</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">+</span><span class=\"s\">#</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">_</span><span class=\"s\">#</span>",
+    "text": "^$@?%+_@_^*^$+#&##_#",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">@</span><span class=\"s\">?</span><span class=\"s\">%</span><span class=\"s\">+</span><span class=\"s\">_</span><span class=\"s\">@</span><span class=\"s\">_</span><span class=\"s\">^</span><span class=\"s\">*</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">+</span><span class=\"s\">#</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">_</span><span class=\"s\">#</span></span><span id=\"outputText\" class=\"sr-only\">^$@?%+_@_^*^$+#&amp;##_#</span>",
     "outputLabel": "Generated password",
     "level": "3",
     "label": "Good",
@@ -1520,7 +1571,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">%</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">&amp;</span><span class=\"s\">$</span><span class=\"s\">%</span><span class=\"s\">^</span><span class=\"s\">!</span><span class=\"s\">*</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">*</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">@</span><span class=\"s\">*</span><span class=\"s\">_</span><span class=\"s\">=</span><span class=\"s\">_</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">^</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"s\">?</span><span class=\"s\">%</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">+</span><span class=\"s\">-</span><span class=\"s\">%</span><span class=\"s\">$</span><span class=\"s\">%</span><span class=\"s\">_</span><span class=\"s\">=</span><span class=\"s\">_</span><span class=\"s\">%</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">-</span><span class=\"s\">#</span><span class=\"s\">+</span><span class=\"s\">_</span><span class=\"s\">#</span><span class=\"s\">%</span><span class=\"s\">^</span><span class=\"s\">!</span><span class=\"s\">&amp;</span><span class=\"s\">@</span><span class=\"s\">+</span><span class=\"s\">^</span><span class=\"s\">?</span><span class=\"s\">#</span><span class=\"s\">!</span><span class=\"s\">&amp;</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">*</span><span class=\"s\">+</span>",
+    "text": "%__?!+=&$%^!*?!*&#@*_=_+=^***?%&#+-%$%_=_%!!-#+_#%^!&@+^?#!&!!*+",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">%</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">&amp;</span><span class=\"s\">$</span><span class=\"s\">%</span><span class=\"s\">^</span><span class=\"s\">!</span><span class=\"s\">*</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">*</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">@</span><span class=\"s\">*</span><span class=\"s\">_</span><span class=\"s\">=</span><span class=\"s\">_</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">^</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"s\">?</span><span class=\"s\">%</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">+</span><span class=\"s\">-</span><span class=\"s\">%</span><span class=\"s\">$</span><span class=\"s\">%</span><span class=\"s\">_</span><span class=\"s\">=</span><span class=\"s\">_</span><span class=\"s\">%</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">-</span><span class=\"s\">#</span><span class=\"s\">+</span><span class=\"s\">_</span><span class=\"s\">#</span><span class=\"s\">%</span><span class=\"s\">^</span><span class=\"s\">!</span><span class=\"s\">&amp;</span><span class=\"s\">@</span><span class=\"s\">+</span><span class=\"s\">^</span><span class=\"s\">?</span><span class=\"s\">#</span><span class=\"s\">!</span><span class=\"s\">&amp;</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">*</span><span class=\"s\">+</span></span><span id=\"outputText\" class=\"sr-only\">%__?!+=&amp;$%^!*?!*&amp;#@*_=_+=^***?%&amp;#+-%$%_=_%!!-#+_#%^!&amp;@+^?#!&amp;!!*+</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1548,7 +1600,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">#</span><span class=\"s\">=</span><span class=\"s\">!</span><span class=\"s\">%</span><span class=\"s\">&amp;</span><span class=\"s\">=</span><span class=\"s\">-</span><span class=\"s\">=</span>",
+    "text": "#=!%&=-=",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">#</span><span class=\"s\">=</span><span class=\"s\">!</span><span class=\"s\">%</span><span class=\"s\">&amp;</span><span class=\"s\">=</span><span class=\"s\">-</span><span class=\"s\">=</span></span><span id=\"outputText\" class=\"sr-only\">#=!%&amp;=-=</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -1576,7 +1629,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">^</span><span class=\"s\">%</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">$</span><span class=\"s\">*</span><span class=\"s\">@</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">=</span><span class=\"s\">+</span><span class=\"s\">$</span><span class=\"s\">+</span><span class=\"s\">-</span><span class=\"s\">!</span><span class=\"s\">%</span><span class=\"s\">?</span><span class=\"s\">^</span><span class=\"s\">_</span><span class=\"s\">#</span>",
+    "text": "^%_?$*@!!=+$+-!%?^_#",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">^</span><span class=\"s\">%</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">$</span><span class=\"s\">*</span><span class=\"s\">@</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">=</span><span class=\"s\">+</span><span class=\"s\">$</span><span class=\"s\">+</span><span class=\"s\">-</span><span class=\"s\">!</span><span class=\"s\">%</span><span class=\"s\">?</span><span class=\"s\">^</span><span class=\"s\">_</span><span class=\"s\">#</span></span><span id=\"outputText\" class=\"sr-only\">^%_?$*@!!=+$+-!%?^_#</span>",
     "outputLabel": "Generated password",
     "level": "3",
     "label": "Good",
@@ -1604,7 +1658,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">@</span><span class=\"s\">@</span><span class=\"s\">-</span><span class=\"s\">^</span><span class=\"s\">#</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">+</span><span class=\"s\">^</span><span class=\"s\">?</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">_</span><span class=\"s\">-</span><span class=\"s\">+</span><span class=\"s\">@</span><span class=\"s\">?</span><span class=\"s\">&amp;</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">#</span><span class=\"s\">?</span><span class=\"s\">^</span><span class=\"s\">^</span><span class=\"s\">+</span><span class=\"s\">$</span><span class=\"s\">-</span><span class=\"s\">&amp;</span><span class=\"s\">=</span><span class=\"s\">#</span><span class=\"s\">_</span><span class=\"s\">&amp;</span><span class=\"s\">@</span><span class=\"s\">^</span><span class=\"s\">=</span><span class=\"s\">=</span><span class=\"s\">?</span><span class=\"s\">@</span><span class=\"s\">+</span><span class=\"s\">@</span><span class=\"s\">*</span><span class=\"s\">^</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">$</span><span class=\"s\">?</span><span class=\"s\">*</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">%</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">%</span><span class=\"s\">$</span><span class=\"s\">%</span><span class=\"s\">$</span><span class=\"s\">^</span><span class=\"s\">%</span><span class=\"s\">#</span><span class=\"s\">*</span><span class=\"s\">-</span>",
+    "text": "@@-^#&##+^?^$_-+@?&!!__#?^^+$-&=#_&@^==?@+@*^_?$?*-_%+=%$%$^%#*-",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">@</span><span class=\"s\">@</span><span class=\"s\">-</span><span class=\"s\">^</span><span class=\"s\">#</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">+</span><span class=\"s\">^</span><span class=\"s\">?</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">_</span><span class=\"s\">-</span><span class=\"s\">+</span><span class=\"s\">@</span><span class=\"s\">?</span><span class=\"s\">&amp;</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">#</span><span class=\"s\">?</span><span class=\"s\">^</span><span class=\"s\">^</span><span class=\"s\">+</span><span class=\"s\">$</span><span class=\"s\">-</span><span class=\"s\">&amp;</span><span class=\"s\">=</span><span class=\"s\">#</span><span class=\"s\">_</span><span class=\"s\">&amp;</span><span class=\"s\">@</span><span class=\"s\">^</span><span class=\"s\">=</span><span class=\"s\">=</span><span class=\"s\">?</span><span class=\"s\">@</span><span class=\"s\">+</span><span class=\"s\">@</span><span class=\"s\">*</span><span class=\"s\">^</span><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"s\">$</span><span class=\"s\">?</span><span class=\"s\">*</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">%</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">%</span><span class=\"s\">$</span><span class=\"s\">%</span><span class=\"s\">$</span><span class=\"s\">^</span><span class=\"s\">%</span><span class=\"s\">#</span><span class=\"s\">*</span><span class=\"s\">-</span></span><span id=\"outputText\" class=\"sr-only\">@@-^#&amp;##+^?^$_-+@?&amp;!!__#?^^+$-&amp;=#_&amp;@^==?@+@*^_?$?*-_%+=%$%$^%#*-</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1632,7 +1687,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">%</span><span class=\"s\">#</span>WKF<span class=\"s\">+</span><span class=\"s\">-</span>Y",
+    "text": "%#WKF+-Y",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">%</span><span class=\"s\">#</span>WKF<span class=\"s\">+</span><span class=\"s\">-</span>Y</span><span id=\"outputText\" class=\"sr-only\">%#WKF+-Y</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1660,7 +1716,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "CP<span class=\"s\">#</span><span class=\"s\">=</span><span class=\"s\">*</span><span class=\"s\">#</span>TOJ<span class=\"s\">_</span>N<span class=\"s\">*</span>Z<span class=\"s\">#</span><span class=\"s\">^</span><span class=\"s\">!</span><span class=\"s\">-</span><span class=\"s\">&amp;</span><span class=\"s\">_</span>T",
+    "text": "CP#=*#TOJ_N*Z#^!-&_T",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">CP<span class=\"s\">#</span><span class=\"s\">=</span><span class=\"s\">*</span><span class=\"s\">#</span>TOJ<span class=\"s\">_</span>N<span class=\"s\">*</span>Z<span class=\"s\">#</span><span class=\"s\">^</span><span class=\"s\">!</span><span class=\"s\">-</span><span class=\"s\">&amp;</span><span class=\"s\">_</span>T</span><span id=\"outputText\" class=\"sr-only\">CP#=*#TOJ_N*Z#^!-&amp;_T</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1688,7 +1745,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">*</span>YWAC<span class=\"s\">!</span>K<span class=\"s\">*</span>KC<span class=\"s\">*</span><span class=\"s\">+</span>MO<span class=\"s\">^</span><span class=\"s\">&amp;</span><span class=\"s\">#</span>XEA<span class=\"s\">!</span>VMJAW<span class=\"s\">@</span>VS<span class=\"s\">@</span>O<span class=\"s\">&amp;</span>ALIN<span class=\"s\">-</span><span class=\"s\">&amp;</span>T<span class=\"s\">!</span>U<span class=\"s\">?</span><span class=\"s\">?</span>G<span class=\"s\">-</span><span class=\"s\">^</span>PLXAFK<span class=\"s\">^</span><span class=\"s\">_</span>VPB<span class=\"s\">@</span><span class=\"s\">=</span><span class=\"s\">%</span><span class=\"s\">%</span>YBJ",
+    "text": "*YWAC!K*KC*+MO^&#XEA!VMJAW@VS@O&ALIN-&T!U??G-^PLXAFK^_VPB@=%%YBJ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">*</span>YWAC<span class=\"s\">!</span>K<span class=\"s\">*</span>KC<span class=\"s\">*</span><span class=\"s\">+</span>MO<span class=\"s\">^</span><span class=\"s\">&amp;</span><span class=\"s\">#</span>XEA<span class=\"s\">!</span>VMJAW<span class=\"s\">@</span>VS<span class=\"s\">@</span>O<span class=\"s\">&amp;</span>ALIN<span class=\"s\">-</span><span class=\"s\">&amp;</span>T<span class=\"s\">!</span>U<span class=\"s\">?</span><span class=\"s\">?</span>G<span class=\"s\">-</span><span class=\"s\">^</span>PLXAFK<span class=\"s\">^</span><span class=\"s\">_</span>VPB<span class=\"s\">@</span><span class=\"s\">=</span><span class=\"s\">%</span><span class=\"s\">%</span>YBJ</span><span id=\"outputText\" class=\"sr-only\">*YWAC!K*KC*+MO^&amp;#XEA!VMJAW@VS@O&amp;ALIN-&amp;T!U??G-^PLXAFK^_VPB@=%%YBJ</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1716,7 +1774,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "WFK<span class=\"s\">&amp;</span><span class=\"s\">_</span>Z<span class=\"s\">*</span>E",
+    "text": "WFK&_Z*E",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">WFK<span class=\"s\">&amp;</span><span class=\"s\">_</span>Z<span class=\"s\">*</span>E</span><span id=\"outputText\" class=\"sr-only\">WFK&amp;_Z*E</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1744,7 +1803,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "XG<span class=\"s\">*</span><span class=\"s\">=</span>FNANLF<span class=\"s\">*</span>V<span class=\"s\">+</span><span class=\"s\">?</span><span class=\"s\">?</span>Z<span class=\"s\">%</span><span class=\"s\">^</span>WK",
+    "text": "XG*=FNANLF*V+??Z%^WK",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">XG<span class=\"s\">*</span><span class=\"s\">=</span>FNANLF<span class=\"s\">*</span>V<span class=\"s\">+</span><span class=\"s\">?</span><span class=\"s\">?</span>Z<span class=\"s\">%</span><span class=\"s\">^</span>WK</span><span id=\"outputText\" class=\"sr-only\">XG*=FNANLF*V+??Z%^WK</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1772,7 +1832,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "LPBE<span class=\"s\">@</span>WXJ<span class=\"s\">^</span><span class=\"s\">?</span>FJYX<span class=\"s\">*</span>G<span class=\"s\">+</span>UT<span class=\"s\">+</span>DZ<span class=\"s\">?</span><span class=\"s\">-</span><span class=\"s\">+</span><span class=\"s\">@</span>D<span class=\"s\">+</span><span class=\"s\">@</span><span class=\"s\">!</span>PMUERSA<span class=\"s\">-</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">#</span><span class=\"s\">!</span><span class=\"s\">?</span>PV<span class=\"s\">!</span>FNEV<span class=\"s\">#</span>U<span class=\"s\">=</span><span class=\"s\">+</span>HHM<span class=\"s\">@</span>V<span class=\"s\">_</span>W<span class=\"s\">=</span><span class=\"s\">-</span><span class=\"s\">#</span>",
+    "text": "LPBE@WXJ^?FJYX*G+UT+DZ?-+@D+@!PMUERSA-?!#!?PV!FNEV#U=+HHM@V_W=-#",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">LPBE<span class=\"s\">@</span>WXJ<span class=\"s\">^</span><span class=\"s\">?</span>FJYX<span class=\"s\">*</span>G<span class=\"s\">+</span>UT<span class=\"s\">+</span>DZ<span class=\"s\">?</span><span class=\"s\">-</span><span class=\"s\">+</span><span class=\"s\">@</span>D<span class=\"s\">+</span><span class=\"s\">@</span><span class=\"s\">!</span>PMUERSA<span class=\"s\">-</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">#</span><span class=\"s\">!</span><span class=\"s\">?</span>PV<span class=\"s\">!</span>FNEV<span class=\"s\">#</span>U<span class=\"s\">=</span><span class=\"s\">+</span>HHM<span class=\"s\">@</span>V<span class=\"s\">_</span>W<span class=\"s\">=</span><span class=\"s\">-</span><span class=\"s\">#</span></span><span id=\"outputText\" class=\"sr-only\">LPBE@WXJ^?FJYX*G+UT+DZ?-+@D+@!PMUERSA-?!#!?PV!FNEV#U=+HHM@V_W=-#</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1800,7 +1861,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">&amp;</span><span class=\"s\">@</span><span class=\"s\">@</span>r<span class=\"s\">-</span>is<span class=\"s\">!</span>",
+    "text": "&@@r-is!",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">&amp;</span><span class=\"s\">@</span><span class=\"s\">@</span>r<span class=\"s\">-</span>is<span class=\"s\">!</span></span><span id=\"outputText\" class=\"sr-only\">&amp;@@r-is!</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1828,7 +1890,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">_</span>xzytin<span class=\"s\">#</span><span class=\"s\">^</span><span class=\"s\">$</span>k<span class=\"s\">&amp;</span><span class=\"s\">=</span>lucum<span class=\"s\">$</span>o",
+    "text": "_xzytin#^$k&=lucum$o",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">_</span>xzytin<span class=\"s\">#</span><span class=\"s\">^</span><span class=\"s\">$</span>k<span class=\"s\">&amp;</span><span class=\"s\">=</span>lucum<span class=\"s\">$</span>o</span><span id=\"outputText\" class=\"sr-only\">_xzytin#^$k&amp;=lucum$o</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1856,7 +1919,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "ivhnd<span class=\"s\">@</span>a<span class=\"s\">#</span><span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"s\">@</span>z<span class=\"s\">#</span>fqgk<span class=\"s\">*</span><span class=\"s\">_</span><span class=\"s\">#</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">?</span>bj<span class=\"s\">_</span>n<span class=\"s\">@</span><span class=\"s\">?</span>oncuwg<span class=\"s\">#</span><span class=\"s\">+</span>q<span class=\"s\">$</span><span class=\"s\">!</span><span class=\"s\">^</span>msa<span class=\"s\">+</span>him<span class=\"s\">^</span>vy<span class=\"s\">+</span>ka<span class=\"s\">^</span>p<span class=\"s\">^</span>rwpu<span class=\"s\">-</span><span class=\"s\">_</span>h",
+    "text": "ivhnd@a#$&@z#fqgk*_#^$?bj_n@?oncuwg#+q$!^msa+him^vy+ka^p^rwpu-_h",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ivhnd<span class=\"s\">@</span>a<span class=\"s\">#</span><span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"s\">@</span>z<span class=\"s\">#</span>fqgk<span class=\"s\">*</span><span class=\"s\">_</span><span class=\"s\">#</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">?</span>bj<span class=\"s\">_</span>n<span class=\"s\">@</span><span class=\"s\">?</span>oncuwg<span class=\"s\">#</span><span class=\"s\">+</span>q<span class=\"s\">$</span><span class=\"s\">!</span><span class=\"s\">^</span>msa<span class=\"s\">+</span>him<span class=\"s\">^</span>vy<span class=\"s\">+</span>ka<span class=\"s\">^</span>p<span class=\"s\">^</span>rwpu<span class=\"s\">-</span><span class=\"s\">_</span>h</span><span id=\"outputText\" class=\"sr-only\">ivhnd@a#$&amp;@z#fqgk*_#^$?bj_n@?oncuwg#+q$!^msa+him^vy+ka^p^rwpu-_h</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1884,7 +1948,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "j<span class=\"s\">*</span><span class=\"s\">^</span>z<span class=\"s\">?</span>a<span class=\"s\">#</span>k",
+    "text": "j*^z?a#k",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">j<span class=\"s\">*</span><span class=\"s\">^</span>z<span class=\"s\">?</span>a<span class=\"s\">#</span>k</span><span id=\"outputText\" class=\"sr-only\">j*^z?a#k</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1912,7 +1977,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "h<span class=\"s\">@</span>vt<span class=\"s\">#</span>pao<span class=\"s\">^</span>eyy<span class=\"s\">%</span>ts<span class=\"s\">-</span><span class=\"s\">^</span>ccx",
+    "text": "h@vt#pao^eyy%ts-^ccx",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">h<span class=\"s\">@</span>vt<span class=\"s\">#</span>pao<span class=\"s\">^</span>eyy<span class=\"s\">%</span>ts<span class=\"s\">-</span><span class=\"s\">^</span>ccx</span><span id=\"outputText\" class=\"sr-only\">h@vt#pao^eyy%ts-^ccx</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1940,7 +2006,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">#</span>zwhk<span class=\"s\">^</span>bfsb<span class=\"s\">+</span>d<span class=\"s\">?</span>y<span class=\"s\">$</span>m<span class=\"s\">_</span>i<span class=\"s\">-</span>cgo<span class=\"s\">+</span>ud<span class=\"s\">+</span><span class=\"s\">-</span>q<span class=\"s\">^</span>q<span class=\"s\">&amp;</span>c<span class=\"s\">?</span>rnjrteb<span class=\"s\">+</span>upj<span class=\"s\">?</span>n<span class=\"s\">!</span><span class=\"s\">&amp;</span>vn<span class=\"s\">_</span>co<span class=\"s\">&amp;</span>k<span class=\"s\">?</span>ycxt<span class=\"s\">@</span>nj<span class=\"s\">_</span>",
+    "text": "#zwhk^bfsb+d?y$m_i-cgo+ud+-q^q&c?rnjrteb+upj?n!&vn_co&k?ycxt@nj_",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">#</span>zwhk<span class=\"s\">^</span>bfsb<span class=\"s\">+</span>d<span class=\"s\">?</span>y<span class=\"s\">$</span>m<span class=\"s\">_</span>i<span class=\"s\">-</span>cgo<span class=\"s\">+</span>ud<span class=\"s\">+</span><span class=\"s\">-</span>q<span class=\"s\">^</span>q<span class=\"s\">&amp;</span>c<span class=\"s\">?</span>rnjrteb<span class=\"s\">+</span>upj<span class=\"s\">?</span>n<span class=\"s\">!</span><span class=\"s\">&amp;</span>vn<span class=\"s\">_</span>co<span class=\"s\">&amp;</span>k<span class=\"s\">?</span>ycxt<span class=\"s\">@</span>nj<span class=\"s\">_</span></span><span id=\"outputText\" class=\"sr-only\">#zwhk^bfsb+d?y$m_i-cgo+ud+-q^q&amp;c?rnjrteb+upj?n!&amp;vn_co&amp;k?ycxt@nj_</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -1968,7 +2035,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">^</span>htcLHws",
+    "text": "^htcLHws",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">^</span>htcLHws</span><span id=\"outputText\" class=\"sr-only\">^htcLHws</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -1996,7 +2064,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "l<span class=\"s\">%</span><span class=\"s\">-</span>e<span class=\"s\">#</span>iCM<span class=\"s\">@</span>tW<span class=\"s\">!</span>FNU<span class=\"s\">$</span>y<span class=\"s\">*</span><span class=\"s\">=</span><span class=\"s\">^</span>",
+    "text": "l%-e#iCM@tW!FNU$y*=^",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">l<span class=\"s\">%</span><span class=\"s\">-</span>e<span class=\"s\">#</span>iCM<span class=\"s\">@</span>tW<span class=\"s\">!</span>FNU<span class=\"s\">$</span>y<span class=\"s\">*</span><span class=\"s\">=</span><span class=\"s\">^</span></span><span id=\"outputText\" class=\"sr-only\">l%-e#iCM@tW!FNU$y*=^</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2024,7 +2093,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">!</span>gWPhdieNRu<span class=\"s\">=</span>DxxHm<span class=\"s\">!</span>YjWW<span class=\"s\">!</span>am<span class=\"s\">-</span><span class=\"s\">_</span>AAnzFf<span class=\"s\">%</span>Hx<span class=\"s\">?</span>KtyW<span class=\"s\">-</span><span class=\"s\">#</span><span class=\"s\">+</span>kx<span class=\"s\">#</span>cNBFDlQNLKp<span class=\"s\">=</span>xK<span class=\"s\">-</span>NZ",
+    "text": "!gWPhdieNRu=DxxHm!YjWW!am-_AAnzFf%Hx?KtyW-#+kx#cNBFDlQNLKp=xK-NZ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">!</span>gWPhdieNRu<span class=\"s\">=</span>DxxHm<span class=\"s\">!</span>YjWW<span class=\"s\">!</span>am<span class=\"s\">-</span><span class=\"s\">_</span>AAnzFf<span class=\"s\">%</span>Hx<span class=\"s\">?</span>KtyW<span class=\"s\">-</span><span class=\"s\">#</span><span class=\"s\">+</span>kx<span class=\"s\">#</span>cNBFDlQNLKp<span class=\"s\">=</span>xK<span class=\"s\">-</span>NZ</span><span id=\"outputText\" class=\"sr-only\">!gWPhdieNRu=DxxHm!YjWW!am-_AAnzFf%Hx?KtyW-#+kx#cNBFDlQNLKp=xK-NZ</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2052,7 +2122,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">$</span>q<span class=\"s\">=</span>wyAGK",
+    "text": "$q=wyAGK",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">$</span>q<span class=\"s\">=</span>wyAGK</span><span id=\"outputText\" class=\"sr-only\">$q=wyAGK</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -2080,7 +2151,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "UU<span class=\"s\">_</span>C<span class=\"s\">?</span><span class=\"s\">@</span>PArbzFZx<span class=\"s\">#</span>S<span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">^</span>",
+    "text": "UU_C?@PArbzFZx#S$&#^",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">UU<span class=\"s\">_</span>C<span class=\"s\">?</span><span class=\"s\">@</span>PArbzFZx<span class=\"s\">#</span>S<span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"s\">#</span><span class=\"s\">^</span></span><span id=\"outputText\" class=\"sr-only\">UU_C?@PArbzFZx#S$&amp;#^</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2108,7 +2180,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "nL<span class=\"s\">%</span>WUAbism<span class=\"s\">=</span>LQDeWQWR<span class=\"s\">?</span>AZnDhkkYRy<span class=\"s\">?</span>i<span class=\"s\">&amp;</span>Wr<span class=\"s\">&amp;</span>SRFUT<span class=\"s\">@</span>ZuDVmxdQtrj<span class=\"s\">!</span><span class=\"s\">_</span><span class=\"s\">@</span>iMmz<span class=\"s\">!</span><span class=\"s\">!</span>ua",
+    "text": "nL%WUAbism=LQDeWQWR?AZnDhkkYRy?i&Wr&SRFUT@ZuDVmxdQtrj!_@iMmz!!ua",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">nL<span class=\"s\">%</span>WUAbism<span class=\"s\">=</span>LQDeWQWR<span class=\"s\">?</span>AZnDhkkYRy<span class=\"s\">?</span>i<span class=\"s\">&amp;</span>Wr<span class=\"s\">&amp;</span>SRFUT<span class=\"s\">@</span>ZuDVmxdQtrj<span class=\"s\">!</span><span class=\"s\">_</span><span class=\"s\">@</span>iMmz<span class=\"s\">!</span><span class=\"s\">!</span>ua</span><span id=\"outputText\" class=\"sr-only\">nL%WUAbism=LQDeWQWR?AZnDhkkYRy?i&amp;Wr&amp;SRFUT@ZuDVmxdQtrj!_@iMmz!!ua</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2136,7 +2209,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">%</span><span class=\"s\">@</span><span class=\"d\">6</span><span class=\"d\">1</span><span class=\"d\">4</span><span class=\"d\">3</span><span class=\"d\">8</span><span class=\"s\">+</span>",
+    "text": "%@61438+",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">%</span><span class=\"s\">@</span><span class=\"d\">6</span><span class=\"d\">1</span><span class=\"d\">4</span><span class=\"d\">3</span><span class=\"d\">8</span><span class=\"s\">+</span></span><span id=\"outputText\" class=\"sr-only\">%@61438+</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -2164,7 +2238,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">$</span><span class=\"s\">+</span><span class=\"d\">1</span><span class=\"d\">5</span><span class=\"s\">-</span><span class=\"d\">1</span><span class=\"s\">_</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"d\">5</span><span class=\"d\">8</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">@</span><span class=\"s\">#</span><span class=\"s\">&amp;</span><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"s\">&amp;</span>",
+    "text": "$+15-1_2458!??@#&86&",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">$</span><span class=\"s\">+</span><span class=\"d\">1</span><span class=\"d\">5</span><span class=\"s\">-</span><span class=\"d\">1</span><span class=\"s\">_</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"d\">5</span><span class=\"d\">8</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">@</span><span class=\"s\">#</span><span class=\"s\">&amp;</span><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"s\">&amp;</span></span><span id=\"outputText\" class=\"sr-only\">$+15-1_2458!??@#&amp;86&amp;</span>",
     "outputLabel": "Generated password",
     "level": "4",
     "label": "Strong",
@@ -2192,7 +2267,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">*</span><span class=\"d\">8</span><span class=\"s\">+</span><span class=\"d\">7</span><span class=\"s\">+</span><span class=\"s\">^</span><span class=\"s\">^</span><span class=\"s\">=</span><span class=\"d\">6</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"d\">1</span><span class=\"s\">%</span><span class=\"s\">@</span><span class=\"d\">3</span><span class=\"s\">-</span><span class=\"s\">=</span><span class=\"d\">4</span><span class=\"s\">=</span><span class=\"s\">@</span><span class=\"d\">1</span><span class=\"s\">?</span><span class=\"d\">7</span><span class=\"d\">4</span><span class=\"s\">-</span><span class=\"d\">5</span><span class=\"s\">+</span><span class=\"s\">@</span><span class=\"d\">7</span><span class=\"d\">9</span><span class=\"d\">1</span><span class=\"s\">?</span><span class=\"d\">4</span><span class=\"s\">^</span><span class=\"d\">3</span><span class=\"s\">^</span><span class=\"s\">=</span><span class=\"d\">2</span><span class=\"s\">-</span><span class=\"s\">@</span><span class=\"d\">3</span><span class=\"s\">=</span><span class=\"d\">5</span><span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">7</span><span class=\"s\">&amp;</span><span class=\"s\">*</span><span class=\"s\">?</span><span class=\"s\">+</span><span class=\"d\">3</span><span class=\"d\">3</span><span class=\"s\">$</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"d\">2</span><span class=\"d\">7</span><span class=\"s\">^</span><span class=\"d\">0</span><span class=\"s\">&amp;</span><span class=\"d\">7</span>",
+    "text": "*8+7+^^=6^$***1%@3-=4=@1?74-5+@791?4^3^=2-@3=5_57&*?+33$##27^0&7",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">*</span><span class=\"d\">8</span><span class=\"s\">+</span><span class=\"d\">7</span><span class=\"s\">+</span><span class=\"s\">^</span><span class=\"s\">^</span><span class=\"s\">=</span><span class=\"d\">6</span><span class=\"s\">^</span><span class=\"s\">$</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"s\">*</span><span class=\"d\">1</span><span class=\"s\">%</span><span class=\"s\">@</span><span class=\"d\">3</span><span class=\"s\">-</span><span class=\"s\">=</span><span class=\"d\">4</span><span class=\"s\">=</span><span class=\"s\">@</span><span class=\"d\">1</span><span class=\"s\">?</span><span class=\"d\">7</span><span class=\"d\">4</span><span class=\"s\">-</span><span class=\"d\">5</span><span class=\"s\">+</span><span class=\"s\">@</span><span class=\"d\">7</span><span class=\"d\">9</span><span class=\"d\">1</span><span class=\"s\">?</span><span class=\"d\">4</span><span class=\"s\">^</span><span class=\"d\">3</span><span class=\"s\">^</span><span class=\"s\">=</span><span class=\"d\">2</span><span class=\"s\">-</span><span class=\"s\">@</span><span class=\"d\">3</span><span class=\"s\">=</span><span class=\"d\">5</span><span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">7</span><span class=\"s\">&amp;</span><span class=\"s\">*</span><span class=\"s\">?</span><span class=\"s\">+</span><span class=\"d\">3</span><span class=\"d\">3</span><span class=\"s\">$</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"d\">2</span><span class=\"d\">7</span><span class=\"s\">^</span><span class=\"d\">0</span><span class=\"s\">&amp;</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">*8+7+^^=6^$***1%@3-=4=@1?74-5+@791?4^3^=2-@3=5_57&amp;*?+33$##27^0&amp;7</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2220,7 +2296,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">5</span><span class=\"s\">*</span><span class=\"s\">%</span><span class=\"d\">6</span><span class=\"d\">8</span><span class=\"s\">=</span><span class=\"s\">_</span><span class=\"s\">@</span>",
+    "text": "5*%68=_@",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">5</span><span class=\"s\">*</span><span class=\"s\">%</span><span class=\"d\">6</span><span class=\"d\">8</span><span class=\"s\">=</span><span class=\"s\">_</span><span class=\"s\">@</span></span><span id=\"outputText\" class=\"sr-only\">5*%68=_@</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -2248,7 +2325,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">3</span><span class=\"s\">=</span><span class=\"d\">7</span><span class=\"s\">@</span><span class=\"s\">=</span><span class=\"s\">@</span><span class=\"s\">=</span><span class=\"d\">7</span><span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"d\">8</span><span class=\"s\">*</span><span class=\"s\">@</span><span class=\"s\">?</span><span class=\"s\">-</span><span class=\"s\">*</span><span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">8</span><span class=\"s\">$</span>",
+    "text": "3=7@=@=7$&8*@?-*258$",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">3</span><span class=\"s\">=</span><span class=\"d\">7</span><span class=\"s\">@</span><span class=\"s\">=</span><span class=\"s\">@</span><span class=\"s\">=</span><span class=\"d\">7</span><span class=\"s\">$</span><span class=\"s\">&amp;</span><span class=\"d\">8</span><span class=\"s\">*</span><span class=\"s\">@</span><span class=\"s\">?</span><span class=\"s\">-</span><span class=\"s\">*</span><span class=\"d\">2</span><span class=\"d\">5</span><span class=\"d\">8</span><span class=\"s\">$</span></span><span id=\"outputText\" class=\"sr-only\">3=7@=@=7$&amp;8*@?-*258$</span>",
     "outputLabel": "Generated password",
     "level": "4",
     "label": "Strong",
@@ -2276,7 +2354,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">_</span><span class=\"s\">?</span><span class=\"d\">4</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">-</span><span class=\"s\">^</span><span class=\"s\">#</span><span class=\"s\">*</span><span class=\"s\">+</span><span class=\"d\">8</span><span class=\"s\">*</span><span class=\"s\">@</span><span class=\"s\">^</span><span class=\"s\">-</span><span class=\"s\">%</span><span class=\"d\">6</span><span class=\"s\">-</span><span class=\"d\">8</span><span class=\"d\">4</span><span class=\"d\">8</span><span class=\"d\">5</span><span class=\"s\">?</span><span class=\"d\">3</span><span class=\"s\">$</span><span class=\"s\">=</span><span class=\"s\">&amp;</span><span class=\"d\">6</span><span class=\"s\">&amp;</span><span class=\"s\">&amp;</span><span class=\"s\">%</span><span class=\"s\">#</span><span class=\"s\">_</span><span class=\"d\">4</span><span class=\"s\">@</span><span class=\"s\">%</span><span class=\"s\">%</span><span class=\"s\">!</span><span class=\"d\">3</span><span class=\"s\">^</span><span class=\"d\">7</span><span class=\"s\">-</span><span class=\"s\">*</span><span class=\"d\">7</span><span class=\"s\">?</span><span class=\"s\">*</span><span class=\"s\">!</span><span class=\"d\">5</span><span class=\"s\">-</span><span class=\"d\">3</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">!</span><span class=\"s\">^</span><span class=\"d\">3</span><span class=\"d\">6</span><span class=\"s\">%</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"s\">$</span><span class=\"d\">6</span><span class=\"s\">!</span><span class=\"s\">$</span><span class=\"s\">$</span>",
+    "text": "_?4?!-^#*+8*@^-%6-8485?3$=&6&&%#_4@%%!3^7-*7?*!5-3+=!^36%24$6!$$",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">_</span><span class=\"s\">?</span><span class=\"d\">4</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">-</span><span class=\"s\">^</span><span class=\"s\">#</span><span class=\"s\">*</span><span class=\"s\">+</span><span class=\"d\">8</span><span class=\"s\">*</span><span class=\"s\">@</span><span class=\"s\">^</span><span class=\"s\">-</span><span class=\"s\">%</span><span class=\"d\">6</span><span class=\"s\">-</span><span class=\"d\">8</span><span class=\"d\">4</span><span class=\"d\">8</span><span class=\"d\">5</span><span class=\"s\">?</span><span class=\"d\">3</span><span class=\"s\">$</span><span class=\"s\">=</span><span class=\"s\">&amp;</span><span class=\"d\">6</span><span class=\"s\">&amp;</span><span class=\"s\">&amp;</span><span class=\"s\">%</span><span class=\"s\">#</span><span class=\"s\">_</span><span class=\"d\">4</span><span class=\"s\">@</span><span class=\"s\">%</span><span class=\"s\">%</span><span class=\"s\">!</span><span class=\"d\">3</span><span class=\"s\">^</span><span class=\"d\">7</span><span class=\"s\">-</span><span class=\"s\">*</span><span class=\"d\">7</span><span class=\"s\">?</span><span class=\"s\">*</span><span class=\"s\">!</span><span class=\"d\">5</span><span class=\"s\">-</span><span class=\"d\">3</span><span class=\"s\">+</span><span class=\"s\">=</span><span class=\"s\">!</span><span class=\"s\">^</span><span class=\"d\">3</span><span class=\"d\">6</span><span class=\"s\">%</span><span class=\"d\">2</span><span class=\"d\">4</span><span class=\"s\">$</span><span class=\"d\">6</span><span class=\"s\">!</span><span class=\"s\">$</span><span class=\"s\">$</span></span><span id=\"outputText\" class=\"sr-only\">_?4?!-^#*+8*@^-%6-8485?3$=&amp;6&amp;&amp;%#_4@%%!3^7-*7?*!5-3+=!^36%24$6!$$</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2304,7 +2383,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">9</span><span class=\"s\">_</span><span class=\"s\">#</span>X<span class=\"s\">_</span><span class=\"d\">1</span>VW",
+    "text": "9_#X_1VW",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">9</span><span class=\"s\">_</span><span class=\"s\">#</span>X<span class=\"s\">_</span><span class=\"d\">1</span>VW</span><span id=\"outputText\" class=\"sr-only\">9_#X_1VW</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -2332,7 +2412,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">?</span><span class=\"s\">?</span>K<span class=\"s\">*</span><span class=\"d\">7</span>QKKJT<span class=\"s\">^</span>V<span class=\"d\">4</span><span class=\"s\">!</span><span class=\"d\">6</span><span class=\"s\">!</span><span class=\"d\">6</span><span class=\"s\">@</span>XN",
+    "text": "??K*7QKKJT^V4!6!6@XN",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">?</span><span class=\"s\">?</span>K<span class=\"s\">*</span><span class=\"d\">7</span>QKKJT<span class=\"s\">^</span>V<span class=\"d\">4</span><span class=\"s\">!</span><span class=\"d\">6</span><span class=\"s\">!</span><span class=\"d\">6</span><span class=\"s\">@</span>XN</span><span id=\"outputText\" class=\"sr-only\">??K*7QKKJT^V4!6!6@XN</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2360,7 +2441,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "XR<span class=\"d\">0</span>N<span class=\"d\">5</span>XVB<span class=\"d\">3</span>XI<span class=\"s\">?</span>T<span class=\"d\">2</span>SC<span class=\"d\">5</span><span class=\"d\">2</span>X<span class=\"d\">0</span><span class=\"d\">5</span><span class=\"s\">*</span>B<span class=\"s\">%</span><span class=\"d\">5</span>A<span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"s\">%</span><span class=\"d\">5</span>BE<span class=\"s\">@</span>A<span class=\"s\">#</span>LWAZITR<span class=\"s\">?</span><span class=\"d\">6</span><span class=\"s\">=</span><span class=\"d\">4</span><span class=\"s\">-</span>XRRP<span class=\"s\">!</span><span class=\"d\">7</span>YGYX<span class=\"d\">0</span><span class=\"s\">$</span>R<span class=\"d\">0</span><span class=\"d\">0</span><span class=\"s\">!</span>",
+    "text": "XR0N5XVB3XI?T2SC52X05*B%5A386%5BE@A#LWAZITR?6=4-XRRP!7YGYX0$R00!",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">XR<span class=\"d\">0</span>N<span class=\"d\">5</span>XVB<span class=\"d\">3</span>XI<span class=\"s\">?</span>T<span class=\"d\">2</span>SC<span class=\"d\">5</span><span class=\"d\">2</span>X<span class=\"d\">0</span><span class=\"d\">5</span><span class=\"s\">*</span>B<span class=\"s\">%</span><span class=\"d\">5</span>A<span class=\"d\">3</span><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"s\">%</span><span class=\"d\">5</span>BE<span class=\"s\">@</span>A<span class=\"s\">#</span>LWAZITR<span class=\"s\">?</span><span class=\"d\">6</span><span class=\"s\">=</span><span class=\"d\">4</span><span class=\"s\">-</span>XRRP<span class=\"s\">!</span><span class=\"d\">7</span>YGYX<span class=\"d\">0</span><span class=\"s\">$</span>R<span class=\"d\">0</span><span class=\"d\">0</span><span class=\"s\">!</span></span><span id=\"outputText\" class=\"sr-only\">XR0N5XVB3XI?T2SC52X05*B%5A386%5BE@A#LWAZITR?6=4-XRRP!7YGYX0$R00!</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2388,7 +2470,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">*</span><span class=\"s\">+</span>FYLD<span class=\"d\">6</span><span class=\"s\">^</span>",
+    "text": "*+FYLD6^",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">*</span><span class=\"s\">+</span>FYLD<span class=\"d\">6</span><span class=\"s\">^</span></span><span id=\"outputText\" class=\"sr-only\">*+FYLD6^</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -2416,7 +2499,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">8</span><span class=\"s\">+</span>C<span class=\"s\">=</span>Q<span class=\"s\">^</span>P<span class=\"s\">@</span><span class=\"s\">^</span>RX<span class=\"s\">_</span><span class=\"d\">6</span>B<span class=\"d\">2</span><span class=\"s\">%</span><span class=\"s\">^</span><span class=\"s\">%</span>DU",
+    "text": "8+C=Q^P@^RX_6B2%^%DU",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">8</span><span class=\"s\">+</span>C<span class=\"s\">=</span>Q<span class=\"s\">^</span>P<span class=\"s\">@</span><span class=\"s\">^</span>RX<span class=\"s\">_</span><span class=\"d\">6</span>B<span class=\"d\">2</span><span class=\"s\">%</span><span class=\"s\">^</span><span class=\"s\">%</span>DU</span><span id=\"outputText\" class=\"sr-only\">8+C=Q^P@^RX_6B2%^%DU</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2444,7 +2528,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">=</span>E<span class=\"s\">#</span>YZ<span class=\"s\">*</span><span class=\"s\">+</span><span class=\"d\">9</span>RNY<span class=\"d\">9</span><span class=\"d\">5</span>EGJA<span class=\"d\">3</span>KJ<span class=\"s\">#</span><span class=\"d\">6</span>B<span class=\"d\">9</span><span class=\"s\">*</span><span class=\"s\">%</span>F<span class=\"s\">+</span>FY<span class=\"d\">4</span>JL<span class=\"s\">=</span><span class=\"s\">_</span>S<span class=\"s\">$</span>V<span class=\"s\">*</span><span class=\"d\">9</span>BK<span class=\"d\">6</span>W<span class=\"d\">3</span><span class=\"d\">2</span><span class=\"s\">?</span><span class=\"d\">9</span>MXZN<span class=\"s\">=</span>SJRZM<span class=\"s\">-</span><span class=\"d\">3</span>CN<span class=\"s\">?</span>P",
+    "text": "=E#YZ*+9RNY95EGJA3KJ#6B9*%F+FY4JL=_S$V*9BK6W32?9MXZN=SJRZM-3CN?P",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">=</span>E<span class=\"s\">#</span>YZ<span class=\"s\">*</span><span class=\"s\">+</span><span class=\"d\">9</span>RNY<span class=\"d\">9</span><span class=\"d\">5</span>EGJA<span class=\"d\">3</span>KJ<span class=\"s\">#</span><span class=\"d\">6</span>B<span class=\"d\">9</span><span class=\"s\">*</span><span class=\"s\">%</span>F<span class=\"s\">+</span>FY<span class=\"d\">4</span>JL<span class=\"s\">=</span><span class=\"s\">_</span>S<span class=\"s\">$</span>V<span class=\"s\">*</span><span class=\"d\">9</span>BK<span class=\"d\">6</span>W<span class=\"d\">3</span><span class=\"d\">2</span><span class=\"s\">?</span><span class=\"d\">9</span>MXZN<span class=\"s\">=</span>SJRZM<span class=\"s\">-</span><span class=\"d\">3</span>CN<span class=\"s\">?</span>P</span><span id=\"outputText\" class=\"sr-only\">=E#YZ*+9RNY95EGJA3KJ#6B9*%F+FY4JL=_S$V*9BK6W32?9MXZN=SJRZM-3CN?P</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2472,7 +2557,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "tm<span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"s\">?</span>y",
+    "text": "tm9829?y",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">tm<span class=\"d\">9</span><span class=\"d\">8</span><span class=\"d\">2</span><span class=\"d\">9</span><span class=\"s\">?</span>y</span><span id=\"outputText\" class=\"sr-only\">tm9829?y</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -2500,7 +2586,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">7</span>gc<span class=\"s\">-</span><span class=\"d\">8</span>gfvd<span class=\"d\">2</span><span class=\"d\">1</span><span class=\"s\">!</span>qxa<span class=\"s\">^</span><span class=\"d\">0</span><span class=\"d\">3</span><span class=\"s\">=</span>z",
+    "text": "7gc-8gfvd21!qxa^03=z",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">7</span>gc<span class=\"s\">-</span><span class=\"d\">8</span>gfvd<span class=\"d\">2</span><span class=\"d\">1</span><span class=\"s\">!</span>qxa<span class=\"s\">^</span><span class=\"d\">0</span><span class=\"d\">3</span><span class=\"s\">=</span>z</span><span id=\"outputText\" class=\"sr-only\">7gc-8gfvd21!qxa^03=z</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2528,7 +2615,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "dl<span class=\"d\">4</span>c<span class=\"s\">+</span>uz<span class=\"d\">4</span><span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">6</span><span class=\"d\">8</span><span class=\"d\">7</span>x<span class=\"d\">1</span>d<span class=\"d\">8</span>f<span class=\"s\">?</span><span class=\"s\">_</span>wjkr<span class=\"d\">5</span>r<span class=\"s\">^</span><span class=\"s\">@</span><span class=\"s\">^</span><span class=\"d\">1</span>xfeia<span class=\"d\">7</span><span class=\"d\">0</span><span class=\"d\">6</span>b<span class=\"s\">+</span>ouv<span class=\"s\">-</span><span class=\"s\">_</span>k<span class=\"s\">-</span><span class=\"s\">@</span>v<span class=\"s\">$</span>ele<span class=\"d\">4</span>g<span class=\"d\">1</span>u<span class=\"d\">5</span><span class=\"d\">1</span>veupe",
+    "text": "dl4c+uz4_1687x1d8f?_wjkr5r^@^1xfeia706b+ouv-_k-@v$ele4g1u51veupe",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">dl<span class=\"d\">4</span>c<span class=\"s\">+</span>uz<span class=\"d\">4</span><span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">6</span><span class=\"d\">8</span><span class=\"d\">7</span>x<span class=\"d\">1</span>d<span class=\"d\">8</span>f<span class=\"s\">?</span><span class=\"s\">_</span>wjkr<span class=\"d\">5</span>r<span class=\"s\">^</span><span class=\"s\">@</span><span class=\"s\">^</span><span class=\"d\">1</span>xfeia<span class=\"d\">7</span><span class=\"d\">0</span><span class=\"d\">6</span>b<span class=\"s\">+</span>ouv<span class=\"s\">-</span><span class=\"s\">_</span>k<span class=\"s\">-</span><span class=\"s\">@</span>v<span class=\"s\">$</span>ele<span class=\"d\">4</span>g<span class=\"d\">1</span>u<span class=\"d\">5</span><span class=\"d\">1</span>veupe</span><span id=\"outputText\" class=\"sr-only\">dl4c+uz4_1687x1d8f?_wjkr5r^@^1xfeia706b+ouv-_k-@v$ele4g1u51veupe</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2556,7 +2644,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "r<span class=\"s\">%</span><span class=\"d\">5</span><span class=\"d\">3</span><span class=\"s\">#</span><span class=\"s\">-</span>g<span class=\"d\">8</span>",
+    "text": "r%53#-g8",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">r<span class=\"s\">%</span><span class=\"d\">5</span><span class=\"d\">3</span><span class=\"s\">#</span><span class=\"s\">-</span>g<span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">r%53#-g8</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -2584,7 +2673,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "g<span class=\"d\">2</span><span class=\"s\">=</span><span class=\"s\">*</span>w<span class=\"d\">4</span>hc<span class=\"s\">&amp;</span><span class=\"d\">7</span>h<span class=\"s\">%</span>oqfb<span class=\"d\">9</span>sc<span class=\"s\">*</span>",
+    "text": "g2=*w4hc&7h%oqfb9sc*",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">g<span class=\"d\">2</span><span class=\"s\">=</span><span class=\"s\">*</span>w<span class=\"d\">4</span>hc<span class=\"s\">&amp;</span><span class=\"d\">7</span>h<span class=\"s\">%</span>oqfb<span class=\"d\">9</span>sc<span class=\"s\">*</span></span><span id=\"outputText\" class=\"sr-only\">g2=*w4hc&amp;7h%oqfb9sc*</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2612,7 +2702,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">-</span><span class=\"s\">%</span>dk<span class=\"s\">!</span>e<span class=\"s\">&amp;</span><span class=\"s\">+</span><span class=\"s\">%</span>jtceuxj<span class=\"d\">4</span>vbh<span class=\"s\">!</span><span class=\"d\">6</span>f<span class=\"d\">5</span>try<span class=\"s\">!</span>o<span class=\"d\">9</span>eeprkrk<span class=\"s\">*</span><span class=\"s\">%</span><span class=\"d\">7</span><span class=\"d\">9</span>t<span class=\"s\">@</span>djnh<span class=\"s\">@</span><span class=\"s\">#</span><span class=\"s\">+</span>zps<span class=\"s\">_</span>bx<span class=\"s\">^</span>i<span class=\"s\">#</span><span class=\"s\">?</span>z<span class=\"s\">^</span><span class=\"s\">@</span>o",
+    "text": "-%dk!e&+%jtceuxj4vbh!6f5try!o9eeprkrk*%79t@djnh@#+zps_bx^i#?z^@o",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">-</span><span class=\"s\">%</span>dk<span class=\"s\">!</span>e<span class=\"s\">&amp;</span><span class=\"s\">+</span><span class=\"s\">%</span>jtceuxj<span class=\"d\">4</span>vbh<span class=\"s\">!</span><span class=\"d\">6</span>f<span class=\"d\">5</span>try<span class=\"s\">!</span>o<span class=\"d\">9</span>eeprkrk<span class=\"s\">*</span><span class=\"s\">%</span><span class=\"d\">7</span><span class=\"d\">9</span>t<span class=\"s\">@</span>djnh<span class=\"s\">@</span><span class=\"s\">#</span><span class=\"s\">+</span>zps<span class=\"s\">_</span>bx<span class=\"s\">^</span>i<span class=\"s\">#</span><span class=\"s\">?</span>z<span class=\"s\">^</span><span class=\"s\">@</span>o</span><span id=\"outputText\" class=\"sr-only\">-%dk!e&amp;+%jtceuxj4vbh!6f5try!o9eeprkrk*%79t@djnh@#+zps_bx^i#?z^@o</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2640,7 +2731,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">4</span><span class=\"s\">@</span>pN<span class=\"d\">1</span>w<span class=\"d\">8</span><span class=\"d\">1</span>",
+    "text": "4@pN1w81",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">4</span><span class=\"s\">@</span>pN<span class=\"d\">1</span>w<span class=\"d\">8</span><span class=\"d\">1</span></span><span id=\"outputText\" class=\"sr-only\">4@pN1w81</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -2668,7 +2760,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "vig<span class=\"s\">@</span>Bu<span class=\"s\">%</span>z<span class=\"s\">$</span><span class=\"d\">0</span>Cn<span class=\"s\">&amp;</span>pFg<span class=\"s\">^</span>Fk<span class=\"s\">&amp;</span>",
+    "text": "vig@Bu%z$0Cn&pFg^Fk&",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">vig<span class=\"s\">@</span>Bu<span class=\"s\">%</span>z<span class=\"s\">$</span><span class=\"d\">0</span>Cn<span class=\"s\">&amp;</span>pFg<span class=\"s\">^</span>Fk<span class=\"s\">&amp;</span></span><span id=\"outputText\" class=\"sr-only\">vig@Bu%z$0Cn&amp;pFg^Fk&amp;</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2696,7 +2789,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "qqy<span class=\"s\">+</span>K<span class=\"d\">8</span><span class=\"s\">&amp;</span>yea<span class=\"d\">3</span><span class=\"d\">5</span>a<span class=\"s\">&amp;</span><span class=\"d\">3</span><span class=\"d\">1</span>nQCE<span class=\"s\">*</span>IA<span class=\"d\">8</span>U<span class=\"d\">3</span><span class=\"d\">4</span>Ite<span class=\"s\">*</span>BFrcaS<span class=\"d\">6</span>G<span class=\"d\">7</span>GRGw<span class=\"s\">?</span>NO<span class=\"s\">&amp;</span>k<span class=\"s\">^</span>rKM<span class=\"s\">-</span>n<span class=\"s\">%</span><span class=\"s\">$</span><span class=\"d\">2</span>X<span class=\"s\">?</span>lu<span class=\"s\">%</span>f",
+    "text": "qqy+K8&yea35a&31nQCE*IA8U34Ite*BFrcaS6G7GRGw?NO&k^rKM-n%$2X?lu%f",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">qqy<span class=\"s\">+</span>K<span class=\"d\">8</span><span class=\"s\">&amp;</span>yea<span class=\"d\">3</span><span class=\"d\">5</span>a<span class=\"s\">&amp;</span><span class=\"d\">3</span><span class=\"d\">1</span>nQCE<span class=\"s\">*</span>IA<span class=\"d\">8</span>U<span class=\"d\">3</span><span class=\"d\">4</span>Ite<span class=\"s\">*</span>BFrcaS<span class=\"d\">6</span>G<span class=\"d\">7</span>GRGw<span class=\"s\">?</span>NO<span class=\"s\">&amp;</span>k<span class=\"s\">^</span>rKM<span class=\"s\">-</span>n<span class=\"s\">%</span><span class=\"s\">$</span><span class=\"d\">2</span>X<span class=\"s\">?</span>lu<span class=\"s\">%</span>f</span><span id=\"outputText\" class=\"sr-only\">qqy+K8&amp;yea35a&amp;31nQCE*IA8U34Ite*BFrcaS6G7GRGw?NO&amp;k^rKM-n%$2X?lu%f</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2724,7 +2818,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">=</span>V<span class=\"s\">&amp;</span>D<span class=\"s\">+</span>y<span class=\"d\">3</span>x",
+    "text": "=V&D+y3x",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">=</span>V<span class=\"s\">&amp;</span>D<span class=\"s\">+</span>y<span class=\"d\">3</span>x</span><span id=\"outputText\" class=\"sr-only\">=V&amp;D+y3x</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -2752,7 +2847,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">8</span>UX<span class=\"s\">+</span><span class=\"d\">6</span><span class=\"d\">8</span>h<span class=\"s\">#</span><span class=\"d\">6</span>X<span class=\"s\">$</span><span class=\"s\">@</span><span class=\"s\">$</span>B<span class=\"s\">-</span><span class=\"d\">6</span><span class=\"s\">?</span>zNo",
+    "text": "8UX+68h#6X$@$B-6?zNo",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">8</span>UX<span class=\"s\">+</span><span class=\"d\">6</span><span class=\"d\">8</span>h<span class=\"s\">#</span><span class=\"d\">6</span>X<span class=\"s\">$</span><span class=\"s\">@</span><span class=\"s\">$</span>B<span class=\"s\">-</span><span class=\"d\">6</span><span class=\"s\">?</span>zNo</span><span id=\"outputText\" class=\"sr-only\">8UX+68h#6X$@$B-6?zNo</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2780,7 +2876,8 @@
     "symbols": true
    },
    "expected": {
-    "outputHTML": "nioDGxr<span class=\"d\">5</span>vidNBes<span class=\"d\">9</span>A<span class=\"s\">$</span>Fo<span class=\"s\">-</span>r<span class=\"s\">+</span>wa<span class=\"s\">=</span><span class=\"s\">=</span>ub<span class=\"s\">-</span><span class=\"s\">*</span>b<span class=\"s\">&amp;</span>LgDaZGuho<span class=\"s\">-</span>q<span class=\"d\">2</span>qPXKzQFV<span class=\"s\">=</span><span class=\"s\">!</span>Hy<span class=\"d\">9</span><span class=\"s\">*</span><span class=\"d\">8</span>rKeJ",
+    "text": "nioDGxr5vidNBes9A$Fo-r+wa==ub-*b&LgDaZGuho-q2qPXKzQFV=!Hy9*8rKeJ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">nioDGxr<span class=\"d\">5</span>vidNBes<span class=\"d\">9</span>A<span class=\"s\">$</span>Fo<span class=\"s\">-</span>r<span class=\"s\">+</span>wa<span class=\"s\">=</span><span class=\"s\">=</span>ub<span class=\"s\">-</span><span class=\"s\">*</span>b<span class=\"s\">&amp;</span>LgDaZGuho<span class=\"s\">-</span>q<span class=\"d\">2</span>qPXKzQFV<span class=\"s\">=</span><span class=\"s\">!</span>Hy<span class=\"d\">9</span><span class=\"s\">*</span><span class=\"d\">8</span>rKeJ</span><span id=\"outputText\" class=\"sr-only\">nioDGxr5vidNBes9A$Fo-r+wa==ub-*b&amp;LgDaZGuho-q2qPXKzQFV=!Hy9*8rKeJ</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2808,7 +2905,8 @@
     "seed": 97
    },
    "expected": {
-    "outputHTML": "VV<span class=\"d\">4</span>hhTXQTmkDk<span class=\"d\">5</span><span class=\"d\">0</span>PjsDZ",
+    "text": "VV4hhTXQTmkDk50PjsDZ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">VV<span class=\"d\">4</span>hhTXQTmkDk<span class=\"d\">5</span><span class=\"d\">0</span>PjsDZ</span><span id=\"outputText\" class=\"sr-only\">VV4hhTXQTmkDk50PjsDZ</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2836,7 +2934,8 @@
     "seed": 98
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -2864,7 +2963,8 @@
     "seed": 99
    },
    "expected": {
-    "outputHTML": "UWhjBmn<span class=\"d\">7</span>ta<span class=\"d\">8</span>Fj<span class=\"d\">4</span>iHn<span class=\"d\">3</span>gs",
+    "text": "UWhjBmn7ta8Fj4iHn3gs",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">UWhjBmn<span class=\"d\">7</span>ta<span class=\"d\">8</span>Fj<span class=\"d\">4</span>iHn<span class=\"d\">3</span>gs</span><span id=\"outputText\" class=\"sr-only\">UWhjBmn7ta8Fj4iHn3gs</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2892,7 +2992,8 @@
     "seed": 100
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -2920,7 +3021,8 @@
     "seed": 101
    },
    "expected": {
-    "outputHTML": "bZUJ<span class=\"d\">6</span>h<span class=\"d\">5</span><span class=\"d\">9</span>lyTly<span class=\"d\">1</span>j<span class=\"d\">7</span>tj<span class=\"d\">2</span>i",
+    "text": "bZUJ6h59lyTly1j7tj2i",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">bZUJ<span class=\"d\">6</span>h<span class=\"d\">5</span><span class=\"d\">9</span>lyTly<span class=\"d\">1</span>j<span class=\"d\">7</span>tj<span class=\"d\">2</span>i</span><span id=\"outputText\" class=\"sr-only\">bZUJ6h59lyTly1j7tj2i</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -2948,7 +3050,8 @@
     "seed": 102
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -2976,7 +3079,8 @@
     "seed": 103
    },
    "expected": {
-    "outputHTML": "g<span class=\"d\">2</span>r<span class=\"d\">3</span><span class=\"d\">2</span>MbXNpR<span class=\"d\">5</span>kTf<span class=\"d\">7</span>pamu",
+    "text": "g2r32MbXNpR5kTf7pamu",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">g<span class=\"d\">2</span>r<span class=\"d\">3</span><span class=\"d\">2</span>MbXNpR<span class=\"d\">5</span>kTf<span class=\"d\">7</span>pamu</span><span id=\"outputText\" class=\"sr-only\">g2r32MbXNpR5kTf7pamu</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3004,7 +3108,8 @@
     "seed": 104
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -3032,7 +3137,8 @@
     "seed": 105
    },
    "expected": {
-    "outputHTML": "XjH<span class=\"d\">6</span><span class=\"d\">0</span>FvHYzRJEr<span class=\"d\">9</span><span class=\"d\">4</span>b<span class=\"d\">6</span>Q<span class=\"s\">!</span>",
+    "text": "XjH60FvHYzRJEr94b6Q!",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">XjH<span class=\"d\">6</span><span class=\"d\">0</span>FvHYzRJEr<span class=\"d\">9</span><span class=\"d\">4</span>b<span class=\"d\">6</span>Q<span class=\"s\">!</span></span><span id=\"outputText\" class=\"sr-only\">XjH60FvHYzRJEr94b6Q!</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3060,7 +3166,8 @@
     "seed": 106
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span>",
+    "text": "!!!!!!!!!!!!!!!!!!!!",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span></span><span id=\"outputText\" class=\"sr-only\">!!!!!!!!!!!!!!!!!!!!</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -3088,7 +3195,8 @@
     "seed": 107
    },
    "expected": {
-    "outputHTML": "g<span class=\"s\">!</span>xWDvW<span class=\"s\">!</span>Z<span class=\"d\">6</span>ZyL<span class=\"d\">5</span>NWi<span class=\"d\">4</span><span class=\"d\">5</span><span class=\"d\">7</span>",
+    "text": "g!xWDvW!Z6ZyL5NWi457",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">g<span class=\"s\">!</span>xWDvW<span class=\"s\">!</span>Z<span class=\"d\">6</span>ZyL<span class=\"d\">5</span>NWi<span class=\"d\">4</span><span class=\"d\">5</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">g!xWDvW!Z6ZyL5NWi457</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3116,7 +3224,8 @@
     "seed": 108
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span>",
+    "text": "!!!!!!!!!!!!!!!!!!!!",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span></span><span id=\"outputText\" class=\"sr-only\">!!!!!!!!!!!!!!!!!!!!</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -3144,7 +3253,8 @@
     "seed": 109
    },
    "expected": {
-    "outputHTML": "GtDGVB<span class=\"d\">9</span>QqqG<span class=\"s\">#</span>JBN<span class=\"d\">9</span><span class=\"s\">#</span>Hyr",
+    "text": "GtDGVB9QqqG#JBN9#Hyr",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">GtDGVB<span class=\"d\">9</span>QqqG<span class=\"s\">#</span>JBN<span class=\"d\">9</span><span class=\"s\">#</span>Hyr</span><span id=\"outputText\" class=\"sr-only\">GtDGVB9QqqG#JBN9#Hyr</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3172,7 +3282,8 @@
     "seed": 110
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span>",
+    "text": "####################",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span></span><span id=\"outputText\" class=\"sr-only\">####################</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -3200,7 +3311,8 @@
     "seed": 111
    },
    "expected": {
-    "outputHTML": "W<span class=\"s\">#</span>zpU<span class=\"d\">3</span>uAMdfa<span class=\"d\">4</span>iXw<span class=\"d\">8</span>tRt",
+    "text": "W#zpU3uAMdfa4iXw8tRt",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">W<span class=\"s\">#</span>zpU<span class=\"d\">3</span>uAMdfa<span class=\"d\">4</span>iXw<span class=\"d\">8</span>tRt</span><span id=\"outputText\" class=\"sr-only\">W#zpU3uAMdfa4iXw8tRt</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3228,7 +3340,8 @@
     "seed": 112
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span>",
+    "text": "####################",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span><span class=\"s\">#</span></span><span id=\"outputText\" class=\"sr-only\">####################</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -3256,7 +3369,8 @@
     "seed": 113
    },
    "expected": {
-    "outputHTML": "m<span class=\"d\">9</span>C<span class=\"s\">|</span><span class=\"d\">8</span>loxv<span class=\"d\">3</span>sEjF<span class=\"d\">4</span>uMKOX",
+    "text": "m9C|8loxv3sEjF4uMKOX",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">m<span class=\"d\">9</span>C<span class=\"s\">|</span><span class=\"d\">8</span>loxv<span class=\"d\">3</span>sEjF<span class=\"d\">4</span>uMKOX</span><span id=\"outputText\" class=\"sr-only\">m9C|8loxv3sEjF4uMKOX</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3284,7 +3398,8 @@
     "seed": 114
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">|</span><span class=\"s\">\\</span><span class=\"s\">`</span><span class=\"s\">~</span><span class=\"s\">&lt;</span><span class=\"s\">|</span><span class=\"s\">`</span><span class=\"s\">~</span><span class=\"s\">|</span><span class=\"s\">/</span><span class=\"s\">~</span><span class=\"s\">&lt;</span><span class=\"s\">~</span><span class=\"s\">`</span><span class=\"s\">|</span><span class=\"s\">&lt;</span><span class=\"s\">|</span><span class=\"s\">&gt;</span><span class=\"s\">\\</span><span class=\"s\">\\</span>",
+    "text": "|\\`~<|`~|/~<~`|<|>\\\\",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">|</span><span class=\"s\">\\</span><span class=\"s\">`</span><span class=\"s\">~</span><span class=\"s\">&lt;</span><span class=\"s\">|</span><span class=\"s\">`</span><span class=\"s\">~</span><span class=\"s\">|</span><span class=\"s\">/</span><span class=\"s\">~</span><span class=\"s\">&lt;</span><span class=\"s\">~</span><span class=\"s\">`</span><span class=\"s\">|</span><span class=\"s\">&lt;</span><span class=\"s\">|</span><span class=\"s\">&gt;</span><span class=\"s\">\\</span><span class=\"s\">\\</span></span><span id=\"outputText\" class=\"sr-only\">|\\`~&lt;|`~|/~&lt;~`|&lt;|&gt;\\\\</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -3312,7 +3427,8 @@
     "seed": 115
    },
    "expected": {
-    "outputHTML": "SJX<span class=\"d\">4</span><span class=\"s\">|</span>iJHW<span class=\"s\">&gt;</span>tWEZW<span class=\"s\">`</span><span class=\"s\">|</span><span class=\"s\">&lt;</span>H<span class=\"s\">/</span>",
+    "text": "SJX4|iJHW>tWEZW`|<H/",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">SJX<span class=\"d\">4</span><span class=\"s\">|</span>iJHW<span class=\"s\">&gt;</span>tWEZW<span class=\"s\">`</span><span class=\"s\">|</span><span class=\"s\">&lt;</span>H<span class=\"s\">/</span></span><span id=\"outputText\" class=\"sr-only\">SJX4|iJHW&gt;tWEZW`|&lt;H/</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3340,7 +3456,8 @@
     "seed": 116
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">|</span><span class=\"s\">\\</span><span class=\"s\">/</span><span class=\"s\">|</span><span class=\"s\">&gt;</span><span class=\"s\">\\</span><span class=\"s\">&gt;</span><span class=\"s\">/</span><span class=\"s\">`</span><span class=\"s\">`</span><span class=\"s\">&lt;</span><span class=\"s\">&lt;</span><span class=\"s\">&gt;</span><span class=\"s\">~</span><span class=\"s\">\\</span><span class=\"s\">`</span><span class=\"s\">\\</span><span class=\"s\">~</span><span class=\"s\">&lt;</span><span class=\"s\">`</span>",
+    "text": "|\\/|>\\>/``<<>~\\`\\~<`",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">|</span><span class=\"s\">\\</span><span class=\"s\">/</span><span class=\"s\">|</span><span class=\"s\">&gt;</span><span class=\"s\">\\</span><span class=\"s\">&gt;</span><span class=\"s\">/</span><span class=\"s\">`</span><span class=\"s\">`</span><span class=\"s\">&lt;</span><span class=\"s\">&lt;</span><span class=\"s\">&gt;</span><span class=\"s\">~</span><span class=\"s\">\\</span><span class=\"s\">`</span><span class=\"s\">\\</span><span class=\"s\">~</span><span class=\"s\">&lt;</span><span class=\"s\">`</span></span><span id=\"outputText\" class=\"sr-only\">|\\/|&gt;\\&gt;/``&lt;&lt;&gt;~\\`\\~&lt;`</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -3368,7 +3485,8 @@
     "seed": 117
    },
    "expected": {
-    "outputHTML": "NJ<span class=\"d\">4</span>VhzGbx<span class=\"d\">0</span>gb<span class=\"d\">7</span>RLBbYYc",
+    "text": "NJ4VhzGbx0gb7RLBbYYc",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">NJ<span class=\"d\">4</span>VhzGbx<span class=\"d\">0</span>gb<span class=\"d\">7</span>RLBbYYc</span><span id=\"outputText\" class=\"sr-only\">NJ4VhzGbx0gb7RLBbYYc</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3396,7 +3514,8 @@
     "seed": 118
    },
    "expected": {
-    "outputHTML": "baabcbbcbbabbccabbba",
+    "text": "baabcbbcbbabbccabbba",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">baabcbbcbbabbccabbba</span><span id=\"outputText\" class=\"sr-only\">baabcbbcbbabbccabbba</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -3424,7 +3543,8 @@
     "seed": 119
    },
    "expected": {
-    "outputHTML": "NeQgTxb<span class=\"d\">7</span>cxVDjNo<span class=\"d\">9</span>NjRw",
+    "text": "NeQgTxb7cxVDjNo9NjRw",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">NeQgTxb<span class=\"d\">7</span>cxVDjNo<span class=\"d\">9</span>NjRw</span><span id=\"outputText\" class=\"sr-only\">NeQgTxb7cxVDjNo9NjRw</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3452,7 +3572,8 @@
     "seed": 120
    },
    "expected": {
-    "outputHTML": "abcbcbccacbbbbabacca",
+    "text": "abcbcbccacbbbbabacca",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">abcbcbccacbbbbabacca</span><span id=\"outputText\" class=\"sr-only\">abcbcbccacbbbbabacca</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -3480,7 +3601,8 @@
     "seed": 121
    },
    "expected": {
-    "outputHTML": "qI<span class=\"d\">1</span>j<span class=\"d\">4</span>UEPHteW<span class=\"d\">2</span>OcaaHrb",
+    "text": "qI1j4UEPHteW2OcaaHrb",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">qI<span class=\"d\">1</span>j<span class=\"d\">4</span>UEPHteW<span class=\"d\">2</span>OcaaHrb</span><span id=\"outputText\" class=\"sr-only\">qI1j4UEPHteW2OcaaHrb</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3508,7 +3630,8 @@
     "seed": 122
    },
    "expected": {
-    "outputHTML": "OIIOlIl<span class=\"d\">1</span>IOI<span class=\"d\">1</span>lI<span class=\"d\">1</span><span class=\"d\">0</span>IllI",
+    "text": "OIIOlIl1IOI1lI10IllI",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">OIIOlIl<span class=\"d\">1</span>IOI<span class=\"d\">1</span>lI<span class=\"d\">1</span><span class=\"d\">0</span>IllI</span><span id=\"outputText\" class=\"sr-only\">OIIOlIl1IOI1lI10IllI</span>",
     "outputLabel": "Generated password",
     "level": "2",
     "label": "Fair",
@@ -3536,7 +3659,8 @@
     "seed": 123
    },
    "expected": {
-    "outputHTML": "rbBTm<span class=\"d\">4</span>TXnFBc<span class=\"d\">8</span>UQzaa<span class=\"d\">4</span>S",
+    "text": "rbBTm4TXnFBc8UQzaa4S",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">rbBTm<span class=\"d\">4</span>TXnFBc<span class=\"d\">8</span>UQzaa<span class=\"d\">4</span>S</span><span id=\"outputText\" class=\"sr-only\">rbBTm4TXnFBc8UQzaa4S</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3564,7 +3688,8 @@
     "seed": 124
    },
    "expected": {
-    "outputHTML": "<span class=\"ph\">Choose at least one character type.</span>",
+    "text": "Choose at least one character type.",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"ph\">Choose at least one character type.</span></span><span id=\"outputText\" class=\"sr-only\">Choose at least one character type.</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "—",
@@ -3592,7 +3717,8 @@
     "seed": 125
    },
    "expected": {
-    "outputHTML": "qjZ<span class=\"d\">0</span>VJ<span class=\"s\">£</span>uMyuHxMWSAd<span class=\"s\">£</span>V",
+    "text": "qjZ0VJ£uMyuHxMWSAd£V",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">qjZ<span class=\"d\">0</span>VJ<span class=\"s\">£</span>uMyuHxMWSAd<span class=\"s\">£</span>V</span><span id=\"outputText\" class=\"sr-only\">qjZ0VJ£uMyuHxMWSAd£V</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3620,7 +3746,8 @@
     "seed": 126
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">€</span><span class=\"s\">€</span><span class=\"s\">£</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">€</span>",
+    "text": "€€£€§£§€§§§£§£§€£§§€",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">€</span><span class=\"s\">€</span><span class=\"s\">£</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">€</span></span><span id=\"outputText\" class=\"sr-only\">€€£€§£§€§§§£§£§€£§§€</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -3648,7 +3775,8 @@
     "seed": 127
    },
    "expected": {
-    "outputHTML": "CYvsMfD<span class=\"d\">3</span>ZoH<span class=\"s\">£</span>F<span class=\"s\">€</span>VYoEUd",
+    "text": "CYvsMfD3ZoH£F€VYoEUd",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">CYvsMfD<span class=\"d\">3</span>ZoH<span class=\"s\">£</span>F<span class=\"s\">€</span>VYoEUd</span><span id=\"outputText\" class=\"sr-only\">CYvsMfD3ZoH£F€VYoEUd</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3676,7 +3804,8 @@
     "seed": 128
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">£</span>",
+    "text": "€§£§££§£§§€§§€€§£§££",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">§</span><span class=\"s\">€</span><span class=\"s\">€</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">§</span><span class=\"s\">£</span><span class=\"s\">£</span></span><span id=\"outputText\" class=\"sr-only\">€§£§££§£§§€§§€€§£§££</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -3704,7 +3833,8 @@
     "seed": 129
    },
    "expected": {
-    "outputHTML": "NGQ<span class=\"d\">2</span>X<span class=\"d\">6</span>D<span class=\"d\">1</span>WDL<span class=\"d\">2</span>o<span class=\"s\">🔒</span>utDkw<span class=\"d\">4</span>",
+    "text": "NGQ2X6D1WDL2o🔒utDkw4",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">NGQ<span class=\"d\">2</span>X<span class=\"d\">6</span>D<span class=\"d\">1</span>WDL<span class=\"d\">2</span>o<span class=\"s\">🔒</span>utDkw<span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">NGQ2X6D1WDL2o🔒utDkw4</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3732,7 +3862,8 @@
     "seed": 130
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span>",
+    "text": "😀😀😀🔒😀🔒😀🔒🔒🔒🔒🔒🔒😀😀🔒🔒😀🔒🔒",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span></span><span id=\"outputText\" class=\"sr-only\">😀😀😀🔒😀🔒😀🔒🔒🔒🔒🔒🔒😀😀🔒🔒😀🔒🔒</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -3760,7 +3891,8 @@
     "seed": 131
    },
    "expected": {
-    "outputHTML": "y<span class=\"d\">3</span><span class=\"d\">7</span>Q<span class=\"d\">5</span>kKwbDkMEpAv<span class=\"s\">😀</span>v<span class=\"d\">9</span>v",
+    "text": "y37Q5kKwbDkMEpAv😀v9v",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">y<span class=\"d\">3</span><span class=\"d\">7</span>Q<span class=\"d\">5</span>kKwbDkMEpAv<span class=\"s\">😀</span>v<span class=\"d\">9</span>v</span><span id=\"outputText\" class=\"sr-only\">y37Q5kKwbDkMEpAv😀v9v</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3788,7 +3920,8 @@
     "seed": 132
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span>",
+    "text": "🔒😀🔒😀🔒🔒😀😀😀🔒😀😀😀🔒😀😀😀🔒🔒🔒",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">😀</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span><span class=\"s\">🔒</span></span><span id=\"outputText\" class=\"sr-only\">🔒😀🔒😀🔒🔒😀😀😀🔒😀😀😀🔒😀😀😀🔒🔒🔒</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -3816,7 +3949,8 @@
     "seed": 133
    },
    "expected": {
-    "outputHTML": "uj<span class=\"d\">4</span>YD<span class=\"d\">2</span>J<span class=\"d\">4</span>WfL<span class=\"d\">6</span><span class=\"d\">5</span><span class=\"d\">2</span>I<span class=\"s\">_</span>RG<span class=\"d\">9</span>T",
+    "text": "uj4YD2J4WfL652I_RG9T",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">uj<span class=\"d\">4</span>YD<span class=\"d\">2</span>J<span class=\"d\">4</span>WfL<span class=\"d\">6</span><span class=\"d\">5</span><span class=\"d\">2</span>I<span class=\"s\">_</span>RG<span class=\"d\">9</span>T</span><span id=\"outputText\" class=\"sr-only\">uj4YD2J4WfL652I_RG9T</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3844,7 +3978,8 @@
     "seed": 134
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">.</span><span class=\"s\">_</span>",
+    "text": "_.-_.-.___._.---_.._",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">.</span><span class=\"s\">.</span><span class=\"s\">_</span></span><span id=\"outputText\" class=\"sr-only\">_.-_.-.___._.---_.._</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -3872,7 +4007,8 @@
     "seed": 135
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">_</span><span class=\"d\">8</span>YupoHFUb<span class=\"d\">4</span><span class=\"d\">5</span>eGB<span class=\"d\">2</span>swcA",
+    "text": "_8YupoHFUb45eGB2swcA",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">_</span><span class=\"d\">8</span>YupoHFUb<span class=\"d\">4</span><span class=\"d\">5</span>eGB<span class=\"d\">2</span>swcA</span><span id=\"outputText\" class=\"sr-only\">_8YupoHFUb45eGB2swcA</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3900,7 +4036,8 @@
     "seed": 136
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">.</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">-</span><span class=\"s\">-</span>",
+    "text": ".___-.-..-..----__--",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">.</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">.</span><span class=\"s\">.</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">-</span><span class=\"s\">_</span><span class=\"s\">_</span><span class=\"s\">-</span><span class=\"s\">-</span></span><span id=\"outputText\" class=\"sr-only\">.___-.-..-..----__--</span>",
     "outputLabel": "Generated password",
     "level": "1",
     "label": "Weak",
@@ -3928,7 +4065,8 @@
     "seed": 137
    },
    "expected": {
-    "outputHTML": "<span class=\"d\">9</span>m<span class=\"d\">0</span>V<span class=\"d\">7</span><span class=\"d\">1</span>e<span class=\"d\">9</span>s<span class=\"s\">?</span>E<span class=\"d\">1</span><span class=\"d\">6</span><span class=\"d\">6</span>frgSh<span class=\"d\">5</span>",
+    "text": "9m0V71e9s?E166frgSh5",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">9</span>m<span class=\"d\">0</span>V<span class=\"d\">7</span><span class=\"d\">1</span>e<span class=\"d\">9</span>s<span class=\"s\">?</span>E<span class=\"d\">1</span><span class=\"d\">6</span><span class=\"d\">6</span>frgSh<span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">9m0V71e9s?E166frgSh5</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -3956,7 +4094,8 @@
     "seed": 138
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span>",
+    "text": "!?!?!!???!!!!?!!?!??",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span></span><span id=\"outputText\" class=\"sr-only\">!?!?!!???!!!!?!!?!??</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -3984,7 +4123,8 @@
     "seed": 139
    },
    "expected": {
-    "outputHTML": "j<span class=\"d\">3</span><span class=\"d\">6</span>SfukmXogR<span class=\"s\">?</span>f<span class=\"d\">9</span><span class=\"d\">9</span>xxAQ",
+    "text": "j36SfukmXogR?f99xxAQ",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">j<span class=\"d\">3</span><span class=\"d\">6</span>SfukmXogR<span class=\"s\">?</span>f<span class=\"d\">9</span><span class=\"d\">9</span>xxAQ</span><span id=\"outputText\" class=\"sr-only\">j36SfukmXogR?f99xxAQ</span>",
     "outputLabel": "Generated password",
     "level": "5",
     "label": "Excellent",
@@ -4012,7 +4152,8 @@
     "seed": 140
    },
    "expected": {
-    "outputHTML": "<span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span>",
+    "text": "!?!??!!??!?!!!!??!?!",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">?</span><span class=\"s\">!</span><span class=\"s\">?</span><span class=\"s\">!</span></span><span id=\"outputText\" class=\"sr-only\">!?!??!!??!?!!!!??!?!</span>",
     "outputLabel": "Generated password",
     "level": "0",
     "label": "Very weak",
@@ -4037,7 +4178,8 @@
     "seed": 141
    },
    "expected": {
-    "outputHTML": "entry<span class=\"s\">-</span>plant<span class=\"s\">-</span>panda",
+    "text": "entry-plant-panda",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">entry<span class=\"s\">-</span>plant<span class=\"s\">-</span>panda</span><span id=\"outputText\" class=\"sr-only\">entry-plant-panda</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4062,7 +4204,8 @@
     "seed": 142
    },
    "expected": {
-    "outputHTML": "three<span class=\"s\">-</span>poem<span class=\"s\">-</span>torch<span class=\"s\">-</span>lake<span class=\"s\">-</span>axis",
+    "text": "three-poem-torch-lake-axis",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">three<span class=\"s\">-</span>poem<span class=\"s\">-</span>torch<span class=\"s\">-</span>lake<span class=\"s\">-</span>axis</span><span id=\"outputText\" class=\"sr-only\">three-poem-torch-lake-axis</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4087,7 +4230,8 @@
     "seed": 143
    },
    "expected": {
-    "outputHTML": "stove<span class=\"s\">-</span>guide<span class=\"s\">-</span>blast<span class=\"s\">-</span>loyal<span class=\"s\">-</span>fever<span class=\"s\">-</span>rough<span class=\"s\">-</span>igloo<span class=\"s\">-</span>alert<span class=\"s\">-</span>carpet<span class=\"s\">-</span>human",
+    "text": "stove-guide-blast-loyal-fever-rough-igloo-alert-carpet-human",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">stove<span class=\"s\">-</span>guide<span class=\"s\">-</span>blast<span class=\"s\">-</span>loyal<span class=\"s\">-</span>fever<span class=\"s\">-</span>rough<span class=\"s\">-</span>igloo<span class=\"s\">-</span>alert<span class=\"s\">-</span>carpet<span class=\"s\">-</span>human</span><span id=\"outputText\" class=\"sr-only\">stove-guide-blast-loyal-fever-rough-igloo-alert-carpet-human</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4112,7 +4256,8 @@
     "seed": 144
    },
    "expected": {
-    "outputHTML": "hotel<span class=\"s\">-</span>raise<span class=\"s\">-</span>solid<span class=\"s\">-</span><span class=\"d\">7</span><span class=\"d\">6</span>",
+    "text": "hotel-raise-solid-76",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">hotel<span class=\"s\">-</span>raise<span class=\"s\">-</span>solid<span class=\"s\">-</span><span class=\"d\">7</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">hotel-raise-solid-76</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4137,7 +4282,8 @@
     "seed": 145
    },
    "expected": {
-    "outputHTML": "koala<span class=\"s\">-</span>uncle<span class=\"s\">-</span>zinc<span class=\"s\">-</span>cubic<span class=\"s\">-</span>wizard<span class=\"s\">-</span><span class=\"d\">8</span>",
+    "text": "koala-uncle-zinc-cubic-wizard-8",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">koala<span class=\"s\">-</span>uncle<span class=\"s\">-</span>zinc<span class=\"s\">-</span>cubic<span class=\"s\">-</span>wizard<span class=\"s\">-</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">koala-uncle-zinc-cubic-wizard-8</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4162,7 +4308,8 @@
     "seed": 146
    },
    "expected": {
-    "outputHTML": "blade<span class=\"s\">-</span>clean<span class=\"s\">-</span>might<span class=\"s\">-</span>spoon<span class=\"s\">-</span>clock<span class=\"s\">-</span>still<span class=\"s\">-</span>scoop<span class=\"s\">-</span>fever<span class=\"s\">-</span>strong<span class=\"s\">-</span>safari<span class=\"s\">-</span><span class=\"d\">8</span><span class=\"d\">8</span>",
+    "text": "blade-clean-might-spoon-clock-still-scoop-fever-strong-safari-88",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">blade<span class=\"s\">-</span>clean<span class=\"s\">-</span>might<span class=\"s\">-</span>spoon<span class=\"s\">-</span>clock<span class=\"s\">-</span>still<span class=\"s\">-</span>scoop<span class=\"s\">-</span>fever<span class=\"s\">-</span>strong<span class=\"s\">-</span>safari<span class=\"s\">-</span><span class=\"d\">8</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">blade-clean-might-spoon-clock-still-scoop-fever-strong-safari-88</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4187,7 +4334,8 @@
     "seed": 147
    },
    "expected": {
-    "outputHTML": "Green<span class=\"s\">-</span>Wisdom<span class=\"s\">-</span>Total",
+    "text": "Green-Wisdom-Total",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Green<span class=\"s\">-</span>Wisdom<span class=\"s\">-</span>Total</span><span id=\"outputText\" class=\"sr-only\">Green-Wisdom-Total</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4212,7 +4360,8 @@
     "seed": 148
    },
    "expected": {
-    "outputHTML": "Lemon<span class=\"s\">-</span>Class<span class=\"s\">-</span>Order<span class=\"s\">-</span>Rural<span class=\"s\">-</span>Spare",
+    "text": "Lemon-Class-Order-Rural-Spare",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Lemon<span class=\"s\">-</span>Class<span class=\"s\">-</span>Order<span class=\"s\">-</span>Rural<span class=\"s\">-</span>Spare</span><span id=\"outputText\" class=\"sr-only\">Lemon-Class-Order-Rural-Spare</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4237,7 +4386,8 @@
     "seed": 149
    },
    "expected": {
-    "outputHTML": "Lunch<span class=\"s\">-</span>Broad<span class=\"s\">-</span>Puzzle<span class=\"s\">-</span>Winter<span class=\"s\">-</span>Sunny<span class=\"s\">-</span>Wrist<span class=\"s\">-</span>Strong<span class=\"s\">-</span>Faith<span class=\"s\">-</span>Small<span class=\"s\">-</span>Later",
+    "text": "Lunch-Broad-Puzzle-Winter-Sunny-Wrist-Strong-Faith-Small-Later",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Lunch<span class=\"s\">-</span>Broad<span class=\"s\">-</span>Puzzle<span class=\"s\">-</span>Winter<span class=\"s\">-</span>Sunny<span class=\"s\">-</span>Wrist<span class=\"s\">-</span>Strong<span class=\"s\">-</span>Faith<span class=\"s\">-</span>Small<span class=\"s\">-</span>Later</span><span id=\"outputText\" class=\"sr-only\">Lunch-Broad-Puzzle-Winter-Sunny-Wrist-Strong-Faith-Small-Later</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4262,7 +4412,8 @@
     "seed": 150
    },
    "expected": {
-    "outputHTML": "Snail<span class=\"s\">-</span>Birch<span class=\"s\">-</span>Month<span class=\"s\">-</span><span class=\"d\">7</span><span class=\"d\">6</span>",
+    "text": "Snail-Birch-Month-76",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Snail<span class=\"s\">-</span>Birch<span class=\"s\">-</span>Month<span class=\"s\">-</span><span class=\"d\">7</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">Snail-Birch-Month-76</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4287,7 +4438,8 @@
     "seed": 151
    },
    "expected": {
-    "outputHTML": "Allow<span class=\"s\">-</span>Acorn<span class=\"s\">-</span>Melon<span class=\"s\">-</span>Early<span class=\"s\">-</span>Chart<span class=\"s\">-</span><span class=\"d\">2</span><span class=\"d\">7</span>",
+    "text": "Allow-Acorn-Melon-Early-Chart-27",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Allow<span class=\"s\">-</span>Acorn<span class=\"s\">-</span>Melon<span class=\"s\">-</span>Early<span class=\"s\">-</span>Chart<span class=\"s\">-</span><span class=\"d\">2</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">Allow-Acorn-Melon-Early-Chart-27</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4312,7 +4464,8 @@
     "seed": 152
    },
    "expected": {
-    "outputHTML": "Wheel<span class=\"s\">-</span>Focus<span class=\"s\">-</span>Otter<span class=\"s\">-</span>Aside<span class=\"s\">-</span>Moist<span class=\"s\">-</span>Blaze<span class=\"s\">-</span>Tunnel<span class=\"s\">-</span>Carpet<span class=\"s\">-</span>Knife<span class=\"s\">-</span>Cabin<span class=\"s\">-</span><span class=\"d\">9</span><span class=\"d\">6</span>",
+    "text": "Wheel-Focus-Otter-Aside-Moist-Blaze-Tunnel-Carpet-Knife-Cabin-96",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Wheel<span class=\"s\">-</span>Focus<span class=\"s\">-</span>Otter<span class=\"s\">-</span>Aside<span class=\"s\">-</span>Moist<span class=\"s\">-</span>Blaze<span class=\"s\">-</span>Tunnel<span class=\"s\">-</span>Carpet<span class=\"s\">-</span>Knife<span class=\"s\">-</span>Cabin<span class=\"s\">-</span><span class=\"d\">9</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">Wheel-Focus-Otter-Aside-Moist-Blaze-Tunnel-Carpet-Knife-Cabin-96</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4337,7 +4490,8 @@
     "seed": 153
    },
    "expected": {
-    "outputHTML": "funny<span class=\"s\"> </span>north<span class=\"s\"> </span>pride",
+    "text": "funny north pride",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">funny<span class=\"s\"> </span>north<span class=\"s\"> </span>pride</span><span id=\"outputText\" class=\"sr-only\">funny north pride</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4362,7 +4516,8 @@
     "seed": 154
    },
    "expected": {
-    "outputHTML": "clash<span class=\"s\"> </span>orchid<span class=\"s\"> </span>story<span class=\"s\"> </span>prime<span class=\"s\"> </span>chair",
+    "text": "clash orchid story prime chair",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">clash<span class=\"s\"> </span>orchid<span class=\"s\"> </span>story<span class=\"s\"> </span>prime<span class=\"s\"> </span>chair</span><span id=\"outputText\" class=\"sr-only\">clash orchid story prime chair</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4387,7 +4542,8 @@
     "seed": 155
    },
    "expected": {
-    "outputHTML": "screw<span class=\"s\"> </span>broad<span class=\"s\"> </span>dizzy<span class=\"s\"> </span>jolly<span class=\"s\"> </span>honey<span class=\"s\"> </span>drive<span class=\"s\"> </span>panel<span class=\"s\"> </span>voter<span class=\"s\"> </span>sword<span class=\"s\"> </span>avoid",
+    "text": "screw broad dizzy jolly honey drive panel voter sword avoid",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">screw<span class=\"s\"> </span>broad<span class=\"s\"> </span>dizzy<span class=\"s\"> </span>jolly<span class=\"s\"> </span>honey<span class=\"s\"> </span>drive<span class=\"s\"> </span>panel<span class=\"s\"> </span>voter<span class=\"s\"> </span>sword<span class=\"s\"> </span>avoid</span><span id=\"outputText\" class=\"sr-only\">screw broad dizzy jolly honey drive panel voter sword avoid</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4412,7 +4568,8 @@
     "seed": 156
    },
    "expected": {
-    "outputHTML": "diary<span class=\"s\"> </span>judge<span class=\"s\"> </span>surf<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">2</span>",
+    "text": "diary judge surf 82",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">diary<span class=\"s\"> </span>judge<span class=\"s\"> </span>surf<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">2</span></span><span id=\"outputText\" class=\"sr-only\">diary judge surf 82</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4437,7 +4594,8 @@
     "seed": 157
    },
    "expected": {
-    "outputHTML": "ember<span class=\"s\"> </span>heart<span class=\"s\"> </span>bread<span class=\"s\"> </span>sonic<span class=\"s\"> </span>trial<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">1</span>",
+    "text": "ember heart bread sonic trial 81",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ember<span class=\"s\"> </span>heart<span class=\"s\"> </span>bread<span class=\"s\"> </span>sonic<span class=\"s\"> </span>trial<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">1</span></span><span id=\"outputText\" class=\"sr-only\">ember heart bread sonic trial 81</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4462,7 +4620,8 @@
     "seed": 158
    },
    "expected": {
-    "outputHTML": "south<span class=\"s\"> </span>hobby<span class=\"s\"> </span>cable<span class=\"s\"> </span>eager<span class=\"s\"> </span>fleet<span class=\"s\"> </span>beard<span class=\"s\"> </span>union<span class=\"s\"> </span>cedar<span class=\"s\"> </span>walnut<span class=\"s\"> </span>quail<span class=\"s\"> </span><span class=\"d\">1</span><span class=\"d\">1</span>",
+    "text": "south hobby cable eager fleet beard union cedar walnut quail 11",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">south<span class=\"s\"> </span>hobby<span class=\"s\"> </span>cable<span class=\"s\"> </span>eager<span class=\"s\"> </span>fleet<span class=\"s\"> </span>beard<span class=\"s\"> </span>union<span class=\"s\"> </span>cedar<span class=\"s\"> </span>walnut<span class=\"s\"> </span>quail<span class=\"s\"> </span><span class=\"d\">1</span><span class=\"d\">1</span></span><span id=\"outputText\" class=\"sr-only\">south hobby cable eager fleet beard union cedar walnut quail 11</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4487,7 +4646,8 @@
     "seed": 159
    },
    "expected": {
-    "outputHTML": "Waltz<span class=\"s\"> </span>Hurry<span class=\"s\"> </span>Sonic",
+    "text": "Waltz Hurry Sonic",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Waltz<span class=\"s\"> </span>Hurry<span class=\"s\"> </span>Sonic</span><span id=\"outputText\" class=\"sr-only\">Waltz Hurry Sonic</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4512,7 +4672,8 @@
     "seed": 160
    },
    "expected": {
-    "outputHTML": "Theme<span class=\"s\"> </span>Easel<span class=\"s\"> </span>Round<span class=\"s\"> </span>Smile<span class=\"s\"> </span>Broom",
+    "text": "Theme Easel Round Smile Broom",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Theme<span class=\"s\"> </span>Easel<span class=\"s\"> </span>Round<span class=\"s\"> </span>Smile<span class=\"s\"> </span>Broom</span><span id=\"outputText\" class=\"sr-only\">Theme Easel Round Smile Broom</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4537,7 +4698,8 @@
     "seed": 161
    },
    "expected": {
-    "outputHTML": "Crane<span class=\"s\"> </span>Honey<span class=\"s\"> </span>Torch<span class=\"s\"> </span>North<span class=\"s\"> </span>Point<span class=\"s\"> </span>Ranch<span class=\"s\"> </span>Orbit<span class=\"s\"> </span>Teach<span class=\"s\"> </span>Money<span class=\"s\"> </span>Wizard",
+    "text": "Crane Honey Torch North Point Ranch Orbit Teach Money Wizard",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Crane<span class=\"s\"> </span>Honey<span class=\"s\"> </span>Torch<span class=\"s\"> </span>North<span class=\"s\"> </span>Point<span class=\"s\"> </span>Ranch<span class=\"s\"> </span>Orbit<span class=\"s\"> </span>Teach<span class=\"s\"> </span>Money<span class=\"s\"> </span>Wizard</span><span id=\"outputText\" class=\"sr-only\">Crane Honey Torch North Point Ranch Orbit Teach Money Wizard</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4562,7 +4724,8 @@
     "seed": 162
    },
    "expected": {
-    "outputHTML": "Meter<span class=\"s\"> </span>Drama<span class=\"s\"> </span>Leaf<span class=\"s\"> </span><span class=\"d\">6</span><span class=\"d\">2</span>",
+    "text": "Meter Drama Leaf 62",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Meter<span class=\"s\"> </span>Drama<span class=\"s\"> </span>Leaf<span class=\"s\"> </span><span class=\"d\">6</span><span class=\"d\">2</span></span><span id=\"outputText\" class=\"sr-only\">Meter Drama Leaf 62</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4587,7 +4750,8 @@
     "seed": 163
    },
    "expected": {
-    "outputHTML": "Cactus<span class=\"s\"> </span>Album<span class=\"s\"> </span>Spray<span class=\"s\"> </span>Movie<span class=\"s\"> </span>Minor<span class=\"s\"> </span><span class=\"d\">2</span><span class=\"d\">4</span>",
+    "text": "Cactus Album Spray Movie Minor 24",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Cactus<span class=\"s\"> </span>Album<span class=\"s\"> </span>Spray<span class=\"s\"> </span>Movie<span class=\"s\"> </span>Minor<span class=\"s\"> </span><span class=\"d\">2</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Cactus Album Spray Movie Minor 24</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4612,7 +4776,8 @@
     "seed": 164
    },
    "expected": {
-    "outputHTML": "Oasis<span class=\"s\"> </span>Simple<span class=\"s\"> </span>Basic<span class=\"s\"> </span>Under<span class=\"s\"> </span>House<span class=\"s\"> </span>Flood<span class=\"s\"> </span>Frost<span class=\"s\"> </span>Horse<span class=\"s\"> </span>Scout<span class=\"s\"> </span>Villa<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">0</span>",
+    "text": "Oasis Simple Basic Under House Flood Frost Horse Scout Villa 80",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Oasis<span class=\"s\"> </span>Simple<span class=\"s\"> </span>Basic<span class=\"s\"> </span>Under<span class=\"s\"> </span>House<span class=\"s\"> </span>Flood<span class=\"s\"> </span>Frost<span class=\"s\"> </span>Horse<span class=\"s\"> </span>Scout<span class=\"s\"> </span>Villa<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">Oasis Simple Basic Under House Flood Frost Horse Scout Villa 80</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4637,7 +4802,8 @@
     "seed": 165
    },
    "expected": {
-    "outputHTML": "whisk<span class=\"s\">.</span>false<span class=\"s\">.</span>limit",
+    "text": "whisk.false.limit",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">whisk<span class=\"s\">.</span>false<span class=\"s\">.</span>limit</span><span id=\"outputText\" class=\"sr-only\">whisk.false.limit</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4662,7 +4828,8 @@
     "seed": 166
    },
    "expected": {
-    "outputHTML": "trace<span class=\"s\">.</span>avoid<span class=\"s\">.</span>mouse<span class=\"s\">.</span>clover<span class=\"s\">.</span>eight",
+    "text": "trace.avoid.mouse.clover.eight",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">trace<span class=\"s\">.</span>avoid<span class=\"s\">.</span>mouse<span class=\"s\">.</span>clover<span class=\"s\">.</span>eight</span><span id=\"outputText\" class=\"sr-only\">trace.avoid.mouse.clover.eight</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4687,7 +4854,8 @@
     "seed": 167
    },
    "expected": {
-    "outputHTML": "signal<span class=\"s\">.</span>flood<span class=\"s\">.</span>ozone<span class=\"s\">.</span>surf<span class=\"s\">.</span>broom<span class=\"s\">.</span>noble<span class=\"s\">.</span>beard<span class=\"s\">.</span>large<span class=\"s\">.</span>cycle<span class=\"s\">.</span>order",
+    "text": "signal.flood.ozone.surf.broom.noble.beard.large.cycle.order",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">signal<span class=\"s\">.</span>flood<span class=\"s\">.</span>ozone<span class=\"s\">.</span>surf<span class=\"s\">.</span>broom<span class=\"s\">.</span>noble<span class=\"s\">.</span>beard<span class=\"s\">.</span>large<span class=\"s\">.</span>cycle<span class=\"s\">.</span>order</span><span id=\"outputText\" class=\"sr-only\">signal.flood.ozone.surf.broom.noble.beard.large.cycle.order</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4712,7 +4880,8 @@
     "seed": 168
    },
    "expected": {
-    "outputHTML": "slice<span class=\"s\">.</span>usual<span class=\"s\">.</span>keeper<span class=\"s\">.</span><span class=\"d\">2</span><span class=\"d\">9</span>",
+    "text": "slice.usual.keeper.29",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">slice<span class=\"s\">.</span>usual<span class=\"s\">.</span>keeper<span class=\"s\">.</span><span class=\"d\">2</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">slice.usual.keeper.29</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4737,7 +4906,8 @@
     "seed": 169
    },
    "expected": {
-    "outputHTML": "realm<span class=\"s\">.</span>glove<span class=\"s\">.</span>bride<span class=\"s\">.</span>build<span class=\"s\">.</span>pause<span class=\"s\">.</span><span class=\"d\">4</span><span class=\"d\">3</span>",
+    "text": "realm.glove.bride.build.pause.43",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">realm<span class=\"s\">.</span>glove<span class=\"s\">.</span>bride<span class=\"s\">.</span>build<span class=\"s\">.</span>pause<span class=\"s\">.</span><span class=\"d\">4</span><span class=\"d\">3</span></span><span id=\"outputText\" class=\"sr-only\">realm.glove.bride.build.pause.43</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4762,7 +4932,8 @@
     "seed": 170
    },
    "expected": {
-    "outputHTML": "zone<span class=\"s\">.</span>reply<span class=\"s\">.</span>child<span class=\"s\">.</span>boost<span class=\"s\">.</span>enjoy<span class=\"s\">.</span>stripe<span class=\"s\">.</span>speed<span class=\"s\">.</span>large<span class=\"s\">.</span>liver<span class=\"s\">.</span>trace<span class=\"s\">.</span><span class=\"d\">2</span><span class=\"d\">5</span>",
+    "text": "zone.reply.child.boost.enjoy.stripe.speed.large.liver.trace.25",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">zone<span class=\"s\">.</span>reply<span class=\"s\">.</span>child<span class=\"s\">.</span>boost<span class=\"s\">.</span>enjoy<span class=\"s\">.</span>stripe<span class=\"s\">.</span>speed<span class=\"s\">.</span>large<span class=\"s\">.</span>liver<span class=\"s\">.</span>trace<span class=\"s\">.</span><span class=\"d\">2</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">zone.reply.child.boost.enjoy.stripe.speed.large.liver.trace.25</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4787,7 +4958,8 @@
     "seed": 171
    },
    "expected": {
-    "outputHTML": "Layer<span class=\"s\">.</span>Tower<span class=\"s\">.</span>Cigar",
+    "text": "Layer.Tower.Cigar",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Layer<span class=\"s\">.</span>Tower<span class=\"s\">.</span>Cigar</span><span id=\"outputText\" class=\"sr-only\">Layer.Tower.Cigar</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4812,7 +4984,8 @@
     "seed": 172
    },
    "expected": {
-    "outputHTML": "Power<span class=\"s\">.</span>Wheel<span class=\"s\">.</span>Proud<span class=\"s\">.</span>Usual<span class=\"s\">.</span>Flute",
+    "text": "Power.Wheel.Proud.Usual.Flute",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Power<span class=\"s\">.</span>Wheel<span class=\"s\">.</span>Proud<span class=\"s\">.</span>Usual<span class=\"s\">.</span>Flute</span><span id=\"outputText\" class=\"sr-only\">Power.Wheel.Proud.Usual.Flute</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4837,7 +5010,8 @@
     "seed": 173
    },
    "expected": {
-    "outputHTML": "Hover<span class=\"s\">.</span>Hyena<span class=\"s\">.</span>Newly<span class=\"s\">.</span>Realm<span class=\"s\">.</span>Quote<span class=\"s\">.</span>Vine<span class=\"s\">.</span>Atlas<span class=\"s\">.</span>Screw<span class=\"s\">.</span>Knock<span class=\"s\">.</span>Beast",
+    "text": "Hover.Hyena.Newly.Realm.Quote.Vine.Atlas.Screw.Knock.Beast",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Hover<span class=\"s\">.</span>Hyena<span class=\"s\">.</span>Newly<span class=\"s\">.</span>Realm<span class=\"s\">.</span>Quote<span class=\"s\">.</span>Vine<span class=\"s\">.</span>Atlas<span class=\"s\">.</span>Screw<span class=\"s\">.</span>Knock<span class=\"s\">.</span>Beast</span><span id=\"outputText\" class=\"sr-only\">Hover.Hyena.Newly.Realm.Quote.Vine.Atlas.Screw.Knock.Beast</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4862,7 +5036,8 @@
     "seed": 174
    },
    "expected": {
-    "outputHTML": "Pixel<span class=\"s\">.</span>Clock<span class=\"s\">.</span>Lagoon<span class=\"s\">.</span><span class=\"d\">6</span><span class=\"d\">4</span>",
+    "text": "Pixel.Clock.Lagoon.64",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Pixel<span class=\"s\">.</span>Clock<span class=\"s\">.</span>Lagoon<span class=\"s\">.</span><span class=\"d\">6</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Pixel.Clock.Lagoon.64</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4887,7 +5062,8 @@
     "seed": 175
    },
    "expected": {
-    "outputHTML": "Court<span class=\"s\">.</span>Major<span class=\"s\">.</span>Booth<span class=\"s\">.</span>Smart<span class=\"s\">.</span>Toast<span class=\"s\">.</span><span class=\"d\">8</span><span class=\"d\">4</span>",
+    "text": "Court.Major.Booth.Smart.Toast.84",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Court<span class=\"s\">.</span>Major<span class=\"s\">.</span>Booth<span class=\"s\">.</span>Smart<span class=\"s\">.</span>Toast<span class=\"s\">.</span><span class=\"d\">8</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Court.Major.Booth.Smart.Toast.84</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4912,7 +5088,8 @@
     "seed": 176
    },
    "expected": {
-    "outputHTML": "River<span class=\"s\">.</span>Blast<span class=\"s\">.</span>Sandy<span class=\"s\">.</span>Queen<span class=\"s\">.</span>Quick<span class=\"s\">.</span>Meter<span class=\"s\">.</span>Sport<span class=\"s\">.</span>Yellow<span class=\"s\">.</span>Level<span class=\"s\">.</span>Daily<span class=\"s\">.</span><span class=\"d\">1</span><span class=\"d\">5</span>",
+    "text": "River.Blast.Sandy.Queen.Quick.Meter.Sport.Yellow.Level.Daily.15",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">River<span class=\"s\">.</span>Blast<span class=\"s\">.</span>Sandy<span class=\"s\">.</span>Queen<span class=\"s\">.</span>Quick<span class=\"s\">.</span>Meter<span class=\"s\">.</span>Sport<span class=\"s\">.</span>Yellow<span class=\"s\">.</span>Level<span class=\"s\">.</span>Daily<span class=\"s\">.</span><span class=\"d\">1</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">River.Blast.Sandy.Queen.Quick.Meter.Sport.Yellow.Level.Daily.15</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4937,7 +5114,8 @@
     "seed": 177
    },
    "expected": {
-    "outputHTML": "staff<span class=\"s\">_</span>funny<span class=\"s\">_</span>royal",
+    "text": "staff_funny_royal",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">staff<span class=\"s\">_</span>funny<span class=\"s\">_</span>royal</span><span id=\"outputText\" class=\"sr-only\">staff_funny_royal</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4962,7 +5140,8 @@
     "seed": 178
    },
    "expected": {
-    "outputHTML": "ladder<span class=\"s\">_</span>creek<span class=\"s\">_</span>chalk<span class=\"s\">_</span>vendor<span class=\"s\">_</span>touch",
+    "text": "ladder_creek_chalk_vendor_touch",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ladder<span class=\"s\">_</span>creek<span class=\"s\">_</span>chalk<span class=\"s\">_</span>vendor<span class=\"s\">_</span>touch</span><span id=\"outputText\" class=\"sr-only\">ladder_creek_chalk_vendor_touch</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4987,7 +5166,8 @@
     "seed": 179
    },
    "expected": {
-    "outputHTML": "lodge<span class=\"s\">_</span>squad<span class=\"s\">_</span>pinch<span class=\"s\">_</span>print<span class=\"s\">_</span>crumb<span class=\"s\">_</span>shape<span class=\"s\">_</span>senior<span class=\"s\">_</span>harbor<span class=\"s\">_</span>three<span class=\"s\">_</span>wheat",
+    "text": "lodge_squad_pinch_print_crumb_shape_senior_harbor_three_wheat",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">lodge<span class=\"s\">_</span>squad<span class=\"s\">_</span>pinch<span class=\"s\">_</span>print<span class=\"s\">_</span>crumb<span class=\"s\">_</span>shape<span class=\"s\">_</span>senior<span class=\"s\">_</span>harbor<span class=\"s\">_</span>three<span class=\"s\">_</span>wheat</span><span id=\"outputText\" class=\"sr-only\">lodge_squad_pinch_print_crumb_shape_senior_harbor_three_wheat</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5012,7 +5192,8 @@
     "seed": 180
    },
    "expected": {
-    "outputHTML": "value<span class=\"s\">_</span>dusty<span class=\"s\">_</span>carve<span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">6</span>",
+    "text": "value_dusty_carve_56",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">value<span class=\"s\">_</span>dusty<span class=\"s\">_</span>carve<span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">value_dusty_carve_56</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5037,7 +5218,8 @@
     "seed": 181
    },
    "expected": {
-    "outputHTML": "jungle<span class=\"s\">_</span>violet<span class=\"s\">_</span>young<span class=\"s\">_</span>board<span class=\"s\">_</span>chess<span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">9</span>",
+    "text": "jungle_violet_young_board_chess_19",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">jungle<span class=\"s\">_</span>violet<span class=\"s\">_</span>young<span class=\"s\">_</span>board<span class=\"s\">_</span>chess<span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">jungle_violet_young_board_chess_19</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5062,7 +5244,8 @@
     "seed": 182
    },
    "expected": {
-    "outputHTML": "grape<span class=\"s\">_</span>ranch<span class=\"s\">_</span>oasis<span class=\"s\">_</span>seal<span class=\"s\">_</span>acid<span class=\"s\">_</span>marsh<span class=\"s\">_</span>chief<span class=\"s\">_</span>pony<span class=\"s\">_</span>amber<span class=\"s\">_</span>month<span class=\"s\">_</span><span class=\"d\">3</span><span class=\"d\">0</span>",
+    "text": "grape_ranch_oasis_seal_acid_marsh_chief_pony_amber_month_30",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">grape<span class=\"s\">_</span>ranch<span class=\"s\">_</span>oasis<span class=\"s\">_</span>seal<span class=\"s\">_</span>acid<span class=\"s\">_</span>marsh<span class=\"s\">_</span>chief<span class=\"s\">_</span>pony<span class=\"s\">_</span>amber<span class=\"s\">_</span>month<span class=\"s\">_</span><span class=\"d\">3</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">grape_ranch_oasis_seal_acid_marsh_chief_pony_amber_month_30</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -5087,7 +5270,8 @@
     "seed": 183
    },
    "expected": {
-    "outputHTML": "Dusty<span class=\"s\">_</span>Quest<span class=\"s\">_</span>Grape",
+    "text": "Dusty_Quest_Grape",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Dusty<span class=\"s\">_</span>Quest<span class=\"s\">_</span>Grape</span><span id=\"outputText\" class=\"sr-only\">Dusty_Quest_Grape</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5112,7 +5296,8 @@
     "seed": 184
    },
    "expected": {
-    "outputHTML": "Camel<span class=\"s\">_</span>Story<span class=\"s\">_</span>Carpet<span class=\"s\">_</span>Zinc<span class=\"s\">_</span>Muddy",
+    "text": "Camel_Story_Carpet_Zinc_Muddy",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Camel<span class=\"s\">_</span>Story<span class=\"s\">_</span>Carpet<span class=\"s\">_</span>Zinc<span class=\"s\">_</span>Muddy</span><span id=\"outputText\" class=\"sr-only\">Camel_Story_Carpet_Zinc_Muddy</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5137,7 +5322,8 @@
     "seed": 185
    },
    "expected": {
-    "outputHTML": "Slice<span class=\"s\">_</span>Nurse<span class=\"s\">_</span>Class<span class=\"s\">_</span>Smart<span class=\"s\">_</span>Sunny<span class=\"s\">_</span>Kettle<span class=\"s\">_</span>Board<span class=\"s\">_</span>Pearl<span class=\"s\">_</span>Court<span class=\"s\">_</span>Clean",
+    "text": "Slice_Nurse_Class_Smart_Sunny_Kettle_Board_Pearl_Court_Clean",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Slice<span class=\"s\">_</span>Nurse<span class=\"s\">_</span>Class<span class=\"s\">_</span>Smart<span class=\"s\">_</span>Sunny<span class=\"s\">_</span>Kettle<span class=\"s\">_</span>Board<span class=\"s\">_</span>Pearl<span class=\"s\">_</span>Court<span class=\"s\">_</span>Clean</span><span id=\"outputText\" class=\"sr-only\">Slice_Nurse_Class_Smart_Sunny_Kettle_Board_Pearl_Court_Clean</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5162,7 +5348,8 @@
     "seed": 186
    },
    "expected": {
-    "outputHTML": "Sonic<span class=\"s\">_</span>Flash<span class=\"s\">_</span>Elbow<span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">9</span>",
+    "text": "Sonic_Flash_Elbow_19",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Sonic<span class=\"s\">_</span>Flash<span class=\"s\">_</span>Elbow<span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">Sonic_Flash_Elbow_19</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5187,7 +5374,8 @@
     "seed": 187
    },
    "expected": {
-    "outputHTML": "Beach<span class=\"s\">_</span>Ozone<span class=\"s\">_</span>Polar<span class=\"s\">_</span>Agree<span class=\"s\">_</span>Awake<span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">8</span>",
+    "text": "Beach_Ozone_Polar_Agree_Awake_58",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Beach<span class=\"s\">_</span>Ozone<span class=\"s\">_</span>Polar<span class=\"s\">_</span>Agree<span class=\"s\">_</span>Awake<span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">Beach_Ozone_Polar_Agree_Awake_58</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5212,7 +5400,8 @@
     "seed": 188
    },
    "expected": {
-    "outputHTML": "Toast<span class=\"s\">_</span>Basic<span class=\"s\">_</span>Stone<span class=\"s\">_</span>Motor<span class=\"s\">_</span>Dizzy<span class=\"s\">_</span>Batch<span class=\"s\">_</span>Lilac<span class=\"s\">_</span>Timber<span class=\"s\">_</span>Frost<span class=\"s\">_</span>Boost<span class=\"s\">_</span><span class=\"d\">7</span>",
+    "text": "Toast_Basic_Stone_Motor_Dizzy_Batch_Lilac_Timber_Frost_Boost_7",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Toast<span class=\"s\">_</span>Basic<span class=\"s\">_</span>Stone<span class=\"s\">_</span>Motor<span class=\"s\">_</span>Dizzy<span class=\"s\">_</span>Batch<span class=\"s\">_</span>Lilac<span class=\"s\">_</span>Timber<span class=\"s\">_</span>Frost<span class=\"s\">_</span>Boost<span class=\"s\">_</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">Toast_Basic_Stone_Motor_Dizzy_Batch_Lilac_Timber_Frost_Boost_7</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -5237,7 +5426,8 @@
     "seed": 189
    },
    "expected": {
-    "outputHTML": "inletradionewly",
+    "text": "inletradionewly",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">inletradionewly</span><span id=\"outputText\" class=\"sr-only\">inletradionewly</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5262,7 +5452,8 @@
     "seed": 190
    },
    "expected": {
-    "outputHTML": "totalextrashoresandysummer",
+    "text": "totalextrashoresandysummer",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">totalextrashoresandysummer</span><span id=\"outputText\" class=\"sr-only\">totalextrashoresandysummer</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5287,7 +5478,8 @@
     "seed": 191
    },
    "expected": {
-    "outputHTML": "wizardbatchhumanbreadsightrazorvenuecovercurvefaith",
+    "text": "wizardbatchhumanbreadsightrazorvenuecovercurvefaith",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">wizardbatchhumanbreadsightrazorvenuecovercurvefaith</span><span id=\"outputText\" class=\"sr-only\">wizardbatchhumanbreadsightrazorvenuecovercurvefaith</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5312,7 +5504,8 @@
     "seed": 192
    },
    "expected": {
-    "outputHTML": "salmonfrostzone<span class=\"d\">1</span><span class=\"d\">0</span>",
+    "text": "salmonfrostzone10",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">salmonfrostzone<span class=\"d\">1</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">salmonfrostzone10</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5337,7 +5530,8 @@
     "seed": 193
    },
    "expected": {
-    "outputHTML": "pizzakittentotalheartcanoe<span class=\"d\">5</span><span class=\"d\">0</span>",
+    "text": "pizzakittentotalheartcanoe50",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">pizzakittentotalheartcanoe<span class=\"d\">5</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">pizzakittentotalheartcanoe50</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5362,7 +5556,8 @@
     "seed": 194
    },
    "expected": {
-    "outputHTML": "jumbopartysugarframepoppyfencechordbaconquietmotor<span class=\"d\">1</span><span class=\"d\">3</span>",
+    "text": "jumbopartysugarframepoppyfencechordbaconquietmotor13",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">jumbopartysugarframepoppyfencechordbaconquietmotor<span class=\"d\">1</span><span class=\"d\">3</span></span><span id=\"outputText\" class=\"sr-only\">jumbopartysugarframepoppyfencechordbaconquietmotor13</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -5387,7 +5582,8 @@
     "seed": 195
    },
    "expected": {
-    "outputHTML": "HoverHastyApril",
+    "text": "HoverHastyApril",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">HoverHastyApril</span><span id=\"outputText\" class=\"sr-only\">HoverHastyApril</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5412,7 +5608,8 @@
     "seed": 196
    },
    "expected": {
-    "outputHTML": "PoemOliveHoverTwistRadar",
+    "text": "PoemOliveHoverTwistRadar",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">PoemOliveHoverTwistRadar</span><span id=\"outputText\" class=\"sr-only\">PoemOliveHoverTwistRadar</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5437,7 +5634,8 @@
     "seed": 197
    },
    "expected": {
-    "outputHTML": "TeachRhymeWidowBunchCrestKittenDiaryHumanStableUsual",
+    "text": "TeachRhymeWidowBunchCrestKittenDiaryHumanStableUsual",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">TeachRhymeWidowBunchCrestKittenDiaryHumanStableUsual</span><span id=\"outputText\" class=\"sr-only\">TeachRhymeWidowBunchCrestKittenDiaryHumanStableUsual</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5462,7 +5660,8 @@
     "seed": 198
    },
    "expected": {
-    "outputHTML": "HotelClearFable<span class=\"d\">6</span><span class=\"d\">5</span>",
+    "text": "HotelClearFable65",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">HotelClearFable<span class=\"d\">6</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">HotelClearFable65</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5487,7 +5686,8 @@
     "seed": 199
    },
    "expected": {
-    "outputHTML": "HotelStaffRugbyOrbitSound<span class=\"d\">5</span><span class=\"d\">9</span>",
+    "text": "HotelStaffRugbyOrbitSound59",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">HotelStaffRugbyOrbitSound<span class=\"d\">5</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">HotelStaffRugbyOrbitSound59</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5512,7 +5712,8 @@
     "seed": 200
    },
    "expected": {
-    "outputHTML": "BeastWolfMetalBoothShockSalonStillSwingJumboBrush<span class=\"d\">1</span><span class=\"d\">4</span>",
+    "text": "BeastWolfMetalBoothShockSalonStillSwingJumboBrush14",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">BeastWolfMetalBoothShockSalonStillSwingJumboBrush<span class=\"d\">1</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">BeastWolfMetalBoothShockSalonStillSwingJumboBrush14</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",

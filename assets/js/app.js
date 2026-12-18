@@ -17,7 +17,7 @@ const App = (function () {
   const $ = (id) => document.getElementById(id);
   const el = {
     modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
-    output: $('output'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
+    output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
     strength: document.querySelector('.strength'), meterFill: $('meterFill'), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
@@ -77,32 +77,37 @@ const App = (function () {
   }
 
   /* ---------- Rendering ---------- */
+  /* Sighted users see digits in bold and symbols underlined; screen readers get plain text. */
   function renderOutput() {
-    el.output.textContent = '';
+    el.outputShown.textContent = '';
+    el.outputText.textContent = '';
     if (!current) return;
     if (hidden) {
-      el.output.textContent = '•'.repeat(Array.from(current).length);
+      el.outputShown.textContent = '•'.repeat(Array.from(current).length);
+      el.outputText.textContent = 'Hidden';
       return;
     }
     Array.from(current).forEach((ch) => {
       if (/[A-Za-z]/.test(ch)) {
-        el.output.appendChild(document.createTextNode(ch));
+        el.outputShown.appendChild(document.createTextNode(ch));
       } else {
         const span = document.createElement('span');
         span.className = /[0-9]/.test(ch) ? 'd' : 's';
         span.textContent = ch;
-        el.output.appendChild(span);
+        el.outputShown.appendChild(span);
       }
     });
+    el.outputText.textContent = current;
   }
 
   function showPlaceholder(text) {
     current = '';
-    el.output.innerHTML = '';
+    el.outputShown.textContent = '';
     const p = document.createElement('span');
     p.className = 'ph';
     p.textContent = text;
-    el.output.appendChild(p);
+    el.outputShown.appendChild(p);
+    el.outputText.textContent = text;
     el.copy.disabled = true;
     el.generate.disabled = true;
     el.strength.dataset.level = '0';
@@ -203,7 +208,7 @@ const App = (function () {
     const fallback = () => {
       if (hidden) el.toggle.click();
       const range = document.createRange();
-      range.selectNodeContents(el.output);
+      range.selectNodeContents(el.outputShown);
       const sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
