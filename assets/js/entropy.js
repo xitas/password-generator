@@ -58,22 +58,39 @@ const Entropy = (function () {
 
   /* "1 minute", "2 minutes". */
   function count(n, one, many) {
-    return n.toLocaleString() + ' ' + (n === 1 ? one : many);
+    return n + ' ' + (n === 1 ? one : many);
   }
 
+  const YEAR = 31557600; // 365.25 days
+  const UNITS = [
+    { size: 1, one: 'second', many: 'seconds' },
+    { size: 60, one: 'minute', many: 'minutes' },
+    { size: 3600, one: 'hour', many: 'hours' },
+    { size: 86400, one: 'day', many: 'days' },
+    { size: YEAR, one: 'year', many: 'years' },
+    { size: 1e3 * YEAR, one: 'thousand years', many: 'thousand years' },
+    { size: 1e6 * YEAR, one: 'million years', many: 'million years' },
+    { size: 1e9 * YEAR, one: 'billion years', many: 'billion years' }
+  ];
+  const TRILLION_YEARS = 1e12 * YEAR;
+
+  /*
+   * Rounded in the largest unit that fits. A value that rounds up to a whole next unit is
+   * said in that unit: 59.7 seconds is "1 minute", never "60 seconds"; 364.8 days is "1 year".
+   */
   function describeTime(bits) {
     const seconds = Math.pow(2, bits - 1) / GUESSES_PER_SECOND; // on average half the space is searched
     if (seconds < 1) return 'less than a second';
-    if (seconds < 60) return count(Math.round(seconds), 'second', 'seconds');
-    if (seconds < 3600) return count(Math.round(seconds / 60), 'minute', 'minutes');
-    if (seconds < 86400) return count(Math.round(seconds / 3600), 'hour', 'hours');
-    const years = seconds / 31557600;
-    if (years < 1) return count(Math.round(seconds / 86400), 'day', 'days');
-    if (years < 1000) return count(Math.round(years), 'year', 'years');
-    if (years < 1e6) return Math.round(years / 1e3).toLocaleString() + ' thousand years';
-    if (years < 1e9) return Math.round(years / 1e6).toLocaleString() + ' million years';
-    if (years < 1e12) return Math.round(years / 1e9).toLocaleString() + ' billion years';
-    return 'trillions of years or more';
+    let i = UNITS.length - 1;
+    while (i > 0 && seconds < UNITS[i].size) i--;
+    let n = Math.round(seconds / UNITS[i].size);
+    const next = i + 1 < UNITS.length ? UNITS[i + 1].size : TRILLION_YEARS;
+    if (n >= Math.floor(next / UNITS[i].size)) {
+      if (i + 1 === UNITS.length) return 'trillions of years or more';
+      i++;
+      n = 1;
+    }
+    return count(n, UNITS[i].one, UNITS[i].many);
   }
 
   /* Everything the strength meter shows for a number of bits. */

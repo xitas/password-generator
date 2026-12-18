@@ -94,15 +94,6 @@ test('the rounded bits shown never contradict the label', {
   }
 });
 
-test('time to crack never rounds up to the size of the next unit ("60 seconds", "24 hours")', {
-  todo: 'Known bug: values just under a unit edge round to "60 seconds", "60 minutes", "24 hours", "365 days"'
-}, () => {
-  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
-  for (const seconds of [59.7, 59.7 * 60, 23.7 * 3600, 365.2 * 86400]) {
-    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds)), /^(60 seconds|60 minutes|24 hours|365 days|366 days)$/);
-  }
-});
-
 test('with no separator and no capitals, different words never give the same passphrase', {
   todo: 'Known bug: "star" + "table" and "start" + "able" both give "startable", so the strength is a little high'
 }, () => {

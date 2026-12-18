@@ -170,3 +170,21 @@ test('one bit of entropy is "1 bit"', () => {
   assert.equal(Entropy.describe(0).bitsText, '0 bits of entropy');
   assert.equal(Entropy.describe(2).bitsText, '2 bits of entropy');
 });
+
+test('time to crack never rounds up to the size of the next unit ("60 seconds", "24 hours")', () => {
+  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
+  for (const seconds of [59.7, 59.7 * 60, 23.7 * 3600, 365.2 * 86400]) {
+    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds)), /^(60 seconds|60 minutes|24 hours|365 days|366 days)$/);
+  }
+});
+
+test('values just under a unit edge are said in the next unit', () => {
+  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
+  const cases = [
+    [59.4, '59 seconds'], [59.6, '1 minute'], [89, '1 minute'], [91, '2 minutes'],
+    [59.6 * 60, '1 hour'], [23.6 * 3600, '1 day'], [364.4 * 86400, '364 days'], [364.6 * 86400, '1 year'],
+    [999.6 * YEAR, '1 thousand years'], [999.6e3 * YEAR, '1 million years'], [999.6e6 * YEAR, '1 billion years'],
+    [999.4e9 * YEAR, '999 billion years'], [999.6e9 * YEAR, 'trillions of years or more']
+  ];
+  for (const [seconds, text] of cases) assert.equal(Entropy.describeTime(bitsFor(seconds)), text, `${seconds} s`);
+});
