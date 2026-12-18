@@ -8,7 +8,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
-const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
 const words = require('../../assets/js/wordlists/current.js');
 const { makeSequence } = require('../helpers/sequence.js');

@@ -7,30 +7,7 @@
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const Random = require('../../assets/js/random.js');
-const Charsets = require('../../assets/js/charsets.js');
-const Password = require('../../assets/js/password.js');
-const Entropy = require('../../assets/js/entropy.js');
-const Settings = require('../../assets/js/settings.js');
 const words = require('../../assets/js/wordlists/current.js');
-const { makeSequence } = require('../helpers/sequence.js');
-const { chiSquareUniform, assertFair } = require('../helpers/stats.js');
-
-const SYMBOLS = '!@#$%^&*-_+=?';
-const ALL = { upper: true, lower: true, digits: true, symbols: true, symbolChars: SYMBOLS, ambiguous: false };
-const LOWER = 'abcdefghijklmnopqrstuvwxyz';
-
-/* Shannon entropy in bits of one draw from a list where repeats count as extra weight. */
-
-function shannon(list) {
-  const counts = new Map();
-  for (const x of list) counts.set(x, (counts.get(x) || 0) + 1);
-  let h = 0;
-  for (const c of counts.values()) h -= (c / list.length) * Math.log2(c / list.length);
-  return h;
-}
 
 test('the word list gives at least 12.9 bits per word (7776 words, like a diceware list)', {
   todo: 'Known bug: the word list is small (666 words, about 9.4 bits each)'
