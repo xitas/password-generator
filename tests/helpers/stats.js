@@ -81,7 +81,7 @@ function chiSquareCritical(df, alpha = ALPHA) {
 }
 
 /* Chi-square goodness of fit of counts against probabilities (uniform when left out). */
-function chiSquare(counts, probabilities) {
+function chiSquare(counts, probabilities, alpha = ALPHA) {
   const total = counts.reduce((a, b) => a + b, 0);
   let chi = 0;
   counts.forEach((c, i) => {
@@ -89,7 +89,7 @@ function chiSquare(counts, probabilities) {
     chi += (c - expected) ** 2 / expected;
   });
   const df = counts.length - 1;
-  return { chi, df, limit: chiSquareCritical(df) };
+  return { chi, df, limit: chiSquareCritical(df, alpha) };
 }
 
 const chiSquareUniform = (counts) => chiSquare(counts);

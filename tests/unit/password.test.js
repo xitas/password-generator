@@ -23,14 +23,18 @@ function check(pw, length, pools, what) {
   for (const p of pools) assert.ok(p.some((c) => chars.includes(c)), `${what}: ${pw} has none of ${p.join('')}`);
 }
 
-test('exact output: one from each pool, the rest from all, then shuffled', () => {
-  // Pools AB and 12, length 4. One from each: AB[1] = B, 12[0] = 1.
-  // The rest from all of A B 1 2: [3] = 2, [0] = A, giving B 1 2 A.
-  // Shuffle: i=3 int(4)=0 -> A 1 2 B; i=2 int(3)=2 -> same; i=1 int(2)=0 -> 1 A 2 B.
+test('exact output: every character from all pools; a password missing a type is drawn again', () => {
+  // Pools AB and 12, length 3, drawing from A B 1 2.
+  // First try: [0] [1] [0] = A B A, which has no digit, so it is thrown away.
+  // Second try: [2] [0] [3] = 1 A 2, which has both types.
   const pools = [['A', 'B'], ['1', '2']];
-  const source = listSource([1, 0, 3, 0, 0, 2, 0]);
-  assert.equal(Password.make(4, pools, Random.create(source)), '1A2B');
-  assert.equal(source.used(), 7);
+  const source = listSource([0, 1, 0, 2, 0, 3]);
+  assert.equal(Password.make(3, pools, Random.create(source)), '1A2');
+  assert.equal(source.used(), 6);
+});
+
+test('a password cannot be shorter than the number of types', () => {
+  assert.throws(() => Password.make(2, [['a'], ['1'], ['#']], Random.create(makeSequence(1))), RangeError);
 });
 
 test('every type combination, with and without look-alikes, at lengths 8 and 64', () => {

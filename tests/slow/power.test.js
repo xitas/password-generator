@@ -12,7 +12,7 @@ const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
 const words = require('../../assets/js/wordlists/current.js');
 const { makeSequence } = require('../helpers/sequence.js');
-const { checkInt, checkShuffle, checkPositions, checkWords } = require('../helpers/checks.js');
+const { checkInt, checkShuffle, checkPositions, checkWholePasswords, checkWords } = require('../helpers/checks.js');
 
 const TIMEOUT = { timeout: 120000 };
 const fails = (fn) => assert.throws(fn, /over the limit|orders seen/);
@@ -46,14 +46,29 @@ test('shuffle: the classic mistake (swap with any position) is caught', TIMEOUT,
 });
 
 test('passwords: a character in the pool twice is caught', TIMEOUT, () => {
-  // How a symbol that is also a letter behaves: the letter is in the pool twice.
+  // How a symbol that was also a letter used to behave: the letter is drawn twice as often.
   const rng = Random.create(makeSequence(4));
-  const pools = [Array.from('abcdefghijklmnopqrstuvwxyza')];
-  fails(() => checkPositions(() => Password.make(8, pools, rng), pools, 8, 300000, 'a twice'));
+  const pools = [Array.from('abcdefghijklmnopqrstuvwxyz')];
+  const drawn = pools[0].concat('a');
+  const twice = () => Array.from({ length: 8 }, () => drawn[rng.int(drawn.length)]).join('');
+  fails(() => checkPositions(twice, pools, 8, 300000, 'a twice'));
+});
+
+test('passwords: the old method (one of each type, the rest at random, shuffled) is caught', TIMEOUT, () => {
+  const rng = Random.create(makeSequence(5));
+  const pools = Charsets.buildPools({ upper: true, lower: true, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?' });
+  const all = pools.flat();
+  const old = () => rng.shuffle(pools.map((p) => p[rng.int(p.length)]).concat(Array.from({ length: 4 }, () => all[rng.int(all.length)]))).join('');
+  fails(() => checkPositions(old, pools, 8, 400000, 'old method'));
+  // Whole passwords too: on a small alphabet the old method favours some passwords.
+  const small = [['a', 'b', 'c'], ['1', '2']];
+  const smallAll = small.flat();
+  const oldSmall = () => rng.shuffle(small.map((p) => p[rng.int(p.length)]).concat(Array.from({ length: 2 }, () => smallAll[rng.int(smallAll.length)]))).join('');
+  fails(() => checkWholePasswords(oldSmall, small, 4, 1000000, 'old method, small'));
 });
 
 test('passwords: leaving out the shuffle is caught', TIMEOUT, () => {
-  const rng = Random.create(makeSequence(5));
+  const rng = Random.create(makeSequence(6));
   const pools = Charsets.buildPools({ upper: true, lower: true, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?' });
   const all = pools.flat();
   const unshuffled = () => pools.map((p) => p[rng.int(p.length)]).concat(Array.from({ length: 4 }, () => all[rng.int(all.length)])).join('');
@@ -61,7 +76,7 @@ test('passwords: leaving out the shuffle is caught', TIMEOUT, () => {
 });
 
 test('passphrases: a word in the list twice is caught, and so is one 50 % more likely', TIMEOUT, () => {
-  const rng = Random.create(makeSequence(6));
+  const rng = Random.create(makeSequence(7));
   const twice = words.concat(['zone']);
   fails(() => checkWords(() => Passphrase.make(twice, 1, ' ', false, false, rng), twice, 2000000));
   const favorite = { int: (max) => (rng.int(2 * max + 1) === 0 ? 0 : rng.int(max)) }; // word 0 about 50 % more often

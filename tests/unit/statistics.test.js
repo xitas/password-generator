@@ -13,7 +13,7 @@ const Passphrase = require('../../assets/js/passphrase.js');
 const words = require('../../assets/js/wordlists/current.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { chiSquareCritical, chiSquareTail } = require('../helpers/stats.js');
-const { checkInt, checkShuffle, checkPositions, checkWords } = require('../helpers/checks.js');
+const { checkInt, checkShuffle, checkPositions, checkWholePasswords, checkWords, countValid, cellProbabilities } = require('../helpers/checks.js');
 
 const rng = (seed) => Random.create(makeSequence(seed));
 
@@ -33,7 +33,35 @@ test('shuffle gives every order of 4 items equally often (quick sample)', () => 
   checkShuffle(rng(7).shuffle, 4, 48000);
 });
 
-test('every character equally often at every position (quick sample)', () => {
+test('the expected chances per position match a count of every valid password', () => {
+  for (const [pools, length] of [[[['a', 'b', 'c'], ['1', '2']], 4], [[['a', 'b'], ['1', '2', '3'], ['#']], 4], [[['a', 'b', 'c', 'd']], 3]]) {
+    const chars = pools.flat();
+    const poolOf = new Map();
+    pools.forEach((p, i) => p.forEach((c) => poolOf.set(c, i)));
+    let valid = 0;
+    const atFirst = new Map(chars.map((c) => [c, 0]));
+    const walk = (prefix) => {
+      if (prefix.length === length) {
+        if (new Set(prefix.map((c) => poolOf.get(c))).size === pools.length) { valid++; atFirst.set(prefix[0], atFirst.get(prefix[0]) + 1); }
+        return;
+      }
+      for (const c of chars) walk(prefix.concat(c));
+    };
+    walk([]);
+    assert.equal(countValid(pools.map((p) => p.length), length), BigInt(valid));
+    const expected = cellProbabilities(pools, length);
+    pools.forEach((p, i) => p.forEach((c) => assert.ok(Math.abs(atFirst.get(c) / valid - expected[i]) < 1e-12, c)));
+    assert.ok(Math.abs(pools.reduce((a, p, i) => a + p.length * expected[i], 0) - 1) < 1e-12);
+  }
+});
+
+test('every valid password equally often, small alphabet (quick sample)', () => {
+  const pools = [['a', 'b', 'c'], ['1', '2']];
+  const r = rng(31);
+  checkWholePasswords(() => Password.make(4, pools, r), pools, 4, 60000, 'abc + 12');
+});
+
+test('every character as often as expected at every position (quick sample)', () => {
   const none = { upper: false, lower: false, digits: false, symbols: false, symbolChars: '!@#$%^&*-_+=?', ambiguous: false };
   for (const [options, length, n] of [[{ ...none, lower: true }, 8, 20000], [{ ...none, upper: true, lower: true, digits: true, symbols: true }, 8, 30000]]) {
     const pools = Charsets.buildPools(options);
