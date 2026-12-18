@@ -33,7 +33,7 @@ test('loads what was saved, or null when nothing was', () => {
 
 test('loads a value written by the original version', () => {
   const old = '{"mode":"password","length":"33","upper":false,"lower":true,"digits":true,"symbols":true,"symbolChars":"#$","ambiguous":true,"words":"5","sep":"-","cap":true,"num":true}';
-  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), { ...JSON.parse(old), clearClip: true });
+  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), { ...JSON.parse(old), clearClip: false });
 });
 
 test('blocked storage and bad data are ignored', () => {
@@ -65,7 +65,7 @@ test('every value the original version saved loads unchanged', () => {
   assert.ok(saved.size > 100);
   for (const value of saved) {
     const data = Settings.load(() => memoryStorage({ 'password-generator': value }));
-    assert.deepEqual(data, { ...JSON.parse(value), clearClip: true }); // the option they didn't have is on
+    assert.deepEqual(data, { ...JSON.parse(value), clearClip: false }); // the option they didn't have is off
     assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS]);
   }
 });
@@ -157,7 +157,7 @@ test('each invalid field gets its default; valid ones are kept', () => {
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, words: '7', sep: '-', cap: true, num: false, clearClip: true
+    ambiguous: true, words: '7', sep: '-', cap: true, num: false, clearClip: false
   });
 });
 

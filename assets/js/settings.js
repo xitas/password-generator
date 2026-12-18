@@ -38,7 +38,7 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, words: '5', sep: '-', cap: true, num: true, clearClip: true
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, words: '5', sep: '-', cap: true, num: true, clearClip: false
   });
   const SEPARATORS = ['-', ' ', '.', '_', ''];
   const MAX_SYMBOL_CHARS = 100; // also the field's maxlength

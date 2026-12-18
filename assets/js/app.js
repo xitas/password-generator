@@ -208,9 +208,10 @@ const App = (function () {
   });
 
   /* ---------- Clearing the clipboard ----------
-     Only where the page can check that the clipboard still holds the copied password: then it
-     is cleared 30 s after copying. Elsewhere the page says so and never writes to the clipboard,
-     so nothing the user copied since is lost. */
+     An option, off by default. Turning it on asks the browser, right then, to let the page read
+     the clipboard; refused or impossible (Firefox, Safari), the option goes back off with a note.
+     Copy itself never asks. The clipboard is cleared 30 s after copying only if it still holds
+     the copied password, so nothing the user copied since is lost. */
   const CLEAR_AFTER = 30; // seconds
   let watch = null; // { value, endsAt, ticker }: the copy being watched, kept in memory only
 
@@ -225,16 +226,46 @@ const App = (function () {
     el.clipCountdown.textContent = '';
   }
 
-  /* Can the page read the clipboard later? Asks now if the browser would ask, while the
-     click still counts as the user's own action. Browsers without the clipboard-read
-     permission (Firefox, Safari) can't be checked quietly, so they count as no. */
-  async function canCheckClipboard() {
-    if (!navigator.clipboard || !navigator.clipboard.readText || !navigator.permissions) return false;
-    let state;
-    try { state = (await navigator.permissions.query({ name: 'clipboard-read' })).state; } catch (e) { return false; }
-    if (state === 'granted') return true;
-    if (state === 'denied') return false;
-    try { await navigator.clipboard.readText(); return true; } catch (e) { return false; }
+  /* The clipboard-read permission, without asking: granted, prompt, denied, or unsupported
+     where the browser has no such permission (Firefox, Safari). */
+  async function clipboardPermission() {
+    if (!navigator.clipboard || !navigator.clipboard.readText || !navigator.permissions) return 'unsupported';
+    try {
+      return (await navigator.permissions.query({ name: 'clipboard-read' })).state;
+    } catch (e) {
+      return 'unsupported';
+    }
+  }
+
+  function turnClearingOff(note) {
+    el.clearClip.checked = false;
+    saveSettings();
+    clipMessage(note);
+  }
+
+  /* Turning the option on: say why the browser will ask, then ask while the click still counts
+     as the user's own action. */
+  async function askForClipboard() {
+    clipMessage('Your browser will ask to let this page read the clipboard, so it can check the clipboard still holds your password before clearing it.');
+    const state = await clipboardPermission();
+    if (!el.clearClip.checked) return; // turned off again meanwhile
+    if (state === 'unsupported') {
+      turnClearingOff('This browser doesn\'t let the page check the clipboard, so the option is off. Clear it yourself after pasting.');
+      return;
+    }
+    if (state === 'denied') {
+      turnClearingOff('Clipboard permission is blocked for this page, so the option is off.');
+      return;
+    }
+    if (state === 'prompt') {
+      try {
+        await navigator.clipboard.readText();
+      } catch (e) {
+        if (el.clearClip.checked) turnClearingOff('Clipboard permission was refused, so the option is off.');
+        return;
+      }
+    }
+    if (el.clearClip.checked) clipMessage(`The clipboard will be cleared ${CLEAR_AFTER} seconds after each copy.`);
   }
 
   function clearIfUnchanged(w) {
@@ -273,10 +304,11 @@ const App = (function () {
     const w = { value };
     watch = w;
     clipMessage('');
-    canCheckClipboard().then((ok) => {
+    clipboardPermission().then((state) => {
       if (watch !== w) return;
-      if (!ok) {
-        clipMessage('This browser doesn\'t let the page check the clipboard later, so it won\'t be cleared. Clear it yourself after pasting.');
+      if (state !== 'granted') {
+        // Never ask here: only turning the option on asks.
+        clipMessage('The page can\'t check the clipboard any more, so it won\'t be cleared. Turn the option off and on again to allow it.');
         watch = null;
         return;
       }
@@ -288,10 +320,12 @@ const App = (function () {
   }
 
   el.clearClip.addEventListener('change', () => {
-    if (!el.clearClip.checked && watch) {
-      stopWatching();
-      clipMessage('');
+    if (el.clearClip.checked) {
+      askForClipboard();
+      return;
     }
+    stopWatching();
+    clipMessage('');
   });
 
   let copiedTimer = 0;

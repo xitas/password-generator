@@ -11,7 +11,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - **Passphrase options:** 3 to 10 words, choice of separator, capitalized words and an optional number
 - **Exact strength:** entropy in bits, a level word with a segmented meter, and an estimated time to crack
 - **Readable output:** digits are bold and symbols underlined, so they stand out without relying on color; screen readers get the password as plain text
-- **Copy** with one click, with the option (on by default) to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
+- **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
 - Every selected character type appears in the password, and every such password is equally likely
 - Remembers your settings (never the passwords)
 - **System, light and dark** themes in soft grays
@@ -115,7 +115,7 @@ Then visit `http://localhost:8000`.
 
 - The passphrase word list has a few hundred words (about 9 bits per word), so a passphrase needs more words than you might expect. Use 6 or more for important accounts.
 - Passwords are only kept in memory while the page is open. Only your settings and theme are saved in `localStorage`, under `password-generator.settings` and `password-generator.theme`.
-- **Clearing the clipboard** works only where the browser lets the page check that the clipboard still holds the password, so nothing you copied since is lost. In Chrome, Edge and other Chromium browsers, the page asks for permission to read the clipboard the first time you copy. In Firefox and Safari it can't check, so it tells you to clear the clipboard yourself.
+- **Clearing the clipboard** is off by default. It works only where the browser lets the page check that the clipboard still holds the password, so nothing you copied since is lost. When you turn it on in Chrome, Edge or another Chromium browser, the browser asks you to let the page read the clipboard; if you say no, the option turns itself off. In Firefox and Safari the page can't check, so the option stays off. Copying never asks for permission.
 - If **Copy** is blocked when the page is opened as a local file, the page selects the text so you can press `Ctrl/Cmd + C`.
 
 ## Deploy with GitHub Pages
