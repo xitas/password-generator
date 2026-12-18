@@ -95,7 +95,9 @@ const Entropy = (function () {
 
   /* Everything the strength meter shows for a number of bits. */
   function describe(bits) {
-    const lvl = level(bits);
+    // The level comes from the same rounded number that is shown, so they always agree:
+    // 59.54 bits shows as 60 and is Good, like 60.
+    const lvl = level(Math.round(bits));
     const time = describeTime(bits);
     return {
       level: lvl,

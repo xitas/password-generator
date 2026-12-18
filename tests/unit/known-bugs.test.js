@@ -81,19 +81,6 @@ test('the storage key starts with password-generator.', {
   assert.ok(Settings.KEY.startsWith('password-generator.'), Settings.KEY);
 });
 
-test('the rounded bits shown never contradict the label', {
-  todo: 'Known bug: 59.54 bits shows "60 bits of entropy" with the label Fair, while 60 bits is Good'
-}, () => {
-  // Upper, lower and digits at length 10: 59.54 bits.
-  const real = Entropy.passwordBits(10, Charsets.buildPools({ ...ALL, symbols: false }));
-  const shown = Entropy.describe(real);
-  assert.equal(shown.label, Entropy.describe(Math.round(real)).label, `${shown.bitsText}, ${shown.label}`);
-  for (let tenths = 0; tenths < 1300; tenths++) {
-    const d = Entropy.describe(tenths / 10);
-    assert.equal(d.label, Entropy.describe(Math.round(tenths / 10)).label, `${tenths / 10} bits: ${d.bitsText}, ${d.label}`);
-  }
-});
-
 test('with no separator and no capitals, different words never give the same passphrase', {
   todo: 'Known bug: "star" + "table" and "start" + "able" both give "startable", so the strength is a little high'
 }, () => {

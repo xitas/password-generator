@@ -27,7 +27,8 @@ test('every level boundary: label, bits text and time to crack, under and at it'
   // Time to crack is 2^(bits-1) / 1e10 seconds; a year is 31557600 s.
   const expected = [
     [27, 0, 'Very weak', 'less than a second'], // 0.0067 s
-    [27.9, 0, 'Very weak', 'less than a second'],
+    [27.4, 0, 'Very weak', 'less than a second'], // shown as 27
+    [27.6, 1, 'Weak', 'less than a second'], // shown as 28, so Weak like 28
     [28, 1, 'Weak', 'less than a second'], // 0.013 s
     [39, 1, 'Weak', '27 seconds'], // 27.5 s
     [40, 2, 'Fair', '55 seconds'], // 55.0 s
@@ -187,4 +188,15 @@ test('values just under a unit edge are said in the next unit', () => {
     [999.4e9 * YEAR, '999 billion years'], [999.6e9 * YEAR, 'trillions of years or more']
   ];
   for (const [seconds, text] of cases) assert.equal(Entropy.describeTime(bitsFor(seconds)), text, `${seconds} s`);
+});
+
+test('the rounded bits shown never contradict the label', () => {
+  // Upper, lower and digits at length 10: 59.54 bits.
+  const real = Entropy.passwordBits(10, Charsets.buildPools({ ...ALL, symbols: false }));
+  const shown = Entropy.describe(real);
+  assert.equal(shown.label, Entropy.describe(Math.round(real)).label, `${shown.bitsText}, ${shown.label}`);
+  for (let tenths = 0; tenths < 1300; tenths++) {
+    const d = Entropy.describe(tenths / 10);
+    assert.equal(d.label, Entropy.describe(Math.round(tenths / 10)).label, `${tenths / 10} bits: ${d.bitsText}, ${d.label}`);
+  }
 });
