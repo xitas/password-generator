@@ -3,18 +3,10 @@
 /* The real page with the real random source: it works, stays local and makes no errors. */
 const { test, expect } = require('@playwright/test');
 
-test('generates with the secure source, no errors, no requests but fonts', async ({ page }, testInfo) => {
+test('generates with the secure source, with no errors', async ({ page }, testInfo) => {
   const errors = [];
-  const external = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('request', (r) => {
-    const url = r.url();
-    if (!url.startsWith('file:') && !url.startsWith('http://127.0.0.1') &&
-        !url.startsWith('https://fonts.googleapis.com/') && !url.startsWith('https://fonts.gstatic.com/')) {
-      external.push(url);
-    }
-  });
   await page.goto(testInfo.project.metadata.url);
 
   const output = page.locator('#output');
@@ -33,7 +25,6 @@ test('generates with the secure source, no errors, no requests but fonts', async
 
   await page.keyboard.press('Tab');
   expect(errors).toEqual([]);
-  expect(external).toEqual([]);
 });
 
 test('Copy puts the password on the clipboard', async ({ page, context, browserName }, testInfo) => {

@@ -5,7 +5,6 @@
  * desktop and 390 px phone width, password and passphrase mode, with a fixed random
  * sequence so two runs of an unchanged page are pixel for pixel identical.
  * Usage: node tools/screenshots.js <out-dir> [url]   (default: index.html as a file)
- * Set NO_WEB_FONTS=1 to block Google Fonts and use the fallback fonts: fully repeatable.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -26,9 +25,6 @@ const sizes = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
       for (const [sizeName, viewport] of Object.entries(sizes)) {
         const context = await browser.newContext({ viewport, colorScheme: scheme, locale: 'en-US', deviceScaleFactor: 1 });
         await context.addInitScript({ content: sequenceInitScript(4242) });
-        if (process.env.NO_WEB_FONTS) {
-          await context.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
-        }
         const page = await context.newPage();
         await page.goto(url, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
