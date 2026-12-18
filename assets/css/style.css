@@ -20,24 +20,23 @@
   --font-code: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark: a charcoal page, panels one step lighter, off-white text. */
-    --bg: #1c1c1c;
-    --surface: #262626;
-    --surface-2: #303030;
-    --fg: #e8e8e8;
-    --muted: #a8a8a8;
-    --line: #3a3a3a;
-    --field-line: #7a7a7a;
-    --btn-bg: #e8e8e8;
-    --btn-fg: #1f1f1f;
-    --btn-hover: #d4d4d4;
-    --meter-on: #e0e0e0;
-    --meter-off: #3d3d3d;
-    --focus: #e8e8e8;
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  /* Dark: a charcoal page, panels one step lighter, off-white text.
+     Set by the script in index.html (saved choice or system setting) and the theme switch. */
+  --bg: #1c1c1c;
+  --surface: #262626;
+  --surface-2: #303030;
+  --fg: #e8e8e8;
+  --muted: #a8a8a8;
+  --line: #3a3a3a;
+  --field-line: #7a7a7a;
+  --btn-bg: #e8e8e8;
+  --btn-fg: #1f1f1f;
+  --btn-hover: #d4d4d4;
+  --meter-on: #e0e0e0;
+  --meter-off: #3d3d3d;
+  --focus: #e8e8e8;
+  color-scheme: dark;
 }
 
 /* Below this line every color is one of the variables above. */
@@ -56,6 +55,14 @@ body {
 
 .app { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.intro { flex: 1 1 320px; min-width: 0; }
+.theme { display: flex; align-items: center; gap: 2px; margin: 0; padding: 3px; border: 0; border-radius: 8px; background: var(--surface-2); }
+.theme legend { float: left; padding: 0 8px 0 6px; font-size: 12px; color: var(--muted); }
+.theme label { position: relative; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; }
+.theme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme label:has(input:checked) { background: var(--btn-bg); color: var(--btn-fg); }
+.theme label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .top h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
 .top p { margin: 2px 0 0; color: var(--muted); max-width: 65ch; }
 

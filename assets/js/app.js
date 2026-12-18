@@ -219,7 +219,29 @@ const App = (function () {
     } catch (e) { fallback(); }
   });
 
+  /* ---------- Theme: System, Light or Dark ---------- */
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeRadios = Array.from(document.querySelectorAll('input[name="theme"]'));
+  let theme = Settings.loadTheme();
+
+  function applyTheme() {
+    const dark = theme === 'dark' || (theme === 'system' && darkQuery.matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }
+
+  themeRadios.forEach((radio) => {
+    radio.checked = radio.value === theme;
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      theme = radio.value;
+      Settings.saveTheme(theme);
+      applyTheme();
+    });
+  });
+  darkQuery.addEventListener('change', applyTheme); // follow the system while on System
+
   /* ---------- Start ---------- */
+  applyTheme();
   loadSettings();
   el.wordlistNote.textContent = 'Words are picked at random from a list of ' + WORDS.length + ' (about ' + Math.log2(WORDS.length).toFixed(1) + ' bits per word). Use 6 or more words for important accounts.';
   setMode(mode);

@@ -119,3 +119,63 @@ for (const scheme of ['light', 'dark']) {
     }
   });
 }
+
+/* Records the theme at the moment <body> is first parsed, and any policy violation. */
+async function watchFirstPaint(page, savedTheme) {
+  await page.addInitScript((saved) => {
+    if (saved && localStorage.getItem('password-generator.theme') === null) localStorage.setItem('password-generator.theme', saved);
+    window.__violations = [];
+    document.addEventListener('securitypolicyviolation', (e) => window.__violations.push(e.violatedDirective));
+    new MutationObserver((_, observer) => {
+      if (document.body) {
+        window.__themeAtBody = document.documentElement.getAttribute('data-theme');
+        observer.disconnect();
+      }
+    }).observe(document, { childList: true, subtree: true });
+  }, savedTheme);
+}
+
+test('the saved theme, else the system one, is set before the page is drawn', async ({ page }, testInfo) => {
+  const cases = [[null, 'light', 'light'], [null, 'dark', 'dark'], ['dark', 'light', 'dark'], ['light', 'dark', 'light'], ['system', 'dark', 'dark']];
+  for (const [saved, system, expected] of cases) {
+    const fresh = await page.context().browser().newContext();
+    const p = await fresh.newPage();
+    await p.emulateMedia({ colorScheme: system });
+    await watchFirstPaint(p, saved);
+    await p.goto(testInfo.project.metadata.url);
+    expect(await p.evaluate(() => window.__themeAtBody), `saved ${saved}, system ${system}`).toBe(expected);
+    expect(await p.locator(`input[name="theme"][value="${saved || 'system'}"]`).isChecked()).toBe(true);
+    expect(await p.evaluate(() => window.__violations)).toEqual([]); // the inline script is allowed
+    await fresh.close();
+  }
+});
+
+test('the theme switch: System, Light and Dark, by mouse and keyboard, saved under its own key', async ({ page }, testInfo) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(testInfo.project.metadata.url);
+  const html = page.locator('html');
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const stored = () => page.evaluate(() => localStorage.getItem('password-generator.theme'));
+
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  const lightBg = await bg();
+  await page.getByLabel('Dark', { exact: true }).check();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  expect(await bg()).not.toBe(lightBg);
+  expect(await stored()).toBe('dark');
+
+  // System follows the system setting as it changes.
+  await page.getByLabel('System', { exact: true }).check();
+  expect(await stored()).toBe('system');
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+
+  // Keyboard: the choices are one radio group; arrows move through it.
+  await page.getByLabel('System', { exact: true }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByLabel('Light', { exact: true })).toBeChecked();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  expect(await stored()).toBe('light');
+  await expect(page.getByRole('group', { name: 'Theme' })).toBeVisible();
+});

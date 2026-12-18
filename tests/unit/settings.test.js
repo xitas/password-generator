@@ -80,3 +80,20 @@ test('the default storage is localStorage, read inside try', (t) => {
   assert.doesNotThrow(() => Settings.save({ mode: 'password' }));
   assert.equal(Settings.load(), null);
 });
+
+test('the theme is saved under password-generator.theme, and only a known value loads', () => {
+  const storage = memoryStorage();
+  assert.equal(Settings.THEME_KEY, 'password-generator.theme');
+  assert.equal(Settings.loadTheme(() => storage), 'system');
+  for (const theme of ['light', 'dark', 'system']) {
+    Settings.saveTheme(theme, () => storage);
+    assert.equal(storage.items['password-generator.theme'], theme);
+    assert.equal(Settings.loadTheme(() => storage), theme);
+  }
+  Settings.saveTheme('purple', () => storage);
+  assert.equal(storage.items['password-generator.theme'], 'system');
+  for (const bad of ['purple', '', 'DARK', '{"x":1}']) {
+    assert.equal(Settings.loadTheme(() => memoryStorage({ 'password-generator.theme': bad })), 'system', bad);
+  }
+  assert.equal(Settings.loadTheme(() => { throw new Error('blocked'); }), 'system');
+});
