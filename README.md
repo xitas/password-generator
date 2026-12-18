@@ -14,7 +14,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
 - Every selected character type appears in the password, and every such password is equally likely
 - Remembers your settings (never the passwords)
-- **System, light and dark** themes in soft grays
+- **System, light and dark** themes in soft grays, chosen with three icon buttons (monitor, sun, moon)
 - Works offline: nothing is loaded from or sent to any other site
 
 ## Project structure
