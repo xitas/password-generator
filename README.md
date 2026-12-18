@@ -10,7 +10,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - **Password options:** length from 8 to 64, uppercase, lowercase, numbers and symbols, a custom symbol list, and an option to leave out look-alike characters (`I`, `l`, `1`, `O`, `0`)
 - **Passphrase options:** 3 to 10 words, choice of separator, capitalized words and an optional number
 - **Exact strength:** entropy in bits, a level word with a segmented meter, and an estimated time to crack
-- **Readable output:** digits are bold and symbols underlined, so they stand out without relying on color; screen readers get the password as plain text
+- **Readable output:** digits are bold and, in passwords, symbols are underlined, so they stand out without relying on color; screen readers get the password as plain text
 - **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
 - Every selected character type appears in the password, and every such password is equally likely
 - Remembers your settings (never the passwords)
