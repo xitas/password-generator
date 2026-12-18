@@ -17,7 +17,9 @@ test('generates with the secure source, with no errors', async ({ page }, testIn
   expect(first).toMatch(/[0-9]/);
   expect(first).toMatch(/[!@#$%^&*\-_+=?]/);
 
-  // Screen readers get the password as plain text; the styled copy is hidden from them.
+  // Screen readers get a named read-only text box holding the password as plain text;
+  // the styled copy is hidden from them.
+  await expect(page.getByRole('textbox', { name: 'Generated password' })).toHaveAttribute('aria-readonly', 'true');
   await expect(page.locator('#outputShown')).toHaveAttribute('aria-hidden', 'true');
   expect(await page.locator('#outputShown').textContent()).toBe(first);
   await expect(page.locator('#outputShown .d').first()).toBeVisible();
@@ -27,6 +29,7 @@ test('generates with the secure source, with no errors', async ({ page }, testIn
 
   await page.locator('#modePassphrase').click();
   await expect(output).toHaveText(/^([A-Z][a-z]+-){5}\d{1,2}$/);
+  await expect(page.getByRole('textbox', { name: 'Generated passphrase' })).toBeVisible();
 
   await page.keyboard.press('Tab');
   expect(errors).toEqual([]);

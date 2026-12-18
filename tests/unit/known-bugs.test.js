@@ -52,10 +52,3 @@ test('with no separator and no capitals, different words never give the same pas
   }
 });
 
-test('the result box has a role, so its label is read out', {
-  todo: 'Known bug: #output is a plain div with aria-label, and ARIA does not allow a name on a generic element'
-}, () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
-  const tag = html.match(/<[a-z]+[^>]*\bid="output"[^>]*>/)[0];
-  assert.match(tag, /\brole="[a-z]+"|^<(output|textarea|input)\b/, tag);
-});

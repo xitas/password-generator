@@ -57,3 +57,9 @@ test('the one inline script sets the theme in <head>, before the stylesheet, and
   assert.match(code, /^\(function \(\) \{[\s\S]*\}\)\(\);$/, 'wrapped in a function, so nothing leaks');
   assert.ok(code.includes("'password-generator.theme'"));
 });
+
+test('the result box has a role, so its label is read out', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
+  const tag = html.match(/<[a-z]+[^>]*\bid="output"[^>]*>/)[0];
+  assert.match(tag, /\brole="[a-z]+"|^<(output|textarea|input)\b/, tag);
+});
