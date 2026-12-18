@@ -157,20 +157,18 @@ async function watchFirstPaint(page, savedTheme) {
   }, savedTheme);
 }
 
-test('the saved theme, else the system one, is set before the page is drawn', async ({ page }, testInfo) => {
-  const cases = [[null, 'light', 'light'], [null, 'dark', 'dark'], ['dark', 'light', 'dark'], ['light', 'dark', 'light'], ['system', 'dark', 'dark']];
-  for (const [saved, system, expected] of cases) {
-    const fresh = await page.context().browser().newContext();
-    const p = await fresh.newPage();
-    await p.emulateMedia({ colorScheme: system });
-    await watchFirstPaint(p, saved);
-    await p.goto(testInfo.project.metadata.url);
-    expect(await p.evaluate(() => window.__themeAtBody), `saved ${saved}, system ${system}`).toBe(expected);
-    await expect(p.locator(`[data-theme-choice="${saved || 'system'}"]`)).toHaveAttribute('aria-pressed', 'true');
-    expect(await p.evaluate(() => window.__violations)).toEqual([]); // the inline script is allowed
-    await fresh.close();
-  }
-});
+// One test per case, each in its own fresh page: opening several contexts in one test was
+// too slow for the 30 s limit in Firefox on a loaded machine.
+for (const [saved, system, expected] of [[null, 'light', 'light'], [null, 'dark', 'dark'], ['dark', 'light', 'dark'], ['light', 'dark', 'light'], ['system', 'dark', 'dark']]) {
+  test(`the theme is set before the page is drawn: saved ${saved}, system ${system}`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: system });
+    await watchFirstPaint(page, saved);
+    await page.goto(testInfo.project.metadata.url);
+    expect(await page.evaluate(() => window.__themeAtBody)).toBe(expected);
+    await expect(page.locator(`[data-theme-choice="${saved || 'system'}"]`)).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => window.__violations)).toEqual([]); // the inline script is allowed
+  });
+}
 
 test('the theme switch: three icon buttons, by mouse and keyboard, saved under its own key', async ({ page }, testInfo) => {
   await page.emulateMedia({ colorScheme: 'light' });

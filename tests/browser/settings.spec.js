@@ -72,18 +72,15 @@ async function openWithSaved(page, testInfo, saved) {
   return errors;
 }
 
-test('the page starts with its defaults when saved settings are not an object', async ({ page }, testInfo) => {
-  for (const saved of ['5', '"x"', 'true', '[]']) {
-    const fresh = await page.context().browser().newContext();
-    const p = await fresh.newPage();
-    const errors = await openWithSaved(p, testInfo, saved);
+for (const saved of ['5', '"x"', 'true', '[]']) {
+  test(`the page starts with its defaults when saved settings are ${saved}`, async ({ page }, testInfo) => {
+    const errors = await openWithSaved(page, testInfo, saved);
     // Deferred scripts have run by the load event, so read the result at once.
-    expect(errors, saved).toEqual([]);
-    expect(await p.locator('#outputText').textContent(), saved).toMatch(/^.{20}$/);
-    expect(await p.locator('#length').inputValue(), saved).toBe('20'); // not 8, as "[]" used to give
-    await fresh.close();
-  }
-});
+    expect(errors).toEqual([]);
+    expect(await page.locator('#outputText').textContent()).toMatch(/^.{20}$/);
+    expect(await page.locator('#length').inputValue()).toBe('20'); // not 8, as "[]" used to give
+  });
+}
 
 test('an unknown saved separator falls back to one in the list', async ({ page }, testInfo) => {
   await openWithSaved(page, testInfo, JSON.stringify({ mode: 'passphrase', sep: '%', cap: false, num: false }));
