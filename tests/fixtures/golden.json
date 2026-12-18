@@ -104,7 +104,7 @@
   "shown": {
    "button": "Hide",
    "pressed": "false",
-   "html": "<span id=\"outputShown\" aria-hidden=\"true\">Human<span class=\"s\">-</span>Under<span class=\"s\">-</span>Squad<span class=\"s\">-</span>Hedge<span class=\"s\">-</span>Timber<span class=\"s\">-</span><span class=\"d\">2</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">Human-Under-Squad-Hedge-Timber-20</span>"
+   "html": "<span id=\"outputShown\" aria-hidden=\"true\">Human-Under-Squad-Hedge-Timber-<span class=\"d\">2</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">Human-Under-Squad-Hedge-Timber-20</span>"
   }
  },
  "combos": [
@@ -4319,7 +4319,7 @@
    },
    "expected": {
     "text": "entry-plant-panda",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">entry<span class=\"s\">-</span>plant<span class=\"s\">-</span>panda</span><span id=\"outputText\" class=\"sr-only\">entry-plant-panda</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">entry-plant-panda</span><span id=\"outputText\" class=\"sr-only\">entry-plant-panda</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4346,7 +4346,7 @@
    },
    "expected": {
     "text": "three-poem-torch-lake-axis",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">three<span class=\"s\">-</span>poem<span class=\"s\">-</span>torch<span class=\"s\">-</span>lake<span class=\"s\">-</span>axis</span><span id=\"outputText\" class=\"sr-only\">three-poem-torch-lake-axis</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">three-poem-torch-lake-axis</span><span id=\"outputText\" class=\"sr-only\">three-poem-torch-lake-axis</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4373,7 +4373,7 @@
    },
    "expected": {
     "text": "stove-guide-blast-loyal-fever-rough-igloo-alert-carpet-human",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">stove<span class=\"s\">-</span>guide<span class=\"s\">-</span>blast<span class=\"s\">-</span>loyal<span class=\"s\">-</span>fever<span class=\"s\">-</span>rough<span class=\"s\">-</span>igloo<span class=\"s\">-</span>alert<span class=\"s\">-</span>carpet<span class=\"s\">-</span>human</span><span id=\"outputText\" class=\"sr-only\">stove-guide-blast-loyal-fever-rough-igloo-alert-carpet-human</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">stove-guide-blast-loyal-fever-rough-igloo-alert-carpet-human</span><span id=\"outputText\" class=\"sr-only\">stove-guide-blast-loyal-fever-rough-igloo-alert-carpet-human</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4400,7 +4400,7 @@
    },
    "expected": {
     "text": "hotel-raise-solid-76",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">hotel<span class=\"s\">-</span>raise<span class=\"s\">-</span>solid<span class=\"s\">-</span><span class=\"d\">7</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">hotel-raise-solid-76</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">hotel-raise-solid-<span class=\"d\">7</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">hotel-raise-solid-76</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4427,7 +4427,7 @@
    },
    "expected": {
     "text": "koala-uncle-zinc-cubic-wizard-8",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">koala<span class=\"s\">-</span>uncle<span class=\"s\">-</span>zinc<span class=\"s\">-</span>cubic<span class=\"s\">-</span>wizard<span class=\"s\">-</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">koala-uncle-zinc-cubic-wizard-8</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">koala-uncle-zinc-cubic-wizard-<span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">koala-uncle-zinc-cubic-wizard-8</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4454,7 +4454,7 @@
    },
    "expected": {
     "text": "blade-clean-might-spoon-clock-still-scoop-fever-strong-safari-88",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">blade<span class=\"s\">-</span>clean<span class=\"s\">-</span>might<span class=\"s\">-</span>spoon<span class=\"s\">-</span>clock<span class=\"s\">-</span>still<span class=\"s\">-</span>scoop<span class=\"s\">-</span>fever<span class=\"s\">-</span>strong<span class=\"s\">-</span>safari<span class=\"s\">-</span><span class=\"d\">8</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">blade-clean-might-spoon-clock-still-scoop-fever-strong-safari-88</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">blade-clean-might-spoon-clock-still-scoop-fever-strong-safari-<span class=\"d\">8</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">blade-clean-might-spoon-clock-still-scoop-fever-strong-safari-88</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4481,7 +4481,7 @@
    },
    "expected": {
     "text": "Green-Wisdom-Total",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Green<span class=\"s\">-</span>Wisdom<span class=\"s\">-</span>Total</span><span id=\"outputText\" class=\"sr-only\">Green-Wisdom-Total</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Green-Wisdom-Total</span><span id=\"outputText\" class=\"sr-only\">Green-Wisdom-Total</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4508,7 +4508,7 @@
    },
    "expected": {
     "text": "Lemon-Class-Order-Rural-Spare",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Lemon<span class=\"s\">-</span>Class<span class=\"s\">-</span>Order<span class=\"s\">-</span>Rural<span class=\"s\">-</span>Spare</span><span id=\"outputText\" class=\"sr-only\">Lemon-Class-Order-Rural-Spare</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Lemon-Class-Order-Rural-Spare</span><span id=\"outputText\" class=\"sr-only\">Lemon-Class-Order-Rural-Spare</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4535,7 +4535,7 @@
    },
    "expected": {
     "text": "Lunch-Broad-Puzzle-Winter-Sunny-Wrist-Strong-Faith-Small-Later",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Lunch<span class=\"s\">-</span>Broad<span class=\"s\">-</span>Puzzle<span class=\"s\">-</span>Winter<span class=\"s\">-</span>Sunny<span class=\"s\">-</span>Wrist<span class=\"s\">-</span>Strong<span class=\"s\">-</span>Faith<span class=\"s\">-</span>Small<span class=\"s\">-</span>Later</span><span id=\"outputText\" class=\"sr-only\">Lunch-Broad-Puzzle-Winter-Sunny-Wrist-Strong-Faith-Small-Later</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Lunch-Broad-Puzzle-Winter-Sunny-Wrist-Strong-Faith-Small-Later</span><span id=\"outputText\" class=\"sr-only\">Lunch-Broad-Puzzle-Winter-Sunny-Wrist-Strong-Faith-Small-Later</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4562,7 +4562,7 @@
    },
    "expected": {
     "text": "Snail-Birch-Month-76",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Snail<span class=\"s\">-</span>Birch<span class=\"s\">-</span>Month<span class=\"s\">-</span><span class=\"d\">7</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">Snail-Birch-Month-76</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Snail-Birch-Month-<span class=\"d\">7</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">Snail-Birch-Month-76</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4589,7 +4589,7 @@
    },
    "expected": {
     "text": "Allow-Acorn-Melon-Early-Chart-27",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Allow<span class=\"s\">-</span>Acorn<span class=\"s\">-</span>Melon<span class=\"s\">-</span>Early<span class=\"s\">-</span>Chart<span class=\"s\">-</span><span class=\"d\">2</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">Allow-Acorn-Melon-Early-Chart-27</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Allow-Acorn-Melon-Early-Chart-<span class=\"d\">2</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">Allow-Acorn-Melon-Early-Chart-27</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4616,7 +4616,7 @@
    },
    "expected": {
     "text": "Wheel-Focus-Otter-Aside-Moist-Blaze-Tunnel-Carpet-Knife-Cabin-96",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Wheel<span class=\"s\">-</span>Focus<span class=\"s\">-</span>Otter<span class=\"s\">-</span>Aside<span class=\"s\">-</span>Moist<span class=\"s\">-</span>Blaze<span class=\"s\">-</span>Tunnel<span class=\"s\">-</span>Carpet<span class=\"s\">-</span>Knife<span class=\"s\">-</span>Cabin<span class=\"s\">-</span><span class=\"d\">9</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">Wheel-Focus-Otter-Aside-Moist-Blaze-Tunnel-Carpet-Knife-Cabin-96</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Wheel-Focus-Otter-Aside-Moist-Blaze-Tunnel-Carpet-Knife-Cabin-<span class=\"d\">9</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">Wheel-Focus-Otter-Aside-Moist-Blaze-Tunnel-Carpet-Knife-Cabin-96</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4643,7 +4643,7 @@
    },
    "expected": {
     "text": "funny north pride",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">funny<span class=\"s\"> </span>north<span class=\"s\"> </span>pride</span><span id=\"outputText\" class=\"sr-only\">funny north pride</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">funny north pride</span><span id=\"outputText\" class=\"sr-only\">funny north pride</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4670,7 +4670,7 @@
    },
    "expected": {
     "text": "clash orchid story prime chair",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">clash<span class=\"s\"> </span>orchid<span class=\"s\"> </span>story<span class=\"s\"> </span>prime<span class=\"s\"> </span>chair</span><span id=\"outputText\" class=\"sr-only\">clash orchid story prime chair</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">clash orchid story prime chair</span><span id=\"outputText\" class=\"sr-only\">clash orchid story prime chair</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4697,7 +4697,7 @@
    },
    "expected": {
     "text": "screw broad dizzy jolly honey drive panel voter sword avoid",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">screw<span class=\"s\"> </span>broad<span class=\"s\"> </span>dizzy<span class=\"s\"> </span>jolly<span class=\"s\"> </span>honey<span class=\"s\"> </span>drive<span class=\"s\"> </span>panel<span class=\"s\"> </span>voter<span class=\"s\"> </span>sword<span class=\"s\"> </span>avoid</span><span id=\"outputText\" class=\"sr-only\">screw broad dizzy jolly honey drive panel voter sword avoid</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">screw broad dizzy jolly honey drive panel voter sword avoid</span><span id=\"outputText\" class=\"sr-only\">screw broad dizzy jolly honey drive panel voter sword avoid</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4724,7 +4724,7 @@
    },
    "expected": {
     "text": "diary judge surf 82",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">diary<span class=\"s\"> </span>judge<span class=\"s\"> </span>surf<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">2</span></span><span id=\"outputText\" class=\"sr-only\">diary judge surf 82</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">diary judge surf <span class=\"d\">8</span><span class=\"d\">2</span></span><span id=\"outputText\" class=\"sr-only\">diary judge surf 82</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4751,7 +4751,7 @@
    },
    "expected": {
     "text": "ember heart bread sonic trial 81",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ember<span class=\"s\"> </span>heart<span class=\"s\"> </span>bread<span class=\"s\"> </span>sonic<span class=\"s\"> </span>trial<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">1</span></span><span id=\"outputText\" class=\"sr-only\">ember heart bread sonic trial 81</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ember heart bread sonic trial <span class=\"d\">8</span><span class=\"d\">1</span></span><span id=\"outputText\" class=\"sr-only\">ember heart bread sonic trial 81</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4778,7 +4778,7 @@
    },
    "expected": {
     "text": "south hobby cable eager fleet beard union cedar walnut quail 11",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">south<span class=\"s\"> </span>hobby<span class=\"s\"> </span>cable<span class=\"s\"> </span>eager<span class=\"s\"> </span>fleet<span class=\"s\"> </span>beard<span class=\"s\"> </span>union<span class=\"s\"> </span>cedar<span class=\"s\"> </span>walnut<span class=\"s\"> </span>quail<span class=\"s\"> </span><span class=\"d\">1</span><span class=\"d\">1</span></span><span id=\"outputText\" class=\"sr-only\">south hobby cable eager fleet beard union cedar walnut quail 11</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">south hobby cable eager fleet beard union cedar walnut quail <span class=\"d\">1</span><span class=\"d\">1</span></span><span id=\"outputText\" class=\"sr-only\">south hobby cable eager fleet beard union cedar walnut quail 11</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4805,7 +4805,7 @@
    },
    "expected": {
     "text": "Waltz Hurry Sonic",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Waltz<span class=\"s\"> </span>Hurry<span class=\"s\"> </span>Sonic</span><span id=\"outputText\" class=\"sr-only\">Waltz Hurry Sonic</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Waltz Hurry Sonic</span><span id=\"outputText\" class=\"sr-only\">Waltz Hurry Sonic</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4832,7 +4832,7 @@
    },
    "expected": {
     "text": "Theme Easel Round Smile Broom",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Theme<span class=\"s\"> </span>Easel<span class=\"s\"> </span>Round<span class=\"s\"> </span>Smile<span class=\"s\"> </span>Broom</span><span id=\"outputText\" class=\"sr-only\">Theme Easel Round Smile Broom</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Theme Easel Round Smile Broom</span><span id=\"outputText\" class=\"sr-only\">Theme Easel Round Smile Broom</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4859,7 +4859,7 @@
    },
    "expected": {
     "text": "Crane Honey Torch North Point Ranch Orbit Teach Money Wizard",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Crane<span class=\"s\"> </span>Honey<span class=\"s\"> </span>Torch<span class=\"s\"> </span>North<span class=\"s\"> </span>Point<span class=\"s\"> </span>Ranch<span class=\"s\"> </span>Orbit<span class=\"s\"> </span>Teach<span class=\"s\"> </span>Money<span class=\"s\"> </span>Wizard</span><span id=\"outputText\" class=\"sr-only\">Crane Honey Torch North Point Ranch Orbit Teach Money Wizard</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Crane Honey Torch North Point Ranch Orbit Teach Money Wizard</span><span id=\"outputText\" class=\"sr-only\">Crane Honey Torch North Point Ranch Orbit Teach Money Wizard</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -4886,7 +4886,7 @@
    },
    "expected": {
     "text": "Meter Drama Leaf 62",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Meter<span class=\"s\"> </span>Drama<span class=\"s\"> </span>Leaf<span class=\"s\"> </span><span class=\"d\">6</span><span class=\"d\">2</span></span><span id=\"outputText\" class=\"sr-only\">Meter Drama Leaf 62</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Meter Drama Leaf <span class=\"d\">6</span><span class=\"d\">2</span></span><span id=\"outputText\" class=\"sr-only\">Meter Drama Leaf 62</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4913,7 +4913,7 @@
    },
    "expected": {
     "text": "Cactus Album Spray Movie Minor 24",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Cactus<span class=\"s\"> </span>Album<span class=\"s\"> </span>Spray<span class=\"s\"> </span>Movie<span class=\"s\"> </span>Minor<span class=\"s\"> </span><span class=\"d\">2</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Cactus Album Spray Movie Minor 24</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Cactus Album Spray Movie Minor <span class=\"d\">2</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Cactus Album Spray Movie Minor 24</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -4940,7 +4940,7 @@
    },
    "expected": {
     "text": "Oasis Simple Basic Under House Flood Frost Horse Scout Villa 80",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Oasis<span class=\"s\"> </span>Simple<span class=\"s\"> </span>Basic<span class=\"s\"> </span>Under<span class=\"s\"> </span>House<span class=\"s\"> </span>Flood<span class=\"s\"> </span>Frost<span class=\"s\"> </span>Horse<span class=\"s\"> </span>Scout<span class=\"s\"> </span>Villa<span class=\"s\"> </span><span class=\"d\">8</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">Oasis Simple Basic Under House Flood Frost Horse Scout Villa 80</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Oasis Simple Basic Under House Flood Frost Horse Scout Villa <span class=\"d\">8</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">Oasis Simple Basic Under House Flood Frost Horse Scout Villa 80</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -4967,7 +4967,7 @@
    },
    "expected": {
     "text": "whisk.false.limit",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">whisk<span class=\"s\">.</span>false<span class=\"s\">.</span>limit</span><span id=\"outputText\" class=\"sr-only\">whisk.false.limit</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">whisk.false.limit</span><span id=\"outputText\" class=\"sr-only\">whisk.false.limit</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -4994,7 +4994,7 @@
    },
    "expected": {
     "text": "trace.avoid.mouse.clover.eight",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">trace<span class=\"s\">.</span>avoid<span class=\"s\">.</span>mouse<span class=\"s\">.</span>clover<span class=\"s\">.</span>eight</span><span id=\"outputText\" class=\"sr-only\">trace.avoid.mouse.clover.eight</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">trace.avoid.mouse.clover.eight</span><span id=\"outputText\" class=\"sr-only\">trace.avoid.mouse.clover.eight</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5021,7 +5021,7 @@
    },
    "expected": {
     "text": "signal.flood.ozone.surf.broom.noble.beard.large.cycle.order",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">signal<span class=\"s\">.</span>flood<span class=\"s\">.</span>ozone<span class=\"s\">.</span>surf<span class=\"s\">.</span>broom<span class=\"s\">.</span>noble<span class=\"s\">.</span>beard<span class=\"s\">.</span>large<span class=\"s\">.</span>cycle<span class=\"s\">.</span>order</span><span id=\"outputText\" class=\"sr-only\">signal.flood.ozone.surf.broom.noble.beard.large.cycle.order</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">signal.flood.ozone.surf.broom.noble.beard.large.cycle.order</span><span id=\"outputText\" class=\"sr-only\">signal.flood.ozone.surf.broom.noble.beard.large.cycle.order</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5048,7 +5048,7 @@
    },
    "expected": {
     "text": "slice.usual.keeper.29",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">slice<span class=\"s\">.</span>usual<span class=\"s\">.</span>keeper<span class=\"s\">.</span><span class=\"d\">2</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">slice.usual.keeper.29</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">slice.usual.keeper.<span class=\"d\">2</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">slice.usual.keeper.29</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5075,7 +5075,7 @@
    },
    "expected": {
     "text": "realm.glove.bride.build.pause.43",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">realm<span class=\"s\">.</span>glove<span class=\"s\">.</span>bride<span class=\"s\">.</span>build<span class=\"s\">.</span>pause<span class=\"s\">.</span><span class=\"d\">4</span><span class=\"d\">3</span></span><span id=\"outputText\" class=\"sr-only\">realm.glove.bride.build.pause.43</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">realm.glove.bride.build.pause.<span class=\"d\">4</span><span class=\"d\">3</span></span><span id=\"outputText\" class=\"sr-only\">realm.glove.bride.build.pause.43</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5102,7 +5102,7 @@
    },
    "expected": {
     "text": "zone.reply.child.boost.enjoy.stripe.speed.large.liver.trace.25",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">zone<span class=\"s\">.</span>reply<span class=\"s\">.</span>child<span class=\"s\">.</span>boost<span class=\"s\">.</span>enjoy<span class=\"s\">.</span>stripe<span class=\"s\">.</span>speed<span class=\"s\">.</span>large<span class=\"s\">.</span>liver<span class=\"s\">.</span>trace<span class=\"s\">.</span><span class=\"d\">2</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">zone.reply.child.boost.enjoy.stripe.speed.large.liver.trace.25</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">zone.reply.child.boost.enjoy.stripe.speed.large.liver.trace.<span class=\"d\">2</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">zone.reply.child.boost.enjoy.stripe.speed.large.liver.trace.25</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -5129,7 +5129,7 @@
    },
    "expected": {
     "text": "Layer.Tower.Cigar",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Layer<span class=\"s\">.</span>Tower<span class=\"s\">.</span>Cigar</span><span id=\"outputText\" class=\"sr-only\">Layer.Tower.Cigar</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Layer.Tower.Cigar</span><span id=\"outputText\" class=\"sr-only\">Layer.Tower.Cigar</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5156,7 +5156,7 @@
    },
    "expected": {
     "text": "Power.Wheel.Proud.Usual.Flute",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Power<span class=\"s\">.</span>Wheel<span class=\"s\">.</span>Proud<span class=\"s\">.</span>Usual<span class=\"s\">.</span>Flute</span><span id=\"outputText\" class=\"sr-only\">Power.Wheel.Proud.Usual.Flute</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Power.Wheel.Proud.Usual.Flute</span><span id=\"outputText\" class=\"sr-only\">Power.Wheel.Proud.Usual.Flute</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5183,7 +5183,7 @@
    },
    "expected": {
     "text": "Hover.Hyena.Newly.Realm.Quote.Vine.Atlas.Screw.Knock.Beast",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Hover<span class=\"s\">.</span>Hyena<span class=\"s\">.</span>Newly<span class=\"s\">.</span>Realm<span class=\"s\">.</span>Quote<span class=\"s\">.</span>Vine<span class=\"s\">.</span>Atlas<span class=\"s\">.</span>Screw<span class=\"s\">.</span>Knock<span class=\"s\">.</span>Beast</span><span id=\"outputText\" class=\"sr-only\">Hover.Hyena.Newly.Realm.Quote.Vine.Atlas.Screw.Knock.Beast</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Hover.Hyena.Newly.Realm.Quote.Vine.Atlas.Screw.Knock.Beast</span><span id=\"outputText\" class=\"sr-only\">Hover.Hyena.Newly.Realm.Quote.Vine.Atlas.Screw.Knock.Beast</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5210,7 +5210,7 @@
    },
    "expected": {
     "text": "Pixel.Clock.Lagoon.64",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Pixel<span class=\"s\">.</span>Clock<span class=\"s\">.</span>Lagoon<span class=\"s\">.</span><span class=\"d\">6</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Pixel.Clock.Lagoon.64</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Pixel.Clock.Lagoon.<span class=\"d\">6</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Pixel.Clock.Lagoon.64</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5237,7 +5237,7 @@
    },
    "expected": {
     "text": "Court.Major.Booth.Smart.Toast.84",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Court<span class=\"s\">.</span>Major<span class=\"s\">.</span>Booth<span class=\"s\">.</span>Smart<span class=\"s\">.</span>Toast<span class=\"s\">.</span><span class=\"d\">8</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Court.Major.Booth.Smart.Toast.84</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Court.Major.Booth.Smart.Toast.<span class=\"d\">8</span><span class=\"d\">4</span></span><span id=\"outputText\" class=\"sr-only\">Court.Major.Booth.Smart.Toast.84</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5264,7 +5264,7 @@
    },
    "expected": {
     "text": "River.Blast.Sandy.Queen.Quick.Meter.Sport.Yellow.Level.Daily.15",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">River<span class=\"s\">.</span>Blast<span class=\"s\">.</span>Sandy<span class=\"s\">.</span>Queen<span class=\"s\">.</span>Quick<span class=\"s\">.</span>Meter<span class=\"s\">.</span>Sport<span class=\"s\">.</span>Yellow<span class=\"s\">.</span>Level<span class=\"s\">.</span>Daily<span class=\"s\">.</span><span class=\"d\">1</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">River.Blast.Sandy.Queen.Quick.Meter.Sport.Yellow.Level.Daily.15</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">River.Blast.Sandy.Queen.Quick.Meter.Sport.Yellow.Level.Daily.<span class=\"d\">1</span><span class=\"d\">5</span></span><span id=\"outputText\" class=\"sr-only\">River.Blast.Sandy.Queen.Quick.Meter.Sport.Yellow.Level.Daily.15</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -5291,7 +5291,7 @@
    },
    "expected": {
     "text": "staff_funny_royal",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">staff<span class=\"s\">_</span>funny<span class=\"s\">_</span>royal</span><span id=\"outputText\" class=\"sr-only\">staff_funny_royal</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">staff_funny_royal</span><span id=\"outputText\" class=\"sr-only\">staff_funny_royal</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5318,7 +5318,7 @@
    },
    "expected": {
     "text": "ladder_creek_chalk_vendor_touch",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ladder<span class=\"s\">_</span>creek<span class=\"s\">_</span>chalk<span class=\"s\">_</span>vendor<span class=\"s\">_</span>touch</span><span id=\"outputText\" class=\"sr-only\">ladder_creek_chalk_vendor_touch</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">ladder_creek_chalk_vendor_touch</span><span id=\"outputText\" class=\"sr-only\">ladder_creek_chalk_vendor_touch</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5345,7 +5345,7 @@
    },
    "expected": {
     "text": "lodge_squad_pinch_print_crumb_shape_senior_harbor_three_wheat",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">lodge<span class=\"s\">_</span>squad<span class=\"s\">_</span>pinch<span class=\"s\">_</span>print<span class=\"s\">_</span>crumb<span class=\"s\">_</span>shape<span class=\"s\">_</span>senior<span class=\"s\">_</span>harbor<span class=\"s\">_</span>three<span class=\"s\">_</span>wheat</span><span id=\"outputText\" class=\"sr-only\">lodge_squad_pinch_print_crumb_shape_senior_harbor_three_wheat</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">lodge_squad_pinch_print_crumb_shape_senior_harbor_three_wheat</span><span id=\"outputText\" class=\"sr-only\">lodge_squad_pinch_print_crumb_shape_senior_harbor_three_wheat</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5372,7 +5372,7 @@
    },
    "expected": {
     "text": "value_dusty_carve_56",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">value<span class=\"s\">_</span>dusty<span class=\"s\">_</span>carve<span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">value_dusty_carve_56</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">value_dusty_carve_<span class=\"d\">5</span><span class=\"d\">6</span></span><span id=\"outputText\" class=\"sr-only\">value_dusty_carve_56</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5399,7 +5399,7 @@
    },
    "expected": {
     "text": "jungle_violet_young_board_chess_19",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">jungle<span class=\"s\">_</span>violet<span class=\"s\">_</span>young<span class=\"s\">_</span>board<span class=\"s\">_</span>chess<span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">jungle_violet_young_board_chess_19</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">jungle_violet_young_board_chess_<span class=\"d\">1</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">jungle_violet_young_board_chess_19</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5426,7 +5426,7 @@
    },
    "expected": {
     "text": "grape_ranch_oasis_seal_acid_marsh_chief_pony_amber_month_30",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">grape<span class=\"s\">_</span>ranch<span class=\"s\">_</span>oasis<span class=\"s\">_</span>seal<span class=\"s\">_</span>acid<span class=\"s\">_</span>marsh<span class=\"s\">_</span>chief<span class=\"s\">_</span>pony<span class=\"s\">_</span>amber<span class=\"s\">_</span>month<span class=\"s\">_</span><span class=\"d\">3</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">grape_ranch_oasis_seal_acid_marsh_chief_pony_amber_month_30</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">grape_ranch_oasis_seal_acid_marsh_chief_pony_amber_month_<span class=\"d\">3</span><span class=\"d\">0</span></span><span id=\"outputText\" class=\"sr-only\">grape_ranch_oasis_seal_acid_marsh_chief_pony_amber_month_30</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",
@@ -5453,7 +5453,7 @@
    },
    "expected": {
     "text": "Dusty_Quest_Grape",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Dusty<span class=\"s\">_</span>Quest<span class=\"s\">_</span>Grape</span><span id=\"outputText\" class=\"sr-only\">Dusty_Quest_Grape</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Dusty_Quest_Grape</span><span id=\"outputText\" class=\"sr-only\">Dusty_Quest_Grape</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5480,7 +5480,7 @@
    },
    "expected": {
     "text": "Camel_Story_Carpet_Zinc_Muddy",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Camel<span class=\"s\">_</span>Story<span class=\"s\">_</span>Carpet<span class=\"s\">_</span>Zinc<span class=\"s\">_</span>Muddy</span><span id=\"outputText\" class=\"sr-only\">Camel_Story_Carpet_Zinc_Muddy</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Camel_Story_Carpet_Zinc_Muddy</span><span id=\"outputText\" class=\"sr-only\">Camel_Story_Carpet_Zinc_Muddy</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5507,7 +5507,7 @@
    },
    "expected": {
     "text": "Slice_Nurse_Class_Smart_Sunny_Kettle_Board_Pearl_Court_Clean",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Slice<span class=\"s\">_</span>Nurse<span class=\"s\">_</span>Class<span class=\"s\">_</span>Smart<span class=\"s\">_</span>Sunny<span class=\"s\">_</span>Kettle<span class=\"s\">_</span>Board<span class=\"s\">_</span>Pearl<span class=\"s\">_</span>Court<span class=\"s\">_</span>Clean</span><span id=\"outputText\" class=\"sr-only\">Slice_Nurse_Class_Smart_Sunny_Kettle_Board_Pearl_Court_Clean</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Slice_Nurse_Class_Smart_Sunny_Kettle_Board_Pearl_Court_Clean</span><span id=\"outputText\" class=\"sr-only\">Slice_Nurse_Class_Smart_Sunny_Kettle_Board_Pearl_Court_Clean</span>",
     "outputLabel": "Generated passphrase",
     "level": "4",
     "label": "Strong",
@@ -5534,7 +5534,7 @@
    },
    "expected": {
     "text": "Sonic_Flash_Elbow_19",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Sonic<span class=\"s\">_</span>Flash<span class=\"s\">_</span>Elbow<span class=\"s\">_</span><span class=\"d\">1</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">Sonic_Flash_Elbow_19</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Sonic_Flash_Elbow_<span class=\"d\">1</span><span class=\"d\">9</span></span><span id=\"outputText\" class=\"sr-only\">Sonic_Flash_Elbow_19</span>",
     "outputLabel": "Generated passphrase",
     "level": "1",
     "label": "Weak",
@@ -5561,7 +5561,7 @@
    },
    "expected": {
     "text": "Beach_Ozone_Polar_Agree_Awake_58",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Beach<span class=\"s\">_</span>Ozone<span class=\"s\">_</span>Polar<span class=\"s\">_</span>Agree<span class=\"s\">_</span>Awake<span class=\"s\">_</span><span class=\"d\">5</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">Beach_Ozone_Polar_Agree_Awake_58</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Beach_Ozone_Polar_Agree_Awake_<span class=\"d\">5</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">Beach_Ozone_Polar_Agree_Awake_58</span>",
     "outputLabel": "Generated passphrase",
     "level": "2",
     "label": "Fair",
@@ -5588,7 +5588,7 @@
    },
    "expected": {
     "text": "Toast_Basic_Stone_Motor_Dizzy_Batch_Lilac_Timber_Frost_Boost_7",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Toast<span class=\"s\">_</span>Basic<span class=\"s\">_</span>Stone<span class=\"s\">_</span>Motor<span class=\"s\">_</span>Dizzy<span class=\"s\">_</span>Batch<span class=\"s\">_</span>Lilac<span class=\"s\">_</span>Timber<span class=\"s\">_</span>Frost<span class=\"s\">_</span>Boost<span class=\"s\">_</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">Toast_Basic_Stone_Motor_Dizzy_Batch_Lilac_Timber_Frost_Boost_7</span>",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\">Toast_Basic_Stone_Motor_Dizzy_Batch_Lilac_Timber_Frost_Boost_<span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">Toast_Basic_Stone_Motor_Dizzy_Batch_Lilac_Timber_Frost_Boost_7</span>",
     "outputLabel": "Generated passphrase",
     "level": "5",
     "label": "Excellent",

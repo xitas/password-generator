@@ -23,7 +23,7 @@ const App = (function () {
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
     words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote'),
-    clearClip: $('clearClip'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
+    clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
   let mode = 'password';
@@ -78,7 +78,8 @@ const App = (function () {
   }
 
   /* ---------- Rendering ---------- */
-  /* Sighted users see digits in bold and symbols underlined; screen readers get plain text. */
+  /* Sighted users see digits in bold and, in passwords, symbols underlined (a passphrase's
+     separators stay plain); screen readers get plain text. */
   function renderOutput() {
     el.outputShown.textContent = '';
     el.outputText.textContent = '';
@@ -89,7 +90,7 @@ const App = (function () {
       return;
     }
     Array.from(current).forEach((ch) => {
-      if (/[A-Za-z]/.test(ch)) {
+      if (/[A-Za-z]/.test(ch) || (mode === 'passphrase' && !/[0-9]/.test(ch))) {
         el.outputShown.appendChild(document.createTextNode(ch));
       } else {
         const span = document.createElement('span');
@@ -161,6 +162,7 @@ const App = (function () {
     el.modePassphrase.setAttribute('aria-pressed', String(next === 'passphrase'));
     el.passwordOpts.hidden = next !== 'password';
     el.passphraseOpts.hidden = next !== 'passphrase';
+    el.legendSymbols.hidden = next !== 'password';
     el.output.setAttribute('aria-label', next === 'password' ? 'Generated password' : 'Generated passphrase');
     generate();
     saveSettings();

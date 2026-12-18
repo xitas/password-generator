@@ -179,3 +179,28 @@ test('the theme switch: System, Light and Dark, by mouse and keyboard, saved und
   expect(await stored()).toBe('light');
   await expect(page.getByRole('group', { name: 'Theme' })).toBeVisible();
 });
+
+test('in a passphrase only the number is marked: separators are not underlined', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  await expect(page.locator('#legendSymbols')).toBeVisible();
+  await page.locator('#modePassphrase').click();
+  await expect(page.locator('#legendSymbols')).toBeHidden();
+  for (const sep of ['-', ' ', '.', '_']) {
+    await page.locator('#sep').selectOption(sep);
+    const marks = await page.evaluate(() => {
+      const shown = document.getElementById('outputShown');
+      return {
+        symbols: shown.querySelectorAll('.s').length,
+        underlined: [...shown.querySelectorAll('*')].filter((e) => getComputedStyle(e).textDecorationLine.includes('underline')).length,
+        boldDigits: [...shown.querySelectorAll('.d')].map((e) => e.textContent).join(''),
+        text: document.getElementById('outputText').textContent
+      };
+    });
+    expect(marks.symbols, sep).toBe(0);
+    expect(marks.underlined, sep).toBe(0);
+    expect(marks.text.endsWith(marks.boldDigits) && marks.boldDigits.length > 0, sep).toBe(true);
+  }
+  await page.locator('#modePassword').click();
+  await expect(page.locator('#legendSymbols')).toBeVisible();
+  await expect(page.locator('#outputShown .s').first()).toBeVisible();
+});
