@@ -124,13 +124,16 @@ const App = (function () {
 
     if (mode === 'password') {
       el.lengthOut.textContent = el.length.value;
-      const { pools, repeated } = analyzePools();
+      const { pools, repeated, onlyLookalikes } = analyzePools();
       el.symbolsNote.hidden = repeated.length === 0;
       el.symbolsNote.textContent = repeated.length === 0 ? '' :
         `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
 
       if (el.symbols.checked && symbolPool().length === 0) {
         el.optsNote.textContent = 'Enter at least one symbol, or turn Symbols off.';
+        el.optsNote.hidden = false;
+      } else if (onlyLookalikes) {
+        el.optsNote.textContent = 'All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.';
         el.optsNote.hidden = false;
       }
       if (pools.length === 0) {

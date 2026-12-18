@@ -2,10 +2,10 @@
  * Charsets: the character sets a password draws from. Pure: no DOM.
  *
  *   Charsets.analyze({ upper, lower, digits, symbols, symbolChars, ambiguous })
- *     -> { pools, repeated }
+ *     -> { pools, repeated, onlyLookalikes }
  *   pools: one array of characters per chosen type, leaving out empty ones. No character is
  *   in two pools: a custom symbol that a chosen type already has counts once, as that type,
- *   and is listed in repeated.
+ *   and is listed in repeated. onlyLookalikes: leaving out look-alikes removed every symbol.
  *   Charsets.buildPools(options) is analyze(options).pools.
  */
 const Charsets = (function () {
@@ -30,13 +30,16 @@ const Charsets = (function () {
       if (options[type]) pools.push(keep(Array.from(SETS[type])));
     }
     let repeated = [];
+    let onlyLookalikes = false;
     if (options.symbols) {
       const taken = new Set(pools.flat());
-      const symbols = keep(symbolPool(options.symbolChars));
+      const typed = symbolPool(options.symbolChars);
+      const symbols = keep(typed);
+      onlyLookalikes = typed.length > 0 && symbols.length === 0;
       repeated = symbols.filter((c) => taken.has(c));
       pools.push(symbols.filter((c) => !taken.has(c)));
     }
-    return { pools: pools.filter((p) => p.length > 0), repeated };
+    return { pools: pools.filter((p) => p.length > 0), repeated, onlyLookalikes };
   }
 
   function buildPools(options) {

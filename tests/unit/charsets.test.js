@@ -100,3 +100,11 @@ test('symbols that are all repeats leave the symbols pool empty, and it is dropp
 test('a look-alike left out is not reported as a repeat', () => {
   assert.deepEqual(Charsets.analyze({ ...ALL, symbolChars: 'l#', ambiguous: true }).repeated, []);
 });
+
+test('reports when leaving out look-alikes removes every symbol', () => {
+  assert.equal(Charsets.analyze({ ...ALL, symbolChars: 'O0', ambiguous: true }).onlyLookalikes, true);
+  assert.equal(Charsets.analyze({ ...ALL, symbolChars: 'O0#', ambiguous: true }).onlyLookalikes, false);
+  assert.equal(Charsets.analyze({ ...ALL, symbolChars: 'O0', ambiguous: false }).onlyLookalikes, false);
+  assert.equal(Charsets.analyze({ ...ALL, symbolChars: '  ', ambiguous: true }).onlyLookalikes, false); // no symbols typed at all
+  assert.equal(Charsets.analyze({ ...ALL, symbols: false, symbolChars: 'O0', ambiguous: true }).onlyLookalikes, false);
+});

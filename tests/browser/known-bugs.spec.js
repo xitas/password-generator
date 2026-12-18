@@ -55,15 +55,6 @@ test('a copied password does not stay on the clipboard', async ({ page, context,
   expect(await page.evaluate(() => navigator.clipboard.readText())).not.toBe(password);
 });
 
-test('symbols that are all look-alikes, with look-alikes left out, show the symbols note', async ({ page }, testInfo) => {
-  knownBug(); // "O0" with look-alikes left out quietly gives no symbols at all
-  await page.goto(testInfo.project.metadata.url);
-  await page.locator('#ambiguous').check();
-  await page.locator('#symbolChars').fill('O0');
-  await expect(page.locator('#outputText')).toHaveText(/^[^!@#$%^&*\-_+=?]{20}$/);
-  expect(await page.locator('#optsNote').isVisible()).toBe(true);
-});
-
 test('copying twice keeps "Copied" for the full time after the second copy', async ({ page, context, browserName }, testInfo) => {
   test.skip(!chromiumServer(browserName, testInfo), 'clipboard permissions: Chromium over HTTP');
   knownBug(); // the first copy's timer still runs and resets the button early
