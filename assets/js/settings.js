@@ -15,7 +15,7 @@ const Settings = (function () {
 
   const KEY = 'password-generator.settings';
   const OLD_KEY = 'password-generator'; // before step 2; read once, then deleted
-  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'clearClip'];
+  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'clearClip'];
 
   function defaultStorage() {
     return localStorage;
@@ -38,7 +38,7 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', clearClip: false
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none', clearClip: false
   });
   const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
@@ -70,6 +70,7 @@ const Settings = (function () {
       cap: oneOf(CAPS, data.cap, 'first'),
       num: oneOf(PLACES, data.num, 'end'),
       numDigits: wholeNumber(data.numDigits, 1, 4),
+      sym: PLACES.includes(data.sym) ? data.sym : null,
       symbolChars: typeof data.symbolChars === 'string' && data.symbolChars.length <= MAX_SYMBOL_CHARS ? data.symbolChars : null
     };
     for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'clearClip']) {

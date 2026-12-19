@@ -83,6 +83,17 @@ test('the number: every value and every gap equally often (quick sample)', () =>
   }, all, 30000);
 });
 
+test('the symbol: every symbol and every gap equally often (quick sample)', () => {
+  const r = rng(102);
+  const symbols = ['!', '#', '-'];
+  const all = symbols.flatMap((s) => [1, 2, 3].map((gap) => `${s} at ${gap}`));
+  checkWords(() => {
+    const parts = Passphrase.make(['a'], { count: 4, sep: ' ', sym: 'between', symbols }, r).split(' ');
+    const at = parts.findIndex((p) => p !== 'a');
+    return `${parts[at]} at ${at}`;
+  }, all, 30000);
+});
+
 test('every word equally often (quick sample)', () => {
   const r = rng(99);
   checkWords(() => Passphrase.make(words, { count: 1, sep: ' ' }, r), words, 200000);

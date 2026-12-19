@@ -23,7 +23,8 @@ const App = (function () {
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
-    list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), wordlistNote: $('wordlistNote'),
+    list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
+    symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
     clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
@@ -62,8 +63,20 @@ const App = (function () {
     });
   }
 
+  /* Why a passphrase has no symbol, or which typed characters it skips; '' when all is well. */
+  function passphraseSymbolNote() {
+    if (el.sym.value === 'none') return '';
+    const { symbols, skipped } = Charsets.passphraseSymbols(el.symbolChars.value);
+    if (symbols.length === 0) return 'There is no symbol to add: enter at least one that isn\'t a letter or digit.';
+    if (skipped.length === 0) return '';
+    return `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped in passphrases: letters and digits could be mistaken for part of a word or the number.`;
+  }
+
   function passphraseOptions() {
-    return { count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value) };
+    return {
+      count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
+      sym: el.sym.value, symbols: Charsets.passphraseSymbols(el.symbolChars.value).symbols
+    };
   }
 
   /* ---------- Strength text ---------- */
@@ -146,6 +159,9 @@ const App = (function () {
     } else {
       el.wordsOut.textContent = el.words.value;
       el.numDigitsField.hidden = el.num.value === 'none';
+      el.passphraseSymbols.hidden = el.sym.value === 'none';
+      el.passphraseNote.textContent = passphraseSymbolNote();
+      el.passphraseNote.hidden = el.passphraseNote.textContent === '';
       const { words, enough } = LISTS[el.list.value];
       el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
       const options = passphraseOptions();
@@ -166,6 +182,9 @@ const App = (function () {
     el.passwordOpts.hidden = next !== 'password';
     el.passphraseOpts.hidden = next !== 'passphrase';
     el.legendSymbols.hidden = next !== 'password';
+    // One symbol list for both modes: the field sits with the options in use.
+    if (next === 'passphrase') el.passphraseSymbols.append(el.symbolField);
+    else el.symbolsNote.before(el.symbolField);
     el.output.setAttribute('aria-label', next === 'password' ? 'Generated password' : 'Generated passphrase');
     generate();
     saveSettings();
@@ -200,7 +219,7 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits'].forEach((k) => {
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
   });

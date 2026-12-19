@@ -17,7 +17,7 @@ const golden = require('../fixtures/golden.json');
 
 
 test('every recorded combination is reproduced by the modules', () => {
-  assert.equal(golden.combos.length, 230);
+  assert.equal(golden.combos.length, 232);
   golden.combos.forEach(({ input: c, expected }, i) => {
     const what = `combo ${i}: ${JSON.stringify(c)}`;
     const rng = Random.create(makeSequence(c.seed));
@@ -33,8 +33,9 @@ test('every recorded combination is reproduced by the modules', () => {
       bits = Entropy.passwordBits(c.length, pools);
     } else {
       const words = LISTS[c.list];
-      value = Passphrase.make(words, { ...c, count: c.words, digits: c.numDigits }, rng);
-      bits = Entropy.passphraseBits(words.length, { ...c, count: c.words, digits: c.numDigits });
+      const options = { ...c, count: c.words, digits: c.numDigits, symbols: Charsets.passphraseSymbols(c.symbolChars).symbols };
+      value = Passphrase.make(words, options, rng);
+      bits = Entropy.passphraseBits(words.length, options);
     }
     const strength = Entropy.describe(bits);
     assert.equal(value, expected.text, what);

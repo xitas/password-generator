@@ -7,6 +7,7 @@
  *   in two pools: a custom symbol that a chosen type already has counts once, as that type,
  *   and is listed in repeated. onlyLookalikes: leaving out look-alikes removed every symbol.
  *   Charsets.buildPools(options) is analyze(options).pools.
+ *   Charsets.passphraseSymbols(symbolChars) -> { symbols, skipped }
  */
 const Charsets = (function () {
   'use strict';
@@ -21,6 +22,13 @@ const Charsets = (function () {
   /* The custom symbols, without white space or repeats. */
   function symbolPool(symbolChars) {
     return Array.from(new Set(Array.from(symbolChars.replace(/\s/g, ''))));
+  }
+
+  /* The custom symbols a passphrase can use, and the ones it can't: letters and digits. */
+  function passphraseSymbols(symbolChars) {
+    const typed = symbolPool(symbolChars);
+    const isSymbol = (c) => !/[\p{L}\p{N}]/u.test(c);
+    return { symbols: typed.filter(isSymbol), skipped: typed.filter((c) => !isSymbol(c)) };
   }
 
   function analyze(options) {
@@ -46,7 +54,7 @@ const Charsets = (function () {
     return analyze(options).pools;
   }
 
-  return { SETS, LOOKALIKES, symbolPool, analyze, buildPools };
+  return { SETS, LOOKALIKES, symbolPool, passphraseSymbols, analyze, buildPools };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Charsets;

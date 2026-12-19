@@ -96,7 +96,8 @@
           <label class="check" for="symbols"><input type="checkbox" id="symbols" checked> Symbols</label>
         </div>
 
-        <label class="col" for="symbolChars">Symbols to use
+        <!-- Shared with passphrases: app.js moves it to passphraseSymbols while that mode uses it. -->
+        <label class="col" for="symbolChars" id="symbolField">Symbols to use
           <input type="text" id="symbolChars" value="!@#$%^&*-_+=?" maxlength="100" autocomplete="off" spellcheck="false">
         </label>
 
@@ -153,7 +154,18 @@
               <option value="4">4 digits</option>
             </select>
           </label>
+
+          <label class="col" for="sym">Symbol
+            <select id="sym">
+              <option value="none" selected>None</option>
+              <option value="end">At the end</option>
+              <option value="between">Between two random words</option>
+            </select>
+          </label>
         </div>
+
+        <div id="passphraseSymbols" class="group" hidden></div>
+        <p id="passphraseNote" class="hint" role="status" hidden></p>
         <p id="wordlistNote" class="hint"></p>
       </div>
     </section>

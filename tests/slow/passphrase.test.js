@@ -5,6 +5,7 @@ const test = require('node:test');
 const Random = require('../../assets/js/random.js');
 const Passphrase = require('../../assets/js/passphrase.js');
 const { bufferedSecureSource } = require('../helpers/stats.js');
+const { everyOutcome } = require('../helpers/sources.js');
 const { checkWords, eachOf } = require('../helpers/checks.js');
 
 const TIMEOUT = { timeout: 120000 };
@@ -48,3 +49,25 @@ for (const digits of [1, 2, 3, 4]) {
     }, all, 3000000);
   });
 }
+
+test('the symbol: every symbol and every gap equally often, whatever the number does', TIMEOUT, () => {
+  const rng = Random.create(bufferedSecureSource());
+  const symbols = Array.from('!@#$%^&*-_+=?');
+  // Symbol, its gap and the number's gap together: 13 x 4 x 4 equally likely cases.
+  const all = symbols.flatMap((s) => [0, 1, 2, 3].flatMap((a) => [0, 1, 2, 3].map((b) => `${s} ${a} ${b}`)));
+  checkWords(() => {
+    const parts = Passphrase.make(['a'], { count: 5, sep: ' ', num: 'between', digits: 1, sym: 'between', symbols }, rng).split(' ');
+    const gap = (test) => parts.slice(0, parts.findIndex(test)).filter((p) => p === 'a').length - 1;
+    const isNumber = (p) => /\d/.test(p);
+    const isSymbol = (p) => p !== 'a' && !isNumber(p);
+    return `${parts.find(isSymbol)} ${gap(isSymbol)} ${gap(isNumber)}`;
+  }, all, 3000000);
+});
+
+test('whole passphrases: every possible one equally often, with every option on', TIMEOUT, () => {
+  const small = ['yo-yo', 'cat'];
+  const options = { count: 3, sep: '-', cap: 'one', num: 'between', digits: 1, sym: 'between', symbols: ['-', '#'] };
+  const all = everyOutcome((rng) => Passphrase.make(small, options, rng)).map((o) => o.text); // 1,920 of them
+  const rng = Random.create(bufferedSecureSource());
+  checkWords(() => Passphrase.make(small, options, rng), all, 4000000);
+});

@@ -44,6 +44,17 @@ test('exact output for the number: 1 to 4 digits, at the end or between two word
   assert.throws(() => Passphrase.make(LIST, { count: 1, sep: '-', num: 'between' }, Random.create(makeSequence(1))), RangeError);
 });
 
+test('exact output for the symbol: at the end or between two words, after the number', () => {
+  const symbols = ['!', '#', '-'];
+  assert.equal(makeWith([2, 0, 1, 1], { sym: 'end', symbols }), 'gamma-alpha-beta-#');
+  assert.equal(makeWith([2, 0, 1, 0, 1], { sym: 'between', symbols }), 'gamma-alpha-!-beta');
+  assert.equal(makeWith([2, 0, 1, 2, 0], { sym: 'between', symbols }), 'gamma---alpha-beta'); // the separator as symbol
+  assert.equal(makeWith([2, 0, 1, 42, 1], { num: 'end', sym: 'end', symbols }), 'gamma-alpha-beta-42-#');
+  assert.equal(makeWith([2, 0, 1, 42, 0, 1, 0], { num: 'between', sym: 'between', symbols }), 'gamma-42-#-alpha-beta');
+  assert.equal(makeWith([2, 0, 1, 42, 1, 0, 0], { num: 'between', sym: 'between', symbols, sep: '', cap: 'first' }), 'Gamma!Alpha42Beta');
+  assert.equal(makeWith([2, 0, 1], { sym: 'end', symbols: [] }), 'gamma-alpha-beta'); // none to pick from
+});
+
 test('capitals change only what they should, hyphenated words included', () => {
   const make = (cap) => Passphrase.make(['yo-yo'], { count: 2, sep: ' ', cap }, Random.create(listSource([0, 0, 1])));
   assert.equal(make('first'), 'Yo-yo Yo-yo');
@@ -65,17 +76,27 @@ test('the same sequence gives the same passphrase', () => {
 });
 
 test('the strength is exact for every option: all outcomes equally likely, all different, and counted', () => {
-  // Every possible outcome on a small list, with a hyphenated word to tempt the hyphen separator.
+  // Every possible outcome on a small list, with what could be confused most easily: a
+  // hyphenated word, and symbols that are also separators.
   const small = ['yo-yo', 'cat', 'dog'];
+  const symbols = ['-', '.', '#'];
+  const places = ['none', 'end', 'between'];
+  let combinations = 0;
   for (const sep of SEPARATORS) {
-    for (const [cap, num] of ['none', 'first', 'one'].flatMap((c) => ['none', 'end', 'between'].map((n) => [c, n]))) {
-      const options = { count: 3, sep, cap, num, digits: 1 };
-      const what = JSON.stringify(options);
-      const outcomes = everyOutcome((rng) => Passphrase.make(small, options, rng));
-      assert.equal(new Set(outcomes.map((o) => o.ways)).size, 1, `${what}: equally likely`);
-      assert.equal(outcomes[0].ways, outcomes.length, `${what}: every outcome seen`);
-      assert.equal(new Set(outcomes.map((o) => o.text)).size, outcomes.length, `${what}: all different`);
-      assert.ok(Math.abs(Entropy.passphraseBits(small.length, options) - Math.log2(outcomes.length)) < 1e-12, `${what}: strength`);
+    for (const cap of ['none', 'first', 'one']) {
+      for (const num of places) {
+        for (const sym of places) {
+          const options = { count: 3, sep, cap, num, digits: 1, sym, symbols };
+          const what = JSON.stringify(options);
+          const outcomes = everyOutcome((rng) => Passphrase.make(small, options, rng));
+          assert.equal(new Set(outcomes.map((o) => o.ways)).size, 1, `${what}: equally likely`);
+          assert.equal(outcomes[0].ways, outcomes.length, `${what}: every outcome seen`);
+          assert.equal(new Set(outcomes.map((o) => o.text)).size, outcomes.length, `${what}: all different`);
+          assert.ok(Math.abs(Entropy.passphraseBits(small.length, options) - Math.log2(outcomes.length)) < 1e-12, `${what}: strength`);
+          combinations++;
+        }
+      }
     }
   }
+  assert.equal(combinations, 135);
 });

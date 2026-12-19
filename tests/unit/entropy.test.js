@@ -27,6 +27,12 @@ test('passphrase bits: log2 of the number of passphrases, for every option', () 
     assert.equal(bits({ num: 'end', digits }), Math.log2(1024 ** 4 * 10 ** digits)); // 000 counts too
     assert.equal(bits({ num: 'between', digits }), Math.log2(1024 ** 4 * 10 ** digits * 3)); // 3 gaps
   }
+  const symbols = Array.from('!@#$%^&*'); // 8 symbols: 3 bits
+  assert.equal(bits({ sym: 'end', symbols }), 43);
+  assert.equal(bits({ sym: 'between', symbols }), Math.log2(1024 ** 4 * 8 * 3));
+  assert.equal(bits({ sym: 'end', symbols: [] }), 40); // nothing to pick from: no symbol
+  // Everything at once: each choice multiplies the number of passphrases.
+  assert.equal(bits({ cap: 'one', num: 'between', digits: 1, sym: 'between', symbols }), Math.log2(1024 ** 4 * 4 * 10 * 3 * 8 * 3));
   // The default, 6 words from the long list with a number: 77.5 + 6.6 bits.
   assert.ok(Math.abs(Entropy.passphraseBits(7776, { count: 6, cap: 'first', num: 'end', digits: 2 }) - (6 * Math.log2(7776) + Math.log2(100))) < 1e-12);
 });

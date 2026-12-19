@@ -24,7 +24,7 @@ const upgraded = (value) => {
 
 test('saves under password-generator.settings', () => {
   assert.equal(Settings.KEY, 'password-generator.settings');
-  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'clearClip']);
+  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'clearClip']);
   const storage = memoryStorage();
   Settings.save({ mode: 'password', length: '20', upper: true }, () => storage);
   assert.deepEqual(Object.keys(storage.items), ['password-generator.settings']);
@@ -58,7 +58,7 @@ test('round trip of every field, both modes', () => {
   for (const mode of ['password', 'passphrase']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', clearClip: false
+      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end', clearClip: false
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
@@ -162,11 +162,11 @@ test('saved settings are checked when loaded: a value that is not an object', ()
 test('each invalid field gets its default; valid ones are kept', () => {
   const saved = {
     mode: 'other', length: '12', upper: 'yes', lower: false, digits: 1, symbols: true, symbolChars: 'x'.repeat(101),
-    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, clearClip: 'no'
+    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true, clearClip: 'no'
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', clearClip: false
+    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none', clearClip: false
   });
 });
 

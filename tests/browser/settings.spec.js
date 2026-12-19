@@ -43,7 +43,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await page.locator('#lengthNum').fill('41');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('password-generator.settings')));
   expect(await page.evaluate(() => localStorage.getItem('password-generator'))).toBeNull();
-  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', list: 'long', cap: 'none', num: 'none', numDigits: '2', clearClip: false });
+  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', list: 'long', cap: 'none', num: 'none', numDigits: '2', sym: 'none', clearClip: false });
 
   // And they survive a reload. Chromium from file:// on Linux can lose a localStorage write
   // made just before a reload (the page did save it, as checked above), so not there.

@@ -78,3 +78,11 @@ test('passphrases: one doubled word in the long list is caught, and one 50 % mor
   const favorite = { int: (max) => (rng.int(2 * max + 1) === 0 ? 0 : rng.int(max)) }; // word 0 about 50 % more often
   fails(() => checkWords(() => SHORT[favorite.int(SHORT.length)], SHORT, 12000000));
 });
+
+test('passphrases: a careless choice of gap is caught', TIMEOUT, () => {
+  // Drawing from one gap too many and moving the extra one back makes the last gap twice as likely.
+  const rng = Random.create(makeSequence(8));
+  const careless = { int: (max) => (max === 3 ? Math.min(rng.int(4), 2) : rng.int(max)) };
+  const gap = () => String(Passphrase.make(['a'], { count: 4, sep: ' ', num: 'between', digits: 1 }, careless).split(' ').findIndex((p) => p !== 'a'));
+  fails(() => checkWords(gap, ['1', '2', '3'], 3000000));
+});
