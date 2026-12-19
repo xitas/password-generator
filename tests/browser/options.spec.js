@@ -74,3 +74,31 @@ test('a passphrase symbol comes from the shared symbol list, which skips letters
   await expect(page.locator('#passwordOpts #symbolChars')).toHaveValue('~');
   await expect(field).toBeVisible();
 });
+
+test('the crack-time table: five scenarios with rate, explanation and time, and the two caveats', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  const table = page.getByRole('table', { name: /Average time to crack: when half of all possibilities/ });
+  await expect(table.getByRole('row')).toHaveCount(6);
+  const row = table.getByRole('row', { name: /Stolen database, fast hashing/ });
+  await expect(row.getByRole('rowheader')).toContainText('unsalted SHA-1 or MD5');
+  await expect(row.getByRole('cell')).toHaveText(['10 billion per second', 'trillions of years or more']);
+  await expect(page.getByText('rough estimates, and reusing a password anywhere makes them meaningless')).toBeVisible();
+
+  // Lowercase only, 8 characters: 37.6 bits, or 1.04e11 guesses on average.
+  for (const id of ['upper', 'digits', 'symbols']) await page.locator('#' + id).uncheck();
+  await page.locator('#lengthNum').fill('8');
+  const times = table.locator('tbody td:last-child');
+  await expect(times).toHaveText(['about 119 thousand years', 'about 331 years', 'about 121 days', 'about 10 seconds', 'less than a second']);
+  await page.locator('#lower').uncheck(); // no password, no times
+  await expect(times).toHaveText(['—', '—', '—', '—', '—']);
+});
+
+test('nothing is wider than a 390 px phone, in both modes', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(testInfo.project.metadata.url);
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(await overflow()).toBe(0);
+  await page.locator('#modePassphrase').click();
+  await page.locator('#sym').selectOption('between');
+  expect(await overflow()).toBe(0);
+});

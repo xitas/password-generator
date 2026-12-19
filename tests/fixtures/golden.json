@@ -5,7 +5,7 @@
    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">8</span>t<span class=\"d\">0</span>qp<span class=\"s\">_</span>X<span class=\"s\">&amp;</span>W<span class=\"s\">$</span><span class=\"d\">1</span>k<span class=\"d\">2</span><span class=\"s\">*</span>mNFw<span class=\"s\">!</span>T</span><span id=\"outputText\" class=\"sr-only\">8t0qp_X&amp;W$1k2*mNFw!T</span>",
    "label": "Excellent",
    "bits": "124 bits of entropy",
-   "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+   "crack": "Online login with limitsThe site slows down or blocks repeated wrong guesses.100 per hourtrillions of years or moreOnline login without limitsThe site lets anyone keep guessing.10 per secondtrillions of years or moreStolen database, slow hashingThe site stored passwords well, with bcrypt, scrypt or Argon2.10,000 per secondtrillions of years or moreStolen database, fast hashingThe site stored passwords badly, such as with unsalted SHA-1 or MD5.10 billion per secondtrillions of years or moreVery large attackerSomeone with a huge number of machines, such as a government.1 trillion per secondtrillions of years or more",
    "modePassword": "true",
    "passwordOptsHidden": false,
    "passphraseOptsHidden": true
@@ -127,7 +127,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": null,
     "symbolsNote": null,
@@ -158,7 +164,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": null,
     "symbolsNote": null,
@@ -189,7 +201,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": null,
     "symbolsNote": null,
@@ -220,7 +238,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": null,
     "symbolsNote": null,
@@ -251,7 +275,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": null,
     "symbolsNote": null,
@@ -282,7 +312,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": null,
     "symbolsNote": null,
@@ -313,7 +349,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "38 bits of entropy",
-    "crack": "Time to crack: about 10 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 119 thousand years",
+     "about 331 years",
+     "about 121 days",
+     "about 10 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -344,7 +386,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "94 bits of entropy",
-    "crack": "Time to crack: about 32 billion years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 32 billion years",
+     "about 316 million years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,
@@ -375,7 +423,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "301 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -406,7 +460,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "37 bits of entropy",
-    "crack": "Time to crack: about 6 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 63 thousand years",
+     "about 174 years",
+     "about 64 days",
+     "about 6 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -437,7 +497,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "92 bits of entropy",
-    "crack": "Time to crack: about 6 billion years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 6 billion years",
+     "about 64 million years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,
@@ -468,7 +534,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "293 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -499,7 +571,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "38 bits of entropy",
-    "crack": "Time to crack: about 10 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 119 thousand years",
+     "about 331 years",
+     "about 121 days",
+     "about 10 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -530,7 +608,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "94 bits of entropy",
-    "crack": "Time to crack: about 32 billion years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 32 billion years",
+     "about 316 million years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,
@@ -561,7 +645,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "301 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -592,7 +682,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "37 bits of entropy",
-    "crack": "Time to crack: about 8 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 87 thousand years",
+     "about 242 years",
+     "about 88 days",
+     "about 8 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -623,7 +719,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "93 bits of entropy",
-    "crack": "Time to crack: about 14 billion years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 14 billion years",
+     "about 144 million years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,
@@ -654,7 +756,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "297 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -685,7 +793,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "46 bits of entropy",
-    "crack": "Time to crack: about 44 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 30 million years",
+     "about 84 thousand years",
+     "about 84 years",
+     "about 44 minutes",
+     "about 27 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -716,7 +830,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "114 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -747,7 +867,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "365 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -778,7 +904,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 27 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 19 million years",
+     "about 52 thousand years",
+     "about 52 years",
+     "about 27 minutes",
+     "about 16 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -809,7 +941,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "112 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -840,7 +978,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "359 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -871,7 +1015,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "27 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 57 years",
+     "about 58 days",
+     "about 1 hour",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -902,7 +1052,13 @@
     "level": "3",
     "label": "Good",
     "bits": "66 bits of entropy",
-    "crack": "Time to crack: about 158 years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "about 158 billion years",
+     "about 158 million years",
+     "about 158 years",
+     "about 2 years"
+    ],
     "segments": 4,
     "note": null,
     "symbolsNote": null,
@@ -933,7 +1089,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "213 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -964,7 +1126,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "24 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 10 years",
+     "about 10 days",
+     "about 14 minutes",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -995,7 +1163,13 @@
     "level": "3",
     "label": "Good",
     "bits": "60 bits of entropy",
-    "crack": "Time to crack: about 2 years, at 10 billion guesses per second.",
+    "crack": [
+     "about 658 billion years",
+     "about 2 billion years",
+     "about 2 million years",
+     "about 2 years",
+     "about 7 days"
+    ],
     "segments": 4,
     "note": null,
     "symbolsNote": null,
@@ -1026,7 +1200,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "192 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1057,7 +1237,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "41 bits of entropy",
-    "crack": "Time to crack: about 2 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 1 million years",
+     "about 4 thousand years",
+     "about 4 years",
+     "about 2 minutes",
+     "about 1 second"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1088,7 +1274,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "103 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 211 billion years"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1119,7 +1311,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "331 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1150,7 +1348,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "40 bits of entropy",
-    "crack": "Time to crack: about 49 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 564 thousand years",
+     "about 2 thousand years",
+     "about 2 years",
+     "about 49 seconds",
+     "less than a second"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1181,7 +1385,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "100 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 20 billion years"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1212,7 +1422,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "320 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1243,7 +1459,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "41 bits of entropy",
-    "crack": "Time to crack: about 2 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 1 million years",
+     "about 4 thousand years",
+     "about 4 years",
+     "about 2 minutes",
+     "about 1 second"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1274,7 +1496,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "103 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 211 billion years"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1305,7 +1533,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "331 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1336,7 +1570,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "40 bits of entropy",
-    "crack": "Time to crack: about 1 minute, at 10 billion guesses per second.",
+    "crack": [
+     "about 715 thousand years",
+     "about 2 thousand years",
+     "about 2 years",
+     "about 1 minute",
+     "less than a second"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1367,7 +1607,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "101 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 37 billion years"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1398,7 +1644,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "323 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1429,7 +1681,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "47 bits of entropy",
-    "crack": "Time to crack: about 2 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 91 million years",
+     "about 253 thousand years",
+     "about 253 years",
+     "about 2 hours",
+     "about 1 minute"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1460,7 +1718,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1491,7 +1755,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "381 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1522,7 +1792,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "46 bits of entropy",
-    "crack": "Time to crack: about 1 hour, at 10 billion guesses per second.",
+    "crack": [
+     "about 43 million years",
+     "about 120 thousand years",
+     "about 120 years",
+     "about 1 hour",
+     "about 38 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1553,7 +1829,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1584,7 +1866,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "373 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1615,7 +1903,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "30 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 465 years",
+     "about 1 year",
+     "about 11 hours",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -1646,7 +1940,13 @@
     "level": "3",
     "label": "Good",
     "bits": "74 bits of entropy",
-    "crack": "Time to crack: about 30 thousand years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 30 billion years",
+     "about 30 thousand years",
+     "about 301 years"
+    ],
     "segments": 4,
     "note": null,
     "symbolsNote": null,
@@ -1677,7 +1977,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "237 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1708,7 +2014,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "30 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 465 years",
+     "about 1 year",
+     "about 11 hours",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -1739,7 +2051,13 @@
     "level": "3",
     "label": "Good",
     "bits": "74 bits of entropy",
-    "crack": "Time to crack: about 30 thousand years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 30 billion years",
+     "about 30 thousand years",
+     "about 301 years"
+    ],
     "segments": 4,
     "note": null,
     "symbolsNote": null,
@@ -1770,7 +2088,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "237 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1801,7 +2125,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 4 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 3 million years",
+     "about 8 thousand years",
+     "about 8 years",
+     "about 4 minutes",
+     "about 3 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1832,7 +2162,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "106 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1863,7 +2199,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "338 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1894,7 +2236,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 3 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 million years",
+     "about 5 thousand years",
+     "about 5 years",
+     "about 3 minutes",
+     "about 2 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -1925,7 +2273,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "104 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 366 billion years"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1956,7 +2310,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "333 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -1987,7 +2347,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 4 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 3 million years",
+     "about 8 thousand years",
+     "about 8 years",
+     "about 4 minutes",
+     "about 3 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2018,7 +2384,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "106 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2049,7 +2421,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "338 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2080,7 +2458,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 3 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 million years",
+     "about 7 thousand years",
+     "about 7 years",
+     "about 3 minutes",
+     "about 2 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2111,7 +2495,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "105 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 624 billion years"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2142,7 +2532,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "336 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2173,7 +2569,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "48 bits of entropy",
-    "crack": "Time to crack: about 4 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 145 million years",
+     "about 404 thousand years",
+     "about 404 years",
+     "about 4 hours",
+     "about 2 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2204,7 +2606,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "120 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2235,7 +2643,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "385 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2266,7 +2680,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "47 bits of entropy",
-    "crack": "Time to crack: about 2 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 101 million years",
+     "about 281 thousand years",
+     "about 281 years",
+     "about 2 hours",
+     "about 1 minute"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2297,7 +2717,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2328,7 +2754,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "381 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2359,7 +2791,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "36 bits of entropy",
-    "crack": "Time to crack: about 4 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 44 thousand years",
+     "about 123 years",
+     "about 45 days",
+     "about 4 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -2390,7 +2828,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "90 bits of entropy",
-    "crack": "Time to crack: about 3 billion years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 3 billion years",
+     "about 27 million years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,
@@ -2421,7 +2865,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "290 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2452,7 +2902,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 2 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 21 thousand years",
+     "about 59 years",
+     "about 21 days",
+     "about 2 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -2483,7 +2939,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "88 bits of entropy",
-    "crack": "Time to crack: about 441 million years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 441 million years",
+     "about 4 million years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,
@@ -2514,7 +2976,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "281 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2545,7 +3013,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 21 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 14 million years",
+     "about 40 thousand years",
+     "about 40 years",
+     "about 21 minutes",
+     "about 13 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2576,7 +3050,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "112 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2607,7 +3087,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "359 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2638,7 +3124,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "43 bits of entropy",
-    "crack": "Time to crack: about 10 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 7 million years",
+     "about 19 thousand years",
+     "about 19 years",
+     "about 10 minutes",
+     "about 6 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2669,7 +3161,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "110 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2700,7 +3198,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "351 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2731,7 +3235,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 21 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 14 million years",
+     "about 40 thousand years",
+     "about 40 years",
+     "about 21 minutes",
+     "about 13 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2762,7 +3272,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "112 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2793,7 +3309,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "359 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2824,7 +3346,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "44 bits of entropy",
-    "crack": "Time to crack: about 12 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 8 million years",
+     "about 23 thousand years",
+     "about 23 years",
+     "about 12 minutes",
+     "about 7 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2855,7 +3383,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "110 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2886,7 +3420,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "354 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2917,7 +3457,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "49 bits of entropy",
-    "crack": "Time to crack: about 6 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 266 million years",
+     "about 740 thousand years",
+     "about 740 years",
+     "about 6 hours",
+     "about 4 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -2948,7 +3494,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "124 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -2979,7 +3531,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "399 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3010,7 +3568,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "48 bits of entropy",
-    "crack": "Time to crack: about 4 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 144 million years",
+     "about 401 thousand years",
+     "about 401 years",
+     "about 4 hours",
+     "about 2 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -3041,7 +3605,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "122 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3072,7 +3642,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "392 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3103,7 +3679,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3134,7 +3716,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3165,7 +3753,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3196,7 +3790,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3227,7 +3827,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3258,7 +3864,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3289,7 +3901,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3320,7 +3938,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": "Enter at least one symbol, or turn Symbols off.",
     "symbolsNote": null,
@@ -3351,7 +3975,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "118 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3382,7 +4012,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "0 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 18 seconds",
+     "less than a second",
+     "less than a second",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -3413,7 +4049,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "115 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3444,7 +4086,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "0 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 18 seconds",
+     "less than a second",
+     "less than a second",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -3475,7 +4123,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "118 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3506,7 +4160,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "0 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 18 seconds",
+     "less than a second",
+     "less than a second",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -3537,7 +4197,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "115 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3568,7 +4234,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "0 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 18 seconds",
+     "less than a second",
+     "less than a second",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -3599,7 +4271,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "122 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3630,7 +4308,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "56 bits of entropy",
-    "crack": "Time to crack: about 46 days, at 10 billion guesses per second.",
+    "crack": [
+     "about 46 billion years",
+     "about 126 million years",
+     "about 126 thousand years",
+     "about 46 days",
+     "about 11 hours"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -3661,7 +4345,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "120 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -3692,7 +4382,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "56 bits of entropy",
-    "crack": "Time to crack: about 46 days, at 10 billion guesses per second.",
+    "crack": [
+     "about 46 billion years",
+     "about 126 million years",
+     "about 126 thousand years",
+     "about 46 days",
+     "about 11 hours"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -3723,7 +4419,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": "a b c are already a letter or digit you chose, so they count once.",
@@ -3754,7 +4456,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "32 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 thousand years",
+     "about 6 years",
+     "about 2 days",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -3785,7 +4493,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": "a b c are already a letter or digit you chose, so they count once.",
@@ -3816,7 +4530,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "32 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 thousand years",
+     "about 6 years",
+     "about 2 days",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -3847,7 +4567,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": "O 0 I l 1 are already a letter or digit you chose, so they count once.",
@@ -3878,7 +4604,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "46 bits of entropy",
-    "crack": "Time to crack: about 1 hour, at 10 billion guesses per second.",
+    "crack": [
+     "about 54 million years",
+     "about 151 thousand years",
+     "about 151 years",
+     "about 1 hour",
+     "about 48 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -3909,7 +4641,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": "All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.",
     "symbolsNote": null,
@@ -3940,7 +4678,13 @@
     "level": "none",
     "label": "—",
     "bits": "",
-    "crack": "",
+    "crack": [
+     "—",
+     "—",
+     "—",
+     "—",
+     "—"
+    ],
     "segments": 0,
     "note": "All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.",
     "symbolsNote": null,
@@ -3971,7 +4715,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "120 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4002,7 +4752,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "32 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 thousand years",
+     "about 6 years",
+     "about 2 days",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4033,7 +4789,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4064,7 +4826,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "32 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 thousand years",
+     "about 6 years",
+     "about 2 days",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4095,7 +4863,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4126,7 +4900,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "20 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 218 days",
+     "about 15 hours",
+     "about 52 seconds",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -4157,7 +4937,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4188,7 +4974,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "20 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 218 days",
+     "about 15 hours",
+     "about 52 seconds",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -4219,7 +5011,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "120 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4250,7 +5048,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "32 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 thousand years",
+     "about 6 years",
+     "about 2 days",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4281,7 +5085,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4312,7 +5122,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "32 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 2 thousand years",
+     "about 6 years",
+     "about 2 days",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4343,7 +5159,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "119 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4374,7 +5196,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "20 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 218 days",
+     "about 15 hours",
+     "about 52 seconds",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -4405,7 +5233,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "117 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4436,7 +5270,13 @@
     "level": "0",
     "label": "Very weak",
     "bits": "20 bits of entropy",
-    "crack": "Time to crack: less than a second, at 10 billion guesses per second.",
+    "crack": [
+     "about 218 days",
+     "about 15 hours",
+     "about 52 seconds",
+     "less than a second",
+     "less than a second"
+    ],
     "segments": 1,
     "note": null,
     "symbolsNote": null,
@@ -4468,7 +5308,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4500,7 +5346,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4532,7 +5384,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "49 bits of entropy",
-    "crack": "Time to crack: about 8 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 323 million years",
+     "about 897 thousand years",
+     "about 897 years",
+     "about 8 hours",
+     "about 5 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -4564,7 +5422,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "133 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4596,7 +5460,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "39 bits of entropy",
-    "crack": "Time to crack: about 22 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 248 thousand years",
+     "about 690 years",
+     "about 252 days",
+     "about 22 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4628,7 +5498,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "146 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4660,7 +5536,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4692,7 +5574,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4724,7 +5612,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 5 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 3 million years",
+     "about 9 thousand years",
+     "about 9 years",
+     "about 5 minutes",
+     "about 3 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -4756,7 +5650,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4788,7 +5688,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 36 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 25 million years",
+     "about 69 thousand years",
+     "about 69 years",
+     "about 36 minutes",
+     "about 22 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -4820,7 +5726,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4852,7 +5764,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "36 bits of entropy",
-    "crack": "Time to crack: about 4 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 48 thousand years",
+     "about 135 years",
+     "about 49 days",
+     "about 4 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -4884,7 +5802,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4916,7 +5840,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "51 bits of entropy",
-    "crack": "Time to crack: about 1 day, at 10 billion guesses per second.",
+    "crack": [
+     "about 968 million years",
+     "about 3 million years",
+     "about 3 thousand years",
+     "about 1 day",
+     "about 14 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -4948,7 +5878,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -4980,7 +5916,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "40 bits of entropy",
-    "crack": "Time to crack: about 1 minute, at 10 billion guesses per second.",
+    "crack": [
+     "about 745 thousand years",
+     "about 2 thousand years",
+     "about 2 years",
+     "about 1 minute",
+     "less than a second"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5012,7 +5954,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "149 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5044,7 +5992,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -5076,7 +6030,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5108,7 +6068,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 5 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 3 million years",
+     "about 9 thousand years",
+     "about 9 years",
+     "about 5 minutes",
+     "about 3 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5140,7 +6106,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5172,7 +6144,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 36 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 25 million years",
+     "about 69 thousand years",
+     "about 69 years",
+     "about 36 minutes",
+     "about 22 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5204,7 +6182,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5236,7 +6220,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -5268,7 +6258,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5300,7 +6296,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "49 bits of entropy",
-    "crack": "Time to crack: about 8 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 323 million years",
+     "about 897 thousand years",
+     "about 897 years",
+     "about 8 hours",
+     "about 5 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5332,7 +6334,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "133 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5364,7 +6372,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "39 bits of entropy",
-    "crack": "Time to crack: about 22 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 248 thousand years",
+     "about 690 years",
+     "about 252 days",
+     "about 22 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -5396,7 +6410,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "146 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5428,7 +6448,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "36 bits of entropy",
-    "crack": "Time to crack: about 4 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 48 thousand years",
+     "about 135 years",
+     "about 49 days",
+     "about 4 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -5460,7 +6486,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5492,7 +6524,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "44 bits of entropy",
-    "crack": "Time to crack: about 14 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 10 million years",
+     "about 27 thousand years",
+     "about 27 years",
+     "about 14 minutes",
+     "about 8 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5524,7 +6562,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "143 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5556,7 +6600,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "47 bits of entropy",
-    "crack": "Time to crack: about 2 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 74 million years",
+     "about 207 thousand years",
+     "about 207 years",
+     "about 2 hours",
+     "about 1 minute"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5588,7 +6638,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "143 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5620,7 +6676,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -5652,7 +6714,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5684,7 +6752,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "49 bits of entropy",
-    "crack": "Time to crack: about 8 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 323 million years",
+     "about 897 thousand years",
+     "about 897 years",
+     "about 8 hours",
+     "about 5 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5716,7 +6790,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "133 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5748,7 +6828,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "39 bits of entropy",
-    "crack": "Time to crack: about 22 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 248 thousand years",
+     "about 690 years",
+     "about 252 days",
+     "about 22 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -5780,7 +6866,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "146 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5812,7 +6904,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -5844,7 +6942,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5876,7 +6980,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 5 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 3 million years",
+     "about 9 thousand years",
+     "about 9 years",
+     "about 5 minutes",
+     "about 3 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5908,7 +7018,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -5940,7 +7056,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 36 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 25 million years",
+     "about 69 thousand years",
+     "about 69 years",
+     "about 36 minutes",
+     "about 22 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -5972,7 +7094,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6004,7 +7132,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "36 bits of entropy",
-    "crack": "Time to crack: about 4 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 48 thousand years",
+     "about 135 years",
+     "about 49 days",
+     "about 4 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6036,7 +7170,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6068,7 +7208,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "51 bits of entropy",
-    "crack": "Time to crack: about 1 day, at 10 billion guesses per second.",
+    "crack": [
+     "about 968 million years",
+     "about 3 million years",
+     "about 3 thousand years",
+     "about 1 day",
+     "about 14 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6100,7 +7246,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6132,7 +7284,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "40 bits of entropy",
-    "crack": "Time to crack: about 1 minute, at 10 billion guesses per second.",
+    "crack": [
+     "about 745 thousand years",
+     "about 2 thousand years",
+     "about 2 years",
+     "about 1 minute",
+     "less than a second"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6164,7 +7322,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "149 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6196,7 +7360,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6228,7 +7398,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6260,7 +7436,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 5 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 3 million years",
+     "about 9 thousand years",
+     "about 9 years",
+     "about 5 minutes",
+     "about 3 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6292,7 +7474,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6324,7 +7512,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 36 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 25 million years",
+     "about 69 thousand years",
+     "about 69 years",
+     "about 36 minutes",
+     "about 22 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6356,7 +7550,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6388,7 +7588,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6420,7 +7626,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6452,7 +7664,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "49 bits of entropy",
-    "crack": "Time to crack: about 8 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 323 million years",
+     "about 897 thousand years",
+     "about 897 years",
+     "about 8 hours",
+     "about 5 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6484,7 +7702,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "133 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6516,7 +7740,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "39 bits of entropy",
-    "crack": "Time to crack: about 22 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 248 thousand years",
+     "about 690 years",
+     "about 252 days",
+     "about 22 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6548,7 +7778,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "146 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6580,7 +7816,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "36 bits of entropy",
-    "crack": "Time to crack: about 4 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 48 thousand years",
+     "about 135 years",
+     "about 49 days",
+     "about 4 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6612,7 +7854,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6644,7 +7892,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "44 bits of entropy",
-    "crack": "Time to crack: about 14 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 10 million years",
+     "about 27 thousand years",
+     "about 27 years",
+     "about 14 minutes",
+     "about 8 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6676,7 +7930,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "143 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6708,7 +7968,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "47 bits of entropy",
-    "crack": "Time to crack: about 2 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 74 million years",
+     "about 207 thousand years",
+     "about 207 years",
+     "about 2 hours",
+     "about 1 minute"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6740,7 +8006,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "143 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6772,7 +8044,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6804,7 +8082,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6836,7 +8120,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "49 bits of entropy",
-    "crack": "Time to crack: about 8 hours, at 10 billion guesses per second.",
+    "crack": [
+     "about 323 million years",
+     "about 897 thousand years",
+     "about 897 years",
+     "about 8 hours",
+     "about 5 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -6868,7 +8158,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "133 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6900,7 +8196,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "39 bits of entropy",
-    "crack": "Time to crack: about 22 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 248 thousand years",
+     "about 690 years",
+     "about 252 days",
+     "about 22 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6932,7 +8234,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "146 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -6964,7 +8272,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "35 bits of entropy",
-    "crack": "Time to crack: about 1 second, at 10 billion guesses per second.",
+    "crack": [
+     "about 16 thousand years",
+     "about 45 years",
+     "about 16 days",
+     "about 1 second",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -6996,7 +8310,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -7028,7 +8348,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "42 bits of entropy",
-    "crack": "Time to crack: about 5 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 3 million years",
+     "about 9 thousand years",
+     "about 9 years",
+     "about 5 minutes",
+     "about 3 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -7060,7 +8386,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -7092,7 +8424,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "45 bits of entropy",
-    "crack": "Time to crack: about 36 minutes, at 10 billion guesses per second.",
+    "crack": [
+     "about 25 million years",
+     "about 69 thousand years",
+     "about 69 years",
+     "about 36 minutes",
+     "about 22 seconds"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -7124,7 +8462,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -7156,7 +8500,13 @@
     "level": "1",
     "label": "Weak",
     "bits": "36 bits of entropy",
-    "crack": "Time to crack: about 4 seconds, at 10 billion guesses per second.",
+    "crack": [
+     "about 48 thousand years",
+     "about 135 years",
+     "about 49 days",
+     "about 4 seconds",
+     "less than a second"
+    ],
     "segments": 2,
     "note": null,
     "symbolsNote": null,
@@ -7188,7 +8538,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "139 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -7220,7 +8576,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "51 bits of entropy",
-    "crack": "Time to crack: about 1 day, at 10 billion guesses per second.",
+    "crack": [
+     "about 968 million years",
+     "about 3 million years",
+     "about 3 thousand years",
+     "about 1 day",
+     "about 14 minutes"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -7252,7 +8614,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "136 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -7284,7 +8652,13 @@
     "level": "2",
     "label": "Fair",
     "bits": "40 bits of entropy",
-    "crack": "Time to crack: about 1 minute, at 10 billion guesses per second.",
+    "crack": [
+     "about 745 thousand years",
+     "about 2 thousand years",
+     "about 2 years",
+     "about 1 minute",
+     "less than a second"
+    ],
     "segments": 3,
     "note": null,
     "symbolsNote": null,
@@ -7316,7 +8690,13 @@
     "level": "5",
     "label": "Excellent",
     "bits": "149 bits of entropy",
-    "crack": "Time to crack: trillions of years or more, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more"
+    ],
     "segments": 6,
     "note": null,
     "symbolsNote": null,
@@ -7348,7 +8728,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "84 bits of entropy",
-    "crack": "Time to crack: about 35 million years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 35 million years",
+     "about 350 thousand years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,
@@ -7380,7 +8766,13 @@
     "level": "4",
     "label": "Strong",
     "bits": "84 bits of entropy",
-    "crack": "Time to crack: about 35 million years, at 10 billion guesses per second.",
+    "crack": [
+     "trillions of years or more",
+     "trillions of years or more",
+     "trillions of years or more",
+     "about 35 million years",
+     "about 350 thousand years"
+    ],
     "segments": 5,
     "note": null,
     "symbolsNote": null,

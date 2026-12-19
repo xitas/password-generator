@@ -19,7 +19,7 @@ const App = (function () {
   const el = {
     modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
     output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
-    strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
+    strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crackRows: $('crackRows'),
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
@@ -80,13 +80,30 @@ const App = (function () {
   }
 
   /* ---------- Strength text ---------- */
+  /* One table row per scenario; the last cell of each is its time. */
+  const crackCells = Entropy.SCENARIOS.map((scenario) => {
+    const cell = (tag, text) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+    const row = document.createElement('tr');
+    const attack = cell('th', scenario.name);
+    attack.scope = 'row';
+    attack.appendChild(cell('span', scenario.plain));
+    const time = cell('td', '—');
+    row.append(attack, cell('td', scenario.rateText), time);
+    el.crackRows.appendChild(row);
+    return time;
+  });
+
   function renderStrength(bits) {
     const strength = Entropy.describe(bits);
     el.strength.dataset.level = String(strength.level);
     el.strengthLabel.textContent = strength.label;
     el.bits.textContent = strength.bitsText;
     el.meterSegments.forEach((seg, i) => seg.classList.toggle('on', i <= strength.level));
-    el.crack.textContent = strength.crackText;
+    Entropy.crackTimes(bits).forEach(({ time }, i) => { crackCells[i].textContent = time; });
   }
 
   /* ---------- Rendering ---------- */
@@ -128,7 +145,7 @@ const App = (function () {
     el.strengthLabel.textContent = '—';
     el.bits.textContent = '';
     el.meterSegments.forEach((seg) => seg.classList.remove('on'));
-    el.crack.textContent = '';
+    crackCells.forEach((cell) => { cell.textContent = '—'; });
   }
 
   function generate() {

@@ -75,7 +75,15 @@
           <strong id="strengthLabel">Strong</strong>
           <span id="bits"></span>
         </p>
-        <p id="crack" class="hint"></p>
+        <!-- app.js adds a row for each of Entropy.SCENARIOS. -->
+        <table class="crack">
+          <caption>Average time to crack: when half of all possibilities have been tried</caption>
+          <thead>
+            <tr><th scope="col">Attack</th><th scope="col">Guesses</th><th scope="col">Time</th></tr>
+          </thead>
+          <tbody id="crackRows"></tbody>
+        </table>
+        <p class="hint">These are rough estimates, and reusing a password anywhere makes them meaningless.</p>
       </div>
     </section>
 

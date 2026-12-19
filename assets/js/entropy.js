@@ -3,12 +3,35 @@
  *
  *   Entropy.passwordBits(length, pools)
  *   Entropy.passphraseBits(listSize, options)   options as for Passphrase.make
- *   Entropy.describe(bits) -> { level, label, bitsText, crackText }
+ *   Entropy.describe(bits) -> { level, label, bitsText }
+ *   Entropy.crackTimes(bits) -> the SCENARIOS, each with its time, such as 'about 3 days'
  */
 const Entropy = (function () {
   'use strict';
 
-  const GUESSES_PER_SECOND = 1e10; // an attacker with fast hardware and a leaked hash
+  /* Who is guessing, and how many guesses they make per second. Rough, round numbers. */
+  const SCENARIOS = Object.freeze([
+    {
+      id: 'online-limited', rate: 100 / 3600, rateText: '100 per hour', name: 'Online login with limits',
+      plain: 'The site slows down or blocks repeated wrong guesses.'
+    },
+    {
+      id: 'online', rate: 10, rateText: '10 per second', name: 'Online login without limits',
+      plain: 'The site lets anyone keep guessing.'
+    },
+    {
+      id: 'slow-hash', rate: 1e4, rateText: '10,000 per second', name: 'Stolen database, slow hashing',
+      plain: 'The site stored passwords well, with bcrypt, scrypt or Argon2.'
+    },
+    {
+      id: 'fast-hash', rate: 1e10, rateText: '10 billion per second', name: 'Stolen database, fast hashing',
+      plain: 'The site stored passwords badly, such as with unsalted SHA-1 or MD5.'
+    },
+    {
+      id: 'very-large', rate: 1e12, rateText: '1 trillion per second', name: 'Very large attacker',
+      plain: 'Someone with a huge number of machines, such as a government.'
+    }
+  ].map(Object.freeze));
 
   const LEVELS = [
     { max: 28, label: 'Very weak' },
@@ -88,8 +111,8 @@ const Entropy = (function () {
    * Rounded in the largest unit that fits. A value that rounds up to a whole next unit is
    * said in that unit: 59.7 seconds is "1 minute", never "60 seconds"; 364.8 days is "1 year".
    */
-  function describeTime(bits) {
-    const seconds = Math.pow(2, bits - 1) / GUESSES_PER_SECOND; // on average half the space is searched
+  function describeTime(bits, guessesPerSecond) {
+    const seconds = Math.pow(2, bits - 1) / guessesPerSecond; // on average half the space is searched
     if (seconds < 1) return 'less than a second';
     let i = UNITS.length - 1;
     while (i > 0 && seconds < UNITS[i].size) i--;
@@ -108,17 +131,23 @@ const Entropy = (function () {
     // The level comes from the same rounded number that is shown, so they always agree:
     // 59.54 bits shows as 60 and is Good, like 60.
     const lvl = level(Math.round(bits));
-    const time = describeTime(bits);
     return {
       level: lvl,
       label: LEVELS[lvl].label,
-      bitsText: count(Math.round(bits), 'bit', 'bits') + ' of entropy',
-      // "about" only before an amount: not before "less than a second" or "trillions of years or more".
-      crackText: 'Time to crack: ' + (/^\d/.test(time) ? 'about ' : '') + time + ', at 10 billion guesses per second.'
+      bitsText: count(Math.round(bits), 'bit', 'bits') + ' of entropy'
     };
   }
 
-  return { GUESSES_PER_SECOND, LEVELS, passwordBits, passphraseBits, level, describeTime, describe };
+  /* The average time to crack in every scenario. */
+  function crackTimes(bits) {
+    return SCENARIOS.map((scenario) => {
+      const time = describeTime(bits, scenario.rate);
+      // "about" only before an amount: not before "less than a second" or "trillions of years or more".
+      return { ...scenario, time: (/^\d/.test(time) ? 'about ' : '') + time };
+    });
+  }
+
+  return { SCENARIOS, LEVELS, passwordBits, passphraseBits, level, describeTime, describe, crackTimes };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Entropy;

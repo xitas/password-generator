@@ -5,8 +5,9 @@ const assert = require('node:assert/strict');
 const Entropy = require('../../assets/js/entropy.js');
 const Charsets = require('../../assets/js/charsets.js');
 
-/* Bits whose time to crack (2^(bits-1) / 1e10, half the space on average) is the given seconds. */
-const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
+/* Bits whose time to crack (2^(bits-1) / rate, half the space on average) is the given seconds. */
+const RATE = 1e10;
+const bitsFor = (seconds, rate = RATE) => Math.log2(seconds * rate) + 1;
 const YEAR = 31557600; // Julian year, 365.25 days
 
 test('password bits: one type is length × log2(size); with more, only passwords that use every type count', () => {
@@ -58,10 +59,7 @@ test('every level boundary: label, bits text and time to crack, under and at it'
     assert.equal(d.level, level, `${bits} bits`);
     assert.equal(d.label, label, `${bits} bits`);
     assert.equal(d.bitsText, `${Math.round(bits)} bits of entropy`, `${bits} bits`);
-    assert.equal(Entropy.describeTime(bits), time, `${bits} bits`);
-    if (/^\d/.test(time)) { // checked below: no "about" before the other two
-      assert.equal(d.crackText, `Time to crack: about ${time}, at 10 billion guesses per second.`, `${bits} bits`);
-    }
+    assert.equal(Entropy.describeTime(bits, RATE), time, `${bits} bits`);
   }
 });
 
@@ -78,17 +76,17 @@ test('time to crack in every unit, away from the unit edges', () => {
     [2e9 * YEAR, '2 billion years'], [999.4e9 * YEAR, '999 billion years'],
     [2e12 * YEAR, 'trillions of years or more'], [1e30 * YEAR, 'trillions of years or more']
   ];
-  for (const [seconds, text] of cases) assert.equal(Entropy.describeTime(bitsFor(seconds)), text, `${seconds} s`);
+  for (const [seconds, text] of cases) assert.equal(Entropy.describeTime(bitsFor(seconds), RATE), text, `${seconds} s`);
 });
 
 test('time to crack switches unit at 1 s, 1 min, 1 h, 1 day, 1 year and 1000×', () => {
   const below = [[0.99, 'less than a second'], [59.4, '59 seconds'], [3540, '59 minutes'], [82800, '23 hours'],
     [364 * 86400, '364 days'], [999 * YEAR, '999 years'], [999e3 * YEAR, '999 thousand years'],
     [999e6 * YEAR, '999 million years'], [999e9 * YEAR, '999 billion years']];
-  for (const [seconds, text] of below) assert.equal(Entropy.describeTime(bitsFor(seconds)), text, `${seconds} s`);
+  for (const [seconds, text] of below) assert.equal(Entropy.describeTime(bitsFor(seconds), RATE), text, `${seconds} s`);
   const above = [[2, 'seconds'], [120, 'minutes'], [7200, 'hours'], [2 * 86400, 'days'], [2 * YEAR, 'years'],
     [2e3 * YEAR, 'thousand years'], [2e6 * YEAR, 'million years'], [2e9 * YEAR, 'billion years']];
-  for (const [seconds, unit] of above) assert.ok(Entropy.describeTime(bitsFor(seconds)).endsWith(' ' + unit), `${seconds} s`);
+  for (const [seconds, unit] of above) assert.ok(Entropy.describeTime(bitsFor(seconds), RATE).endsWith(' ' + unit), `${seconds} s`);
 });
 
 /* Shannon entropy in bits of one draw from a list where repeats count as extra weight. */
@@ -164,19 +162,9 @@ test('password bits stay exact for long passwords with every type', () => {
   assert.ok(Entropy.passwordBits(8, pools) < 8 * Math.log2(75) - 1);
 });
 
-test('the crack text never reads "about less than a second"', () => {
-  for (const bits of [0, 10, 27.9]) assert.doesNotMatch(Entropy.describe(bits).crackText, /about less than/);
-});
-
-test('under a second, the crack text reads "less than a second" without "about"', () => {
-  assert.equal(Entropy.describe(20).crackText, 'Time to crack: less than a second, at 10 billion guesses per second.');
-  assert.equal(Entropy.describe(40).crackText, 'Time to crack: about 55 seconds, at 10 billion guesses per second.');
-});
-
 test('time to crack uses the singular for one: "1 minute", not "1 minutes"', () => {
-  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
   for (const seconds of [1.2, 61, 3700, 90000, 31557600 * 1.2]) {
-    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds)), /^1 (seconds|minutes|hours|days|years)$/);
+    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds), RATE), /^1 (seconds|minutes|hours|days|years)$/);
   }
 });
 
@@ -187,21 +175,19 @@ test('one bit of entropy is "1 bit"', () => {
 });
 
 test('time to crack never rounds up to the size of the next unit ("60 seconds", "24 hours")', () => {
-  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
   for (const seconds of [59.7, 59.7 * 60, 23.7 * 3600, 365.2 * 86400]) {
-    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds)), /^(60 seconds|60 minutes|24 hours|365 days|366 days)$/);
+    assert.doesNotMatch(Entropy.describeTime(bitsFor(seconds), RATE), /^(60 seconds|60 minutes|24 hours|365 days|366 days)$/);
   }
 });
 
 test('values just under a unit edge are said in the next unit', () => {
-  const bitsFor = (seconds) => Math.log2(seconds * 1e10) + 1;
   const cases = [
     [59.4, '59 seconds'], [59.6, '1 minute'], [89, '1 minute'], [91, '2 minutes'],
     [59.6 * 60, '1 hour'], [23.6 * 3600, '1 day'], [364.4 * 86400, '364 days'], [364.6 * 86400, '1 year'],
     [999.6 * YEAR, '1 thousand years'], [999.6e3 * YEAR, '1 million years'], [999.6e6 * YEAR, '1 billion years'],
     [999.4e9 * YEAR, '999 billion years'], [999.6e9 * YEAR, 'trillions of years or more']
   ];
-  for (const [seconds, text] of cases) assert.equal(Entropy.describeTime(bitsFor(seconds)), text, `${seconds} s`);
+  for (const [seconds, text] of cases) assert.equal(Entropy.describeTime(bitsFor(seconds), RATE), text, `${seconds} s`);
 });
 
 test('the rounded bits shown never contradict the label', () => {
@@ -215,6 +201,57 @@ test('the rounded bits shown never contradict the label', () => {
   }
 });
 
-test('no "about" before "trillions of years or more"', () => {
-  assert.equal(Entropy.describe(120).crackText, 'Time to crack: trillions of years or more, at 10 billion guesses per second.');
+test('the five scenarios and their guess rates', () => {
+  assert.deepEqual(Entropy.SCENARIOS.map((s) => [s.id, s.rate, s.rateText]), [
+    ['online-limited', 100 / 3600, '100 per hour'],
+    ['online', 10, '10 per second'],
+    ['slow-hash', 10000, '10,000 per second'],
+    ['fast-hash', 10000000000, '10 billion per second'],
+    ['very-large', 1000000000000, '1 trillion per second']
+  ]);
+  for (const s of Entropy.SCENARIOS) assert.match(s.plain, /^[A-Z].*\.$/, s.id);
+});
+
+test('40 bits in every scenario, worked out by hand: 2^39 = 5.498e11 guesses on average', () => {
+  assert.deepEqual(Entropy.crackTimes(40).map((s) => s.time), [
+    'about 627 thousand years', // / 100 per hour = 5.498e9 hours = 627,170 years
+    'about 2 thousand years', // / 10 = 5.498e10 s = 1,742 years
+    'about 2 years', // / 1e4 = 5.498e7 s = 1.74 years
+    'about 55 seconds', // / 1e10 = 54.98 s
+    'less than a second' // / 1e12 = 0.55 s
+  ]);
+});
+
+for (const [i, scenario] of Entropy.SCENARIOS.entries()) {
+  test(`${scenario.name}: every unit boundary, with the wording rules`, () => {
+    const DAY = 86400;
+    const cases = [
+      [0.99, 'less than a second'], [1.01, 'about 1 second'], [1.6, 'about 2 seconds'], [59.4, 'about 59 seconds'],
+      [59.6, 'about 1 minute'], [60.1, 'about 1 minute'], [120, 'about 2 minutes'], [59.4 * 60, 'about 59 minutes'],
+      [59.6 * 60, 'about 1 hour'], [3601, 'about 1 hour'], [7200, 'about 2 hours'], [23.4 * 3600, 'about 23 hours'],
+      [23.6 * 3600, 'about 1 day'], [DAY * 1.01, 'about 1 day'], [DAY * 2, 'about 2 days'], [DAY * 364.4, 'about 364 days'],
+      [DAY * 364.6, 'about 1 year'], [YEAR * 1.01, 'about 1 year'], [YEAR * 2, 'about 2 years'], [YEAR * 999.4, 'about 999 years'],
+      [YEAR * 999.6, 'about 1 thousand years'], [YEAR * 999.4e3, 'about 999 thousand years'], [YEAR * 999.6e3, 'about 1 million years'],
+      [YEAR * 999.6e6, 'about 1 billion years'], [YEAR * 999.4e9, 'about 999 billion years'],
+      [YEAR * 999.6e9, 'trillions of years or more'], [YEAR * 1e30, 'trillions of years or more']
+    ];
+    for (const [seconds, time] of cases) {
+      assert.equal(Entropy.crackTimes(bitsFor(seconds, scenario.rate))[i].time, time, `${seconds} s`);
+    }
+  });
+}
+
+test('a faster attacker never takes longer, at any strength the page can show', () => {
+  const rank = (time) => {
+    if (time === 'less than a second') return 0;
+    if (time.startsWith('trillions')) return Infinity;
+    const [, n, unit] = time.match(/^about (\d+) (.+?)s?$/);
+    const sizes = { second: 1, minute: 60, hour: 3600, day: 86400, year: YEAR, 'thousand year': 1e3 * YEAR, 'million year': 1e6 * YEAR, 'billion year': 1e9 * YEAR };
+    assert.ok(unit in sizes, time);
+    return n * sizes[unit];
+  };
+  for (let bits = 0; bits <= 500; bits += 0.5) {
+    const ranks = Entropy.crackTimes(bits).map((s) => rank(s.time));
+    assert.deepEqual(ranks, [...ranks].sort((a, b) => b - a), `${bits} bits`);
+  }
 });

@@ -42,7 +42,7 @@ test('every recorded combination is reproduced by the modules', () => {
     assert.equal(String(strength.level), expected.level, what);
     assert.equal(strength.label, expected.label, what);
     assert.equal(strength.bitsText, expected.bits, what);
-    assert.equal(strength.crackText, expected.crack, what);
+    assert.deepEqual(Entropy.crackTimes(bits).map((s) => s.time), expected.crack, what);
     assert.equal(expected.segments, strength.level + 1, what);
   });
 });

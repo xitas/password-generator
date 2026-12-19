@@ -82,7 +82,7 @@ function runCombosInPage(list) {
       level: document.querySelector('.strength').dataset.level,
       label: $('strengthLabel').textContent,
       bits: $('bits').textContent,
-      crack: $('crack').textContent,
+      crack: [...document.querySelectorAll('#crackRows td:last-child')].map((td) => td.textContent),
       segments: document.querySelectorAll('#meter span.on').length,
       note: $('optsNote').hidden ? null : $('optsNote').textContent,
       symbolsNote: !$('symbolsNote') || $('symbolsNote').hidden ? null : $('symbolsNote').textContent,
@@ -127,7 +127,7 @@ function readExtrasInPage() {
     outputHTML: $('output').innerHTML,
     label: $('strengthLabel').textContent,
     bits: $('bits').textContent,
-    crack: $('crack').textContent,
+    crack: $('crackRows').textContent,
     modePassword: $('modePassword').getAttribute('aria-pressed'),
     passwordOptsHidden: $('passwordOpts').hidden,
     passphraseOptsHidden: $('passphraseOpts').hidden
