@@ -2,6 +2,7 @@
  * Passphrase: random words, with options. Pure: no DOM.
  *
  *   Passphrase.make(words, options, rng)
+ *   Passphrase.finish(parts, options, rng)   everything after picking the words
  *   words: the word list, rng: from Random.create().
  *   options:
  *     count   how many words
@@ -21,13 +22,19 @@ const Passphrase = (function () {
   'use strict';
 
   function make(words, options, rng) {
-    const { count, sep, cap = 'none', num = 'none', digits = 2, sym = 'none', symbols = [] } = options;
+    return finish(Array.from({ length: options.count }, () => words[rng.int(words.length)]), options, rng);
+  }
+
+  /* Capitals, number, symbol and separator for parts already picked (any words of letters). */
+  function finish(picked, options, rng) {
+    const { sep, cap = 'none', num = 'none', digits = 2, sym = 'none', symbols = [] } = options;
+    const count = picked.length;
     if ((num === 'between' || sym === 'between') && count < 2) throw new RangeError('between needs at least two words');
-    let parts = Array.from({ length: count }, () => words[rng.int(words.length)]);
+    let parts = picked;
     if (cap === 'first') parts = parts.map((w) => w.charAt(0).toUpperCase() + w.slice(1));
     if (cap === 'one') {
-      const i = rng.int(count);
-      parts[i] = parts[i].toUpperCase();
+      const chosen = rng.int(count);
+      parts = parts.map((w, i) => (i === chosen ? w.toUpperCase() : w));
     }
 
     if (num === 'none' && sym === 'none') return parts.join(sep);
@@ -46,7 +53,7 @@ const Passphrase = (function () {
     return parts.flatMap((w, i) => [w, ...after[i]]).join(sep);
   }
 
-  return { make };
+  return { make, finish };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Passphrase;

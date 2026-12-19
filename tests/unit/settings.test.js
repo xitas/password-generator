@@ -24,7 +24,11 @@ const upgraded = (value) => {
 
 test('saves under password-generator.settings', () => {
   assert.equal(Settings.KEY, 'password-generator.settings');
-  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'clearClip']);
+  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous',
+    'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
+    'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym',
+    'pinLength', 'pinAvoid', 'pinDates',
+    'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym', 'howMany', 'clearClip']);
   const storage = memoryStorage();
   Settings.save({ mode: 'password', length: '20', upper: true }, () => storage);
   assert.deepEqual(Object.keys(storage.items), ['password-generator.settings']);
@@ -53,16 +57,20 @@ test('blocked storage and bad data are ignored', () => {
   assert.doesNotThrow(() => Settings.save({ mode: 'password' }, () => full));
 });
 
-test('round trip of every field, both modes', () => {
+test('round trip of every field, in every mode', () => {
   const storage = memoryStorage();
-  for (const mode of ['password', 'passphrase']) {
+  for (const mode of ['password', 'passphrase', 'pin', 'pronounceable']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end', clearClip: false, crackOpen: true
+      ambiguous: true,
+      rulesOn: true, ruleMin: '4', ruleMax: '64', ruleSymbols: '', ruleStart: true, ruleTwice: true, ruleUnique: true,
+      ruleUpper: '20', ruleDigits: '1', ruleSymbolsLeast: '2', list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end',
+      pinLength: '12', pinAvoid: false, pinDates: true,
+      syllables: '20', shape: 'mixed', prSep: '_', prCap: 'one', prNum: 'between', prNumDigits: '4', prSym: 'end', howMany: '500', clearClip: false, crackOpen: true, ruleSets: []
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
-    assert.deepEqual(Object.keys(JSON.parse(storage.items[Settings.KEY])), ['mode', ...Settings.FIELDS, 'crackOpen']);
+    assert.deepEqual(Object.keys(JSON.parse(storage.items[Settings.KEY])), ['mode', ...Settings.FIELDS, 'crackOpen', 'ruleSets']);
   }
 });
 
@@ -74,7 +82,7 @@ test('every value earlier versions saved still loads', () => {
     for (const value of values) {
       const data = Settings.load(() => memoryStorage({ [key]: value }));
       assert.deepEqual(data, upgraded(value)); // an option they didn't have gets its default
-      assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS, 'crackOpen']);
+      assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS, 'crackOpen', 'ruleSets']);
     }
   }
 });
@@ -162,11 +170,19 @@ test('saved settings are checked when loaded: a value that is not an object', ()
 test('each invalid field gets its default; valid ones are kept', () => {
   const saved = {
     mode: 'other', length: '12', upper: 'yes', lower: false, digits: 1, symbols: true, symbolChars: 'x'.repeat(101),
-    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true, clearClip: 'no', crackOpen: 'yes'
+    ambiguous: true,
+    rulesOn: 1, ruleMin: 3, ruleMax: 12, ruleSymbols: 7, ruleStart: true, ruleTwice: 'on', ruleUnique: null, ruleUpper: 21, ruleDigits: '2', ruleSymbolsLeast: -1,
+    list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true,
+    pinLength: 3, pinAvoid: 0, pinDates: true,
+    syllables: 3, shape: 'odd', prSep: '', prCap: true, prNum: 'between', prNumDigits: 9, prSym: 1, howMany: 501, clearClip: 'no', crackOpen: 'yes', ruleSets: 'none'
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none', clearClip: false, crackOpen: null
+    ambiguous: true,
+    rulesOn: false, ruleMin: '8', ruleMax: '12', ruleSymbols: '!@#$%^&*-_+=?', ruleStart: true, ruleTwice: false, ruleUnique: false,
+    ruleUpper: '0', ruleDigits: '2', ruleSymbolsLeast: '0', list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none',
+    pinLength: '6', pinAvoid: true, pinDates: true,
+    syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'between', prNumDigits: '2', prSym: 'none', howMany: '1', clearClip: false, crackOpen: null, ruleSets: []
   });
 });
 
@@ -207,4 +223,15 @@ test('the number checkbox saved before step 3 loads as the matching choice', () 
 test('the crack-time table: open or closed as chosen, and no choice until there is one', () => {
   const openOf = (data) => Settings.load(stored(JSON.stringify(data))).crackOpen;
   assert.deepEqual([{ crackOpen: true }, { crackOpen: false }, { crackOpen: null }, {}, { crackOpen: 1 }].map(openOf), [true, false, null, null, null]);
+});
+
+test('saved rule sets: names once, rules checked like any field, and nothing else kept', () => {
+  const load = (ruleSets) => Settings.load(stored(JSON.stringify({ ruleSets }))).ruleSets;
+  const rules = Object.fromEntries(Settings.RULE_FIELDS.map((k) => [k, Settings.DEFAULTS[k]]));
+  assert.deepEqual(load([{ name: ' My bank ', rules: { ruleMin: 12, ruleStart: true, digits: 'x', password: 'secret' }, password: 'secret' }]),
+    [{ name: 'My bank', rules: { ...rules, ruleMin: '12', ruleStart: true } }]);
+  assert.deepEqual(load([null, 5, {}, { name: 7 }, { name: ' ' }, { name: 'x'.repeat(41) }, { name: 'ok', rules: null }, { name: 'ok', rules }]),
+    [{ name: 'ok', rules }]);
+  for (const bad of ['x', 5, {}, null]) assert.deepEqual(load(bad), []);
+  assert.equal(load(Array.from({ length: 60 }, (_, i) => ({ name: `site ${i}`, rules }))).length, 50);
 });

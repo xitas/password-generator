@@ -41,15 +41,20 @@
       </div>
     </header>
 
-    <div class="seg" role="group" aria-label="What to generate">
-      <button id="modePassword" type="button" aria-pressed="true">Password</button>
-      <button id="modePassphrase" type="button" aria-pressed="false">Passphrase</button>
+    <!-- Tabs: arrows, Home and End move and choose; Tab goes on to the result and the options. -->
+    <div class="seg" role="tablist" aria-label="What to generate">
+      <button id="modePassword" type="button" role="tab" aria-selected="true" aria-controls="passwordOpts">Password</button>
+      <button id="modePassphrase" type="button" role="tab" aria-selected="false" aria-controls="passphraseOpts" tabindex="-1">Passphrase</button>
+      <button id="modePin" type="button" role="tab" aria-selected="false" aria-controls="pinOpts" tabindex="-1">PIN</button>
+      <button id="modePronounceable" type="button" role="tab" aria-selected="false" aria-controls="pronounceableOpts" tabindex="-1">Pronounceable</button>
     </div>
 
     <section class="panel result" aria-label="Result">
       <!-- Shown with digits in bold and symbols underlined; read out as plain text, as a read-only text box. -->
       <div id="output" class="output" role="textbox" aria-readonly="true" tabindex="0" aria-label="Generated password"><span id="outputShown" aria-hidden="true"></span><span id="outputText" class="sr-only"></span></div>
-      <p class="legend" aria-hidden="true">
+      <!-- With How many above 1, this list takes the place of the box. Nothing in it is ever saved. -->
+      <ol id="results" class="results" hidden></ol>
+      <p class="legend" id="legend" aria-hidden="true">
         <span>Abc letters</span>
         <span><span class="d">123</span> digits in bold</span>
         <span id="legendSymbols"><span class="s">#$%</span> symbols underlined</span>
@@ -62,7 +67,16 @@
         <span id="copyNote" class="copy-note" role="status" aria-live="polite"></span>
       </div>
 
+      <div id="listTools" class="actions" role="group" aria-label="All results" hidden>
+        <button id="copyAll" type="button">Copy all</button>
+        <button id="downloadTxt" type="button">Download .txt</button>
+        <button id="downloadCsv" type="button">Download .csv</button>
+        <button id="clearList" type="button">Clear</button>
+      </div>
+      <p id="listNote" class="hint" role="status" hidden></p>
+
       <div class="clip">
+        <label class="many" for="howMany">How many <input type="number" id="howMany" min="1" max="500" value="1"></label>
         <label class="check" for="clearClip"><input type="checkbox" id="clearClip"> Clear the clipboard 30 seconds after copying</label>
         <!-- clipNote is announced; the countdown beside it only shows, so it isn't read out every second. -->
         <p class="hint clip-line"><span id="clipNote" role="status"></span> <span id="clipCountdown" class="countdown" aria-hidden="true"></span></p>
@@ -71,6 +85,7 @@
       <div class="strength">
         <!-- One segment per level, filled up to the current one; the level word says the same. -->
         <div class="meter" id="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p id="eachNote" class="hint" hidden>The strength and the times are for each result.</p>
         <p class="strength-text">
           <strong id="strengthLabel">Strong</strong>
           <span id="bits"></span>
@@ -93,8 +108,8 @@
     </section>
 
     <section class="panel opts" aria-label="Options">
-      <div id="passwordOpts" class="group">
-        <label class="col" for="length">
+      <div id="passwordOpts" class="group" role="tabpanel" aria-labelledby="modePassword">
+        <label class="col" for="length" id="lengthField">
           <span class="row">Length <output id="lengthOut" for="length">20</output></span>
           <span class="len">
             <input type="range" id="length" min="8" max="64" value="20">
@@ -109,7 +124,7 @@
           <label class="check" for="symbols"><input type="checkbox" id="symbols" checked> Symbols</label>
         </div>
 
-        <!-- Shared with passphrases: app.js moves it to passphraseSymbols while that mode uses it. -->
+        <!-- Shared by the modes: app.js moves it to the options of the mode that uses it. -->
         <label class="col" for="symbolChars" id="symbolField">Symbols to use
           <input type="text" id="symbolChars" value="!@#$%^&*-_+=?" maxlength="100" autocomplete="off" spellcheck="false">
         </label>
@@ -117,10 +132,55 @@
         <p id="symbolsNote" class="hint" role="status" hidden></p>
 
         <label class="check" for="ambiguous"><input type="checkbox" id="ambiguous"> Leave out look-alike characters <span class="eg">I l 1 O 0</span></label>
+
+        <label class="check" for="rulesOn"><input type="checkbox" id="rulesOn" aria-controls="rulesPanel"> Follow a site's password rules</label>
+        <div id="rulesPanel" class="rules group" role="group" aria-label="Site rules" hidden>
+          <p class="hint">The types ticked above are the ones the site allows. Each appears at least once.</p>
+          <div class="two">
+            <label class="col" for="ruleMin">Minimum length
+              <input type="number" id="ruleMin" min="4" max="64" value="8">
+            </label>
+            <label class="col" for="ruleMax">Maximum length
+              <input type="number" id="ruleMax" min="4" max="64" value="20">
+            </label>
+            <label class="col" for="ruleSymbols">Symbols the site allows
+              <input type="text" id="ruleSymbols" value="!@#$%^&*-_+=?" maxlength="100" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="col" for="ruleUpper">At least this many capitals
+              <input type="number" id="ruleUpper" min="0" max="20" value="0">
+            </label>
+            <label class="col" for="ruleDigits">At least this many digits
+              <input type="number" id="ruleDigits" min="0" max="20" value="0">
+            </label>
+            <label class="col" for="ruleSymbolsLeast">At least this many symbols
+              <input type="number" id="ruleSymbolsLeast" min="0" max="20" value="0">
+            </label>
+          </div>
+          <div class="checks">
+            <label class="check" for="ruleStart"><input type="checkbox" id="ruleStart"> Starts with a letter</label>
+            <label class="check" for="ruleTwice"><input type="checkbox" id="ruleTwice"> No character twice in a row</label>
+            <label class="check" for="ruleUnique"><input type="checkbox" id="ruleUnique"> No character used twice</label>
+          </div>
+
+          <div class="saved">
+            <label class="col" for="ruleSet">Saved rules
+              <select id="ruleSet"><option value="">None chosen</option></select>
+            </label>
+            <button id="ruleSetDelete" type="button" disabled>Delete</button>
+          </div>
+          <div class="saved">
+            <label class="col" for="ruleName">Name for these rules
+              <input type="text" id="ruleName" maxlength="40" placeholder="My bank" autocomplete="off">
+            </label>
+            <button id="ruleSetSave" type="button">Save rules</button>
+          </div>
+          <p class="hint">Only the rules are saved, never a password. The names stay on this device.</p>
+          <p id="ruleSetNote" class="hint" role="status"></p>
+        </div>
         <p id="optsNote" class="hint err" role="alert" hidden></p>
       </div>
 
-      <div id="passphraseOpts" class="group" hidden>
+      <div id="passphraseOpts" class="group" role="tabpanel" aria-labelledby="modePassphrase" hidden>
         <label class="col" for="words">
           <span class="row">Words <output id="wordsOut" for="words">6</output></span>
           <input type="range" id="words" min="3" max="10" value="6">
@@ -181,6 +241,74 @@
         <p id="passphraseNote" class="hint" role="status" hidden></p>
         <p id="wordlistNote" class="hint"></p>
       </div>
+
+      <div id="pinOpts" class="group" role="tabpanel" aria-labelledby="modePin" hidden>
+        <label class="col" for="pinLength">
+          <span class="row">Digits <output id="pinLengthOut" for="pinLength">6</output></span>
+          <input type="range" id="pinLength" min="4" max="12" value="6">
+        </label>
+        <label class="check" for="pinAvoid"><input type="checkbox" id="pinAvoid" checked> Avoid easily guessed PINs <span class="eg">0000 1234 1212 2580</span></label>
+        <label class="check" for="pinDates" id="pinDatesField"><input type="checkbox" id="pinDates"> Also avoid dates <span class="eg">MMDD DDMM 1900–2099</span></label>
+        <p id="pinNote" class="hint"></p>
+        <p class="hint">A PIN is only safe where wrong guesses are limited, such as on a phone or a bank card.</p>
+      </div>
+
+      <div id="pronounceableOpts" class="group" role="tabpanel" aria-labelledby="modePronounceable" hidden>
+        <label class="col" for="syllables">
+          <span class="row">Syllables <output id="syllablesOut" for="syllables">12</output></span>
+          <input type="range" id="syllables" min="4" max="20" value="12">
+        </label>
+
+        <div class="two">
+          <label class="col" for="shape">Kind of syllables
+            <select id="shape">
+              <option value="simple">Simple, like ba</option>
+              <option value="mixed">Mixed, like ba or bak</option>
+            </select>
+          </label>
+          <label class="col" for="prSep">Separator
+            <select id="prSep">
+              <option value="-">Hyphen ( - )</option>
+              <option value=" ">Space</option>
+              <option value=".">Dot ( . )</option>
+              <option value="_">Underscore ( _ )</option>
+            </select>
+          </label>
+          <label class="col" for="prCap">Capitals
+            <select id="prCap">
+              <option value="none">None</option>
+              <option value="first">First letter of each part</option>
+              <option value="one">One random part in capitals</option>
+            </select>
+          </label>
+          <label class="col" for="prNum">Number
+            <select id="prNum">
+              <option value="none">None</option>
+              <option value="end" selected>At the end</option>
+              <option value="between">Between two parts</option>
+            </select>
+          </label>
+          <label class="col" for="prNumDigits" id="prNumDigitsField">Digits in the number
+            <select id="prNumDigits">
+              <option value="1">1 digit</option>
+              <option value="2" selected>2 digits</option>
+              <option value="3">3 digits</option>
+              <option value="4">4 digits</option>
+            </select>
+          </label>
+          <label class="col" for="prSym">Symbol
+            <select id="prSym">
+              <option value="none">None</option>
+              <option value="end">At the end</option>
+              <option value="between">Between two parts</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="pronounceableSymbols" class="group" hidden></div>
+        <p id="pronounceableNote" class="hint" role="status" hidden></p>
+        <p id="pronounceableStrength" class="hint"></p>
+      </div>
     </section>
 
     <footer class="foot">
@@ -194,19 +322,27 @@
       1. assets/js/random.js              Random           uniform random integers
       2. assets/js/charsets.js            Charsets         character sets and look-alike filtering
       3. assets/js/password.js            Password         random passwords from character pools
-      4. assets/js/passphrase.js          Passphrase       random words joined by a separator
-      5. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
-      6. assets/js/settings.js            Settings         saves and loads the options, never a password
-      7. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-      8. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+      4. assets/js/rules.js               Rules            passwords that follow a site's rules
+      5. assets/js/passphrase.js          Passphrase       random words joined by a separator
+      6. assets/js/pronounceable.js       Pronounceable    passwords made of syllables
+      7. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
+      8. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+      9. assets/js/export.js              Exporter         a list of results as .txt and .csv
+     10. assets/js/settings.js            Settings         saves and loads the options, never a password
+     11. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+     12. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-      9. assets/js/app.js                 App
+     13. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
   <script src="assets/js/password.js" defer></script>
+  <script src="assets/js/rules.js" defer></script>
   <script src="assets/js/passphrase.js" defer></script>
+  <script src="assets/js/pronounceable.js" defer></script>
+  <script src="assets/js/pin.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
+  <script src="assets/js/export.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
   <script src="assets/js/wordlists/eff-long.js" defer></script>
   <script src="assets/js/wordlists/eff-short.js" defer></script>

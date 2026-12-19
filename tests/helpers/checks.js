@@ -15,6 +15,14 @@ function checkInt(rng, max, n) {
   assertFair(chiSquareUniform(counts), `int(${max})`);
 }
 
+/* rng.big(max) gives every value equally often, seen in up to 1000 equal bins. */
+function checkBig(rng, max, n) {
+  const bins = max < 1000n ? Number(max) : 1000;
+  const counts = new Array(bins).fill(0);
+  for (let i = 0; i < n; i++) counts[Number(rng.big(max) * BigInt(bins) / max)]++;
+  assertFair(chiSquareUniform(counts), `big(${max})`);
+}
+
 /* Counts, for passwords from make(), how often each character appears at each position. */
 function countPositions(make, length, n) {
   const counts = new Map();
@@ -144,4 +152,4 @@ function checkWords(pick, words, n) {
   assertFair(chiSquareUniform(counts), `words (${distinct.length})`);
 }
 
-module.exports = { checkInt, checkPositions, checkWholePasswords, checkWords, eachOf, countPositions, countValid, cellProbabilities };
+module.exports = { checkInt, checkBig, checkPositions, checkWholePasswords, checkWords, eachOf, countPositions, countValid, cellProbabilities };

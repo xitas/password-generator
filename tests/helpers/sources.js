@@ -24,13 +24,12 @@ function everyOutcome(make) {
   const draws = []; // { value, max } of the outcome being run
   do {
     let next = 0;
-    const text = make({
-      int: (max) => {
-        if (!Number.isInteger(max) || max < 1) throw new RangeError(`int(${max})`);
-        if (next === draws.length) draws.push({ value: 0, max });
-        return draws[next++].value;
-      }
-    });
+    const int = (max) => {
+      if (!Number.isInteger(max) || max < 1) throw new RangeError(`int(${max})`);
+      if (next === draws.length) draws.push({ value: 0, max });
+      return draws[next++].value;
+    };
+    const text = make({ int, big: (max) => BigInt(int(Number(max))) });
     outcomes.push({ text, ways: draws.reduce((a, d) => a * d.max, 1) });
     while (draws.length && ++draws[draws.length - 1].value === draws[draws.length - 1].max) draws.pop();
   } while (draws.length);

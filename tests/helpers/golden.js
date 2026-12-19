@@ -54,6 +54,37 @@ function combos() {
   for (const symbolChars of ['a1#', 'abc']) {
     list.push({ mode: 'passphrase', list: 'long', words: 6, sep: '-', cap: 'first', num: 'end', numDigits: 2, sym: 'end', symbolChars, seed: seed++ });
   }
+
+  // PINs: every length, with and without weak ones, and dates where they matter.
+  for (const pinLength of [4, 5, 6, 8, 12]) {
+    for (const [pinAvoid, pinDates] of [[false, false], [true, false], [true, true]]) {
+      list.push({ mode: 'pin', pinLength, pinAvoid, pinDates, seed: seed++ });
+    }
+  }
+
+  // Pronounceable: every separator, capitalization, number and symbol place, both kinds of syllable.
+  for (const prSep of ['-', ' ', '.', '_']) {
+    for (const prCap of ['none', 'first', 'one']) {
+      for (const prNum of ['none', 'end', 'between']) {
+        const prSym = ['none', 'end', 'between'][seed % 3];
+        list.push({
+          mode: 'pronounceable', syllables: 4 + (seed % 17), shape: seed % 2 ? 'simple' : 'mixed', prSep, prCap, prNum,
+          prNumDigits: (seed % 4) + 1, prSym, symbolChars: DEFAULT_SYMBOLS, seed: seed++
+        });
+      }
+    }
+  }
+
+  // Site rules, last, as they stay on: one rule at a time, all together, and rules that can't be met.
+  const site = {
+    mode: 'password', rulesOn: true, upper: true, lower: true, digits: true, symbols: true, ambiguous: false,
+    ruleMin: 8, ruleMax: 12, ruleSymbols: '!#$a', ruleStart: false, ruleTwice: false, ruleUnique: false, ruleUpper: 0, ruleDigits: 0, ruleSymbolsLeast: 0
+  };
+  for (const change of [
+    {}, { ruleStart: true }, { ruleTwice: true }, { ruleUnique: true }, { ruleUpper: 3 }, { ruleDigits: 4 }, { ruleSymbolsLeast: 5 }, { symbols: false },
+    { ambiguous: true, ruleTwice: true }, { ruleStart: true, ruleTwice: true, ruleUpper: 2, ruleDigits: 2, ruleSymbolsLeast: 2 },
+    { ruleMin: 64, ruleMax: 64, ruleStart: true, ruleTwice: true, ruleDigits: 20 }, { ruleMax: 8, ruleSymbolsLeast: 10 }, { ruleMin: 12, ruleMax: 8 }
+  ]) list.push({ ...site, ...change, seed: seed++ });
   return list;
 }
 
@@ -97,20 +128,12 @@ function runCombosInPage(list) {
 
   const results = [];
   for (const c of list) {
-    $(c.mode === 'password' ? 'modePassword' : 'modePassphrase').click();
-    if (c.mode === 'password') {
-      ['upper', 'lower', 'digits', 'symbols', 'ambiguous'].forEach((k) => setCheck(k, c[k]));
-      setValue('symbolChars', c.symbolChars);
-      setValue('length', c.length);
-    } else {
-      setValue('list', c.list);
-      setValue('words', c.words);
-      setValue('sep', c.sep);
-      setValue('cap', c.cap);
-      setValue('num', c.num);
-      setValue('numDigits', c.numDigits);
-      setValue('sym', c.sym);
-      setValue('symbolChars', c.symbolChars);
+    $('mode' + c.mode[0].toUpperCase() + c.mode.slice(1)).click();
+    // The other keys of a combo are the ids of the controls to set.
+    for (const [id, value] of Object.entries(c)) {
+      if (id === 'mode' || id === 'seed') continue;
+      if (typeof value === 'boolean') setCheck(id, value);
+      else setValue(id, value);
     }
     window.__sequence.reset(c.seed);
     $('generate').click();
@@ -128,7 +151,7 @@ function readExtrasInPage() {
     label: $('strengthLabel').textContent,
     bits: $('bits').textContent,
     crack: $('crackRows').textContent,
-    modePassword: $('modePassword').getAttribute('aria-pressed'),
+    modePassword: $('modePassword').getAttribute('aria-selected'),
     passwordOptsHidden: $('passwordOpts').hidden,
     passphraseOptsHidden: $('passphraseOpts').hidden
   };

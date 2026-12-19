@@ -11,34 +11,64 @@ const App = (function () {
   // Enough words for about 80 bits from each list.
   const LISTS = { long: { words: WordlistLong, enough: 6 }, short: { words: WordlistShort, enough: 8 } };
 
+  const RANDOM_CHARACTERS = 94; // every letter, digit and symbol on a keyboard, to compare with
+
   /* ---------- Secure randomness ---------- */
   const rng = Random.create(); // crypto.getRandomValues
 
   /* ---------- Elements ---------- */
   const $ = (id) => document.getElementById(id);
   const el = {
-    modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
     output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
     strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crackRows: $('crackRows'),
     crackTime: $('crackTime'), crackToggle: $('crackToggle'), crackTable: $('crackTable'),
-    passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
+    lengthField: $('lengthField'), rulesOn: $('rulesOn'), rulesPanel: $('rulesPanel'), ruleMin: $('ruleMin'), ruleMax: $('ruleMax'),
+    ruleSymbols: $('ruleSymbols'), ruleStart: $('ruleStart'), ruleTwice: $('ruleTwice'), ruleUnique: $('ruleUnique'),
+    ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
+    ruleSet: $('ruleSet'), ruleSetDelete: $('ruleSetDelete'), ruleName: $('ruleName'), ruleSetSave: $('ruleSetSave'), ruleSetNote: $('ruleSetNote'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
+    pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinNote: $('pinNote'),
+    syllables: $('syllables'), syllablesOut: $('syllablesOut'), shape: $('shape'), prSep: $('prSep'), prCap: $('prCap'), prNum: $('prNum'),
+    prNumDigits: $('prNumDigits'), prNumDigitsField: $('prNumDigitsField'), prSym: $('prSym'),
+    pronounceableSymbols: $('pronounceableSymbols'), pronounceableNote: $('pronounceableNote'), pronounceableStrength: $('pronounceableStrength'),
     symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
-    clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
+    results: $('results'), listTools: $('listTools'), copyAll: $('copyAll'), downloadTxt: $('downloadTxt'), downloadCsv: $('downloadCsv'),
+    clearList: $('clearList'), listNote: $('listNote'), howMany: $('howMany'), eachNote: $('eachNote'),
+    clearClip: $('clearClip'), legend: $('legend'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
+  /* The modes, in the order of their tabs. plan() is defined with each mode's options below. */
+  const MODES = {
+    password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword, file: 'passwords', heading: 'password' },
+    passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase, file: 'passphrases', heading: 'passphrase' },
+    pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin, file: 'pins', heading: 'PIN' },
+    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable, file: 'pronounceable-passwords', heading: 'password' }
+  };
   let mode = 'password';
-  let current = '';   // the real value, never saved anywhere
+  let results = [];   // the real values, never saved anywhere
+  let asList = false; // several at once: the list instead of the box
   let hidden = false;
+  let ruleSets = []; // saved site rules: { name, rules }
   let crackOpen = null; // the user's choice for the crack-time table; null: none yet
 
   /* ---------- Settings (saved without the password itself) ---------- */
+  /* A number box's value within its limits; while typing, the box itself may hold anything. */
+  function numberIn(box) {
+    return Math.min(Number(box.max), Math.max(Number(box.min), Math.round(Number(box.value)) || 0));
+  }
+
+  function valueOf(k) {
+    if (el[k].type === 'checkbox') return el[k].checked;
+    return el[k].type === 'number' ? String(numberIn(el[k])) : el[k].value;
+  }
+
   function saveSettings() {
     const data = { mode };
-    Settings.FIELDS.forEach((k) => { data[k] = el[k].type === 'checkbox' ? el[k].checked : el[k].value; });
+    Settings.FIELDS.forEach((k) => { data[k] = valueOf(k); });
     data.crackOpen = crackOpen;
+    data.ruleSets = ruleSets;
     Settings.save(data);
   }
 
@@ -50,8 +80,9 @@ const App = (function () {
       if (el[k].type === 'checkbox') el[k].checked = !!data[k];
       else el[k].value = data[k];
     });
-    if (data.mode === 'passphrase') mode = 'passphrase';
+    mode = data.mode;
     crackOpen = data.crackOpen;
+    ruleSets = data.ruleSets;
     el.lengthNum.value = el.length.value;
   }
 
@@ -60,27 +91,29 @@ const App = (function () {
     return Charsets.symbolPool(el.symbolChars.value);
   }
 
-  function analyzePools() {
+  function analyzePools(symbolChars) {
     return Charsets.analyze({
       upper: el.upper.checked, lower: el.lower.checked, digits: el.digits.checked, symbols: el.symbols.checked,
-      symbolChars: el.symbolChars.value, ambiguous: el.ambiguous.checked
+      symbolChars, ambiguous: el.ambiguous.checked
     });
   }
 
-  /* Why a passphrase has no symbol, or which typed characters it skips; '' when all is well. */
-  function passphraseSymbolNote() {
-    if (el.sym.value === 'none') return '';
+  /*
+   * The symbol list for a passphrase or pronounceable password: shown when one is added, with a
+   * note when there is none to add or when typed characters are skipped. Returns the symbols.
+   */
+  function useSymbols(place, slot, note, plural) {
     const { symbols, skipped } = Charsets.passphraseSymbols(el.symbolChars.value);
-    if (symbols.length === 0) return 'There is no symbol to add: enter at least one that isn\'t a letter or digit.';
-    if (skipped.length === 0) return '';
-    return `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped in passphrases: letters and digits could be mistaken for part of a word or the number.`;
-  }
-
-  function passphraseOptions() {
-    return {
-      count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
-      sym: el.sym.value, symbols: Charsets.passphraseSymbols(el.symbolChars.value).symbols
-    };
+    let text = '';
+    if (place !== 'none' && symbols.length === 0) {
+      text = 'There is no symbol to add: enter at least one that isn\'t a letter or digit.';
+    } else if (place !== 'none' && skipped.length > 0) {
+      text = `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped in ${plural}: letters and digits could be mistaken for part of a word or the number.`;
+    }
+    slot.hidden = place === 'none';
+    note.textContent = text;
+    note.hidden = text === '';
+    return symbols;
   }
 
   /* ---------- Strength text ---------- */
@@ -129,32 +162,58 @@ const App = (function () {
   });
 
   /* ---------- Rendering ---------- */
-  /* Sighted users see digits in bold and, in passwords, symbols underlined (a passphrase's
-     separators stay plain); screen readers get plain text. */
-  function renderOutput() {
-    el.outputShown.textContent = '';
-    el.outputText.textContent = '';
-    if (!current) return;
-    if (hidden) {
-      el.outputShown.textContent = '•'.repeat(Array.from(current).length);
-      el.outputText.textContent = 'Hidden';
-      return;
-    }
-    Array.from(current).forEach((ch) => {
-      if (/[A-Za-z]/.test(ch) || (mode === 'passphrase' && !/[0-9]/.test(ch))) {
-        el.outputShown.appendChild(document.createTextNode(ch));
+  /* Sighted users see digits in bold and, in passwords, symbols underlined (separators in the
+     other modes stay plain); screen readers get plain text. */
+  function styled(value) {
+    const fragment = document.createDocumentFragment();
+    Array.from(value).forEach((ch) => {
+      if (/[A-Za-z]/.test(ch) || (mode !== 'password' && !/[0-9]/.test(ch))) {
+        fragment.append(ch);
       } else {
         const span = document.createElement('span');
         span.className = /[0-9]/.test(ch) ? 'd' : 's';
         span.textContent = ch;
-        el.outputShown.appendChild(span);
+        fragment.append(span);
       }
     });
-    el.outputText.textContent = current;
+    return fragment;
+  }
+
+  /* Fills a pair of elements: one to look at, and one to read out. */
+  function show(value, shown, read) {
+    shown.replaceChildren(hidden ? '•'.repeat(Array.from(value).length) : styled(value));
+    read.textContent = hidden ? 'Hidden' : value;
+  }
+
+  function resultRow(value, i) {
+    const item = document.createElement('li');
+    item.innerHTML = '<div class="result-row"><span class="value" aria-hidden="true"></span><span class="sr-only"></span><button type="button">Copy</button></div>';
+    const [shown, read, button] = item.firstChild.children;
+    show(value, shown, read);
+    button.setAttribute('aria-label', `Copy number ${i + 1}`);
+    return item;
+  }
+
+  function renderOutput() {
+    if (results.length === 0) return; // the placeholder stays
+    if (asList) el.results.replaceChildren(...results.map(resultRow));
+    else show(results[0], el.outputShown, el.outputText);
+  }
+
+  /* The box for one result, or the list with its own buttons. */
+  function showAsList(list) {
+    asList = list;
+    el.output.hidden = list;
+    el.results.hidden = !list;
+    el.listTools.hidden = !list;
+    el.eachNote.hidden = !list;
+    el.copy.hidden = list;
+    if (!list) el.results.replaceChildren();
   }
 
   function showPlaceholder(text) {
-    current = '';
+    results = [];
+    showAsList(false);
     el.outputShown.textContent = '';
     const p = document.createElement('span');
     p.className = 'ph';
@@ -170,68 +229,215 @@ const App = (function () {
     [el.crackTime, ...crackCells].forEach((node) => { node.textContent = '—'; });
   }
 
+  /*
+   * What each mode makes with its options: { make, bits }, where make() gives one result and bits
+   * is its exact strength, or { placeholder } when nothing can be made. Also updates the mode's notes.
+   */
+  function planPassword() {
+    const byRules = el.rulesOn.checked;
+    el.lengthField.hidden = byRules;
+    el.rulesPanel.hidden = !byRules;
+    if (byRules) {
+      showRuleSets();
+      return planSiteRules();
+    }
+    el.lengthOut.textContent = el.length.value;
+    const { pools, repeated, onlyLookalikes } = analyzePools(el.symbolChars.value);
+    el.symbolsNote.hidden = repeated.length === 0;
+    el.symbolsNote.textContent = repeated.length === 0 ? '' :
+      `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
+
+    if (el.symbols.checked && symbolPool().length === 0) {
+      showProblem('Enter at least one symbol, or turn Symbols off.');
+    } else if (onlyLookalikes) {
+      showProblem('All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.');
+    }
+    if (pools.length === 0) return { placeholder: 'Choose at least one character type.' };
+    const length = Number(el.length.value);
+    return { make: () => Password.make(length, pools, rng), bits: Entropy.passwordBits(length, pools) };
+  }
+
+  /* ---------- Saved site rules ---------- */
+  const currentRules = () => Object.fromEntries(Settings.RULE_FIELDS.map((k) => [k, valueOf(k)]));
+
+  /* Lists the saved sets and chooses the one that matches the rules on the page, if any. */
+  function showRuleSets() {
+    const options = ruleSets.map(({ name }) => new Option(name, name));
+    el.ruleSet.replaceChildren(new Option(ruleSets.length === 0 ? 'None saved' : 'None chosen', ''), ...options);
+    const now = JSON.stringify(currentRules());
+    const matching = ruleSets.filter(({ rules }) => JSON.stringify(rules) === now);
+    // With several equal sets, the one whose name is in the name field.
+    const match = matching.find(({ name }) => name === el.ruleName.value.trim()) || matching[0];
+    el.ruleSet.value = match ? match.name : '';
+    el.ruleSetDelete.disabled = !match;
+  }
+
+  el.ruleSet.addEventListener('change', () => {
+    const set = ruleSets.find(({ name }) => name === el.ruleSet.value);
+    if (!set) return;
+    for (const [k, value] of Object.entries(set.rules)) {
+      if (el[k].type === 'checkbox') el[k].checked = value;
+      else el[k].value = value;
+    }
+    el.ruleName.value = set.name;
+    el.ruleSetNote.textContent = `Using the rules for ${set.name}.`;
+    generate();
+    saveSettings();
+  });
+
+  function saveRuleSet() {
+    const name = el.ruleName.value.trim();
+    if (name === '') {
+      el.ruleSetNote.textContent = 'Enter a name first, such as My bank.';
+      el.ruleName.focus();
+      return;
+    }
+    const set = { name, rules: currentRules() };
+    const at = ruleSets.findIndex((s) => s.name === name);
+    if (at === -1 && ruleSets.length === Settings.MAX_RULE_SETS) {
+      el.ruleSetNote.textContent = `There are already ${Settings.MAX_RULE_SETS} saved rule sets. Delete one first.`;
+      return;
+    }
+    ruleSets = at === -1 ? ruleSets.concat(set) : ruleSets.map((s, i) => (i === at ? set : s));
+    el.ruleSetNote.textContent = at === -1 ? `Saved the rules for ${name}.` : `Updated the rules for ${name}.`;
+    showRuleSets();
+    saveSettings();
+  }
+  el.ruleSetSave.addEventListener('click', saveRuleSet);
+  el.ruleName.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveRuleSet(); });
+
+  el.ruleSetDelete.addEventListener('click', () => {
+    const name = el.ruleSet.value;
+    ruleSets = ruleSets.filter((s) => s.name !== name);
+    el.ruleSetNote.textContent = `Deleted the rules for ${name}. They are still filled in here until you change them.`;
+    showRuleSets();
+    saveSettings();
+    el.ruleSet.focus(); // the Delete button may just have been turned off
+  });
+
+  /* The counts for strict rules can take a moment, so the last plan is kept until the rules change. */
+  let siteRules = { key: '', plan: null };
+
+  function planSiteRules() {
+    // Only real symbols count as symbols; which letters and digits may appear is set by the types.
+    const { symbols, skipped } = Charsets.passphraseSymbols(el.ruleSymbols.value);
+    el.symbolsNote.hidden = skipped.length === 0;
+    el.symbolsNote.textContent = skipped.length === 0 ? '' : `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped: the ticked types say which letters and digits are allowed.`;
+    const pools = {};
+    const lists = analyzePools(symbols.join('')).pools;
+    for (const pool of lists) {
+      const type = ['upper', 'lower', 'digits'].find((t) => Charsets.SETS[t].includes(pool[0])) || 'symbols';
+      pools[type] = pool;
+    }
+    const rules = {
+      pools, min: numberIn(el.ruleMin), max: numberIn(el.ruleMax),
+      startLetter: el.ruleStart.checked, noTwice: el.ruleTwice.checked, unique: el.ruleUnique.checked,
+      least: { upper: numberIn(el.ruleUpper), digits: numberIn(el.ruleDigits), symbols: numberIn(el.ruleSymbolsLeast) }
+    };
+    const key = JSON.stringify(rules);
+    if (siteRules.key !== key) siteRules = { key, plan: Rules.plan(rules) };
+    const { plan } = siteRules;
+    if (plan.problem) {
+      showProblem(plan.problem);
+      return { placeholder: 'No password can follow these rules.' };
+    }
+    if (el.symbols.checked && symbols.length === 0) showProblem('Enter at least one symbol the site allows, or turn Symbols off.');
+    return { make: () => Rules.make(plan, rng), bits: Entropy.countBits(plan.count) };
+  }
+
+  function planPassphrase() {
+    el.wordsOut.textContent = el.words.value;
+    el.numDigitsField.hidden = el.num.value === 'none';
+    const { words, enough } = LISTS[el.list.value];
+    el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
+    const options = {
+      count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
+      sym: el.sym.value, symbols: useSymbols(el.sym.value, el.passphraseSymbols, el.passphraseNote, 'passphrases')
+    };
+    return { make: () => Passphrase.make(words, options, rng), bits: Entropy.passphraseBits(words.length, options) };
+  }
+
+  function planPin() {
+    const length = Number(el.pinLength.value);
+    el.pinLengthOut.textContent = el.pinLength.value;
+    el.pinDatesField.hidden = !el.pinAvoid.checked || length !== 4; // the dates are all 4 digits
+    const options = { length, avoid: el.pinAvoid.checked, dates: el.pinDates.checked };
+    const count = Pin.count(options);
+    el.pinNote.textContent = `${count.toLocaleString('en-US')} of ${(10n ** BigInt(length)).toLocaleString('en-US')} PINs are allowed, each equally likely.`;
+    return { make: () => Pin.make(options, rng), bits: Entropy.countBits(count) };
+  }
+
+  function planPronounceable() {
+    el.syllablesOut.textContent = el.syllables.value;
+    el.prNumDigitsField.hidden = el.prNum.value === 'none';
+    const options = {
+      syllables: Pronounceable.SYLLABLES[el.shape.value], count: Number(el.syllables.value),
+      sep: el.prSep.value, cap: el.prCap.value, num: el.prNum.value, digits: Number(el.prNumDigits.value),
+      sym: el.prSym.value, symbols: useSymbols(el.prSym.value, el.pronounceableSymbols, el.pronounceableNote, 'pronounceable passwords')
+    };
+    const bits = Entropy.pronounceableBits(options, Pronounceable.chunkSizes(options.count).length);
+    const asLong = Math.round(bits / Math.log2(RANDOM_CHARACTERS));
+    el.pronounceableStrength.textContent = `Pronounceable passwords need to be longer than random ones for the same strength. This one is about as strong as ${asLong} random letters, digits and symbols.`;
+    return { make: () => Pronounceable.make(options, rng, Passphrase.finish), bits };
+  }
+
+  function showProblem(text) {
+    el.optsNote.textContent = text;
+    el.optsNote.hidden = false;
+  }
+
   function generate() {
     el.copyNote.textContent = '';
+    el.listNote.hidden = true;
     el.optsNote.hidden = true;
-    let bits;
-
-    if (mode === 'password') {
-      el.lengthOut.textContent = el.length.value;
-      const { pools, repeated, onlyLookalikes } = analyzePools();
-      el.symbolsNote.hidden = repeated.length === 0;
-      el.symbolsNote.textContent = repeated.length === 0 ? '' :
-        `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
-
-      if (el.symbols.checked && symbolPool().length === 0) {
-        el.optsNote.textContent = 'Enter at least one symbol, or turn Symbols off.';
-        el.optsNote.hidden = false;
-      } else if (onlyLookalikes) {
-        el.optsNote.textContent = 'All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.';
-        el.optsNote.hidden = false;
-      }
-      if (pools.length === 0) {
-        showPlaceholder('Choose at least one character type.');
-        return;
-      }
-      current = Password.make(Number(el.length.value), pools, rng);
-      bits = Entropy.passwordBits(Number(el.length.value), pools);
-    } else {
-      el.wordsOut.textContent = el.words.value;
-      el.numDigitsField.hidden = el.num.value === 'none';
-      el.passphraseSymbols.hidden = el.sym.value === 'none';
-      el.passphraseNote.textContent = passphraseSymbolNote();
-      el.passphraseNote.hidden = el.passphraseNote.textContent === '';
-      const { words, enough } = LISTS[el.list.value];
-      el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
-      const options = passphraseOptions();
-      current = Passphrase.make(words, options, rng);
-      bits = Entropy.passphraseBits(words.length, options);
+    el.symbolField.hidden = mode === 'password' && el.rulesOn.checked; // the rules have their own list
+    const plan = MODES[mode].plan();
+    if (plan.placeholder) {
+      showPlaceholder(plan.placeholder);
+      return;
     }
-
+    results = Array.from({ length: numberIn(el.howMany) }, plan.make);
+    showAsList(results.length > 1);
     el.copy.disabled = false;
     el.generate.disabled = false;
     renderOutput();
-    renderStrength(bits);
+    renderStrength(plan.bits);
   }
 
   function setMode(next) {
     mode = next;
-    el.modePassword.setAttribute('aria-pressed', String(next === 'password'));
-    el.modePassphrase.setAttribute('aria-pressed', String(next === 'passphrase'));
-    el.passwordOpts.hidden = next !== 'password';
-    el.passphraseOpts.hidden = next !== 'passphrase';
+    Object.entries(MODES).forEach(([name, { tab, options }]) => {
+      tab.setAttribute('aria-selected', String(name === next));
+      tab.tabIndex = name === next ? 0 : -1;
+      options.hidden = name !== next;
+    });
     el.legendSymbols.hidden = next !== 'password';
-    // One symbol list for both modes: the field sits with the options in use.
-    if (next === 'passphrase') el.passphraseSymbols.append(el.symbolField);
-    else el.symbolsNote.before(el.symbolField);
-    el.output.setAttribute('aria-label', next === 'password' ? 'Generated password' : 'Generated passphrase');
+    el.legend.hidden = next === 'pin'; // a PIN has only digits
+    placeSymbolField();
+    el.output.setAttribute('aria-label', MODES[next].label);
     generate();
     saveSettings();
   }
 
+  /* One symbol list for every mode: the field sits with the options in use. */
+  function placeSymbolField() {
+    const slot = { passphrase: el.passphraseSymbols, pronounceable: el.pronounceableSymbols }[mode];
+    if (slot) slot.append(el.symbolField);
+    else el.symbolsNote.before(el.symbolField);
+  }
+
   /* ---------- Events ---------- */
-  el.modePassword.addEventListener('click', () => setMode('password'));
-  el.modePassphrase.addEventListener('click', () => setMode('passphrase'));
+  Object.entries(MODES).forEach(([name, { tab }], i, all) => {
+    tab.addEventListener('click', () => setMode(name));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: all.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const [next, { tab: nextTab }] = all[(to + all.length) % all.length];
+      nextTab.focus();
+      setMode(next);
+    });
+  });
   el.generate.addEventListener('click', generate);
 
   const clampLength = (v) => Math.min(64, Math.max(8, Math.round(Number(v)) || 8));
@@ -251,6 +457,7 @@ const App = (function () {
   });
   el.lengthNum.addEventListener('change', () => {
     el.lengthNum.value = String(clampLength(el.lengthNum.value));
+    if (el.length.value === el.lengthNum.value) return; // already in use: keep the password shown
     el.length.value = el.lengthNum.value;
     generate();
     saveSettings();
@@ -258,9 +465,14 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym'].forEach((k) => {
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous',
+    'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
+    'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates',
+    'howMany', 'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
-    el[k].addEventListener('change', () => { generate(); saveSettings(); });
+    // Leaving a number box shows the value in use. It must not make new results: the click that
+    // leaves it may be on a Copy or Download button.
+    if (el[k].type === 'number') el[k].addEventListener('change', () => { el[k].value = String(numberIn(el[k])); });
   });
 
   el.toggle.addEventListener('click', () => {
@@ -335,7 +547,7 @@ const App = (function () {
     navigator.clipboard.readText()
       .then((text) => {
         if (watch !== w) return;
-        if (text !== w.value) {
+        if (text.replace(/\r\n/g, '\n') !== w.value) { // Windows may change the line ends of a list
           clipMessage('The clipboard was left as it is: it no longer holds the password.');
           return;
         }
@@ -391,29 +603,102 @@ const App = (function () {
     clipMessage('');
   });
 
-  let copiedTimer = 0;
-  el.copy.addEventListener('click', () => {
-    if (!current) return;
-    const copied = current;
+  /* ---------- Copying ---------- */
+  let copied = null; // { button, timer } while a button says "Copied"
+
+  function endCopied() {
+    if (!copied) return;
+    clearTimeout(copied.timer);
+    copied.button.textContent = copied.label;
+    copied = null;
+  }
+
+  /* Copies text and says so on the button and in the note; blocked() runs when the browser refuses. */
+  function copyText(text, button, said, blocked) {
     const done = () => {
-      if (el.clearClip.checked) startWatching(copied);
-      el.copyNote.textContent = 'Copied to clipboard';
-      el.copy.textContent = 'Copied';
-      clearTimeout(copiedTimer); // a second copy gets its own full message
-      copiedTimer = setTimeout(() => { el.copy.textContent = 'Copy'; el.copyNote.textContent = ''; }, 1800);
-    };
-    const fallback = () => {
-      if (hidden) el.toggle.click();
-      const range = document.createRange();
-      range.selectNodeContents(el.outputShown);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      el.copyNote.textContent = 'Press Ctrl/Cmd + C to copy';
+      if (el.clearClip.checked) startWatching(text);
+      endCopied(); // a second copy gets its own full message
+      el.copyNote.textContent = said;
+      const label = button.textContent;
+      button.textContent = 'Copied';
+      copied = { button, label, timer: setTimeout(() => { endCopied(); el.copyNote.textContent = ''; }, 1800) };
     };
     try {
-      navigator.clipboard.writeText(current).then(done, fallback);
-    } catch (e) { fallback(); }
+      navigator.clipboard.writeText(text).then(done, blocked);
+    } catch (e) { blocked(); }
+  }
+
+  /* When copying is blocked: selects a result, so that Ctrl/Cmd + C copies it. */
+  function select(node) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    el.copyNote.textContent = 'Press Ctrl/Cmd + C to copy';
+  }
+
+  el.copy.addEventListener('click', () => {
+    if (results.length === 0) return;
+    copyText(results[0], el.copy, 'Copied to clipboard', () => {
+      if (hidden) el.toggle.click();
+      select(el.outputShown);
+    });
+  });
+
+  el.results.addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const i = Array.from(el.results.children).indexOf(button.closest('li'));
+    copyText(results[i], button, `Copied number ${i + 1}`, () => {
+      if (hidden) el.toggle.click();
+      select(el.results.children[i].querySelector('.value'));
+    });
+  });
+
+  el.copyAll.addEventListener('click', () => {
+    copyText(results.join('\n'), el.copyAll, `Copied all ${results.length}`, () => {
+      el.copyNote.textContent = 'This browser blocked copying. Download the list instead.';
+    });
+  });
+
+  /* ---------- Downloading and clearing the list ---------- */
+  function listMessage(text) {
+    el.listNote.textContent = text;
+    el.listNote.hidden = text === '';
+  }
+
+  function download(text, type, extension) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${MODES[mode].file}.${extension}`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000); // after the browser has read it
+  }
+
+  el.downloadTxt.addEventListener('click', () => {
+    download(Exporter.txt(results), 'text/plain;charset=utf-8', 'txt');
+    listMessage('');
+  });
+
+  el.downloadCsv.addEventListener('click', () => {
+    download(Exporter.csv(results, MODES[mode].heading), 'text/csv;charset=utf-8', 'csv');
+    const risky = results.filter(Exporter.isRisky).length;
+    if (risky > 0) {
+      listMessage(`${risky} of them ${risky === 1 ? 'starts' : 'start'} with = + - or @. The .csv puts a ' in front, so a spreadsheet can't run them as formulas; leave it out when you use them.`);
+    } else {
+      listMessage(mode === 'pin' ? 'Spreadsheets may drop the zeros a PIN starts with. The .txt keeps them.' : '');
+    }
+  });
+
+  el.clearList.addEventListener('click', () => {
+    endCopied();
+    showPlaceholder('Cleared. Press Generate new for more.');
+    el.generate.disabled = false;
+    el.copyNote.textContent = '';
+    listMessage('');
+    el.generate.focus(); // the Clear button is gone
   });
 
   /* ---------- Theme: System, Light or Dark ---------- */

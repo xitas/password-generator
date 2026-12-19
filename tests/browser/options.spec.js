@@ -93,7 +93,7 @@ test('the crack-time table: five scenarios with rate, explanation and time, and 
   await expect(times).toHaveText(['—', '—', '—', '—', '—']);
 });
 
-test('nothing is wider than a 390 px phone, in both modes', async ({ page }, testInfo) => {
+test('nothing is wider than a 390 px phone, in every mode, with site rules and with a list', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(testInfo.project.metadata.url);
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -102,6 +102,14 @@ test('nothing is wider than a 390 px phone, in both modes', async ({ page }, tes
   await page.locator('#sym').selectOption('between');
   await page.locator('#crackToggle').click(); // the table is closed on phones at first
   await expect(page.locator('#crackTable')).toBeVisible();
+  expect(await overflow()).toBe(0);
+  await page.locator('#howMany').fill('12');
+  for (const id of ['#modePin', '#modePronounceable', '#modePassword']) {
+    await page.locator(id).click();
+    expect(await overflow(), id).toBe(0);
+  }
+  await page.locator('#length').fill('64');
+  await page.locator('#rulesOn').check();
   expect(await overflow()).toBe(0);
 });
 
@@ -148,3 +156,50 @@ for (const [crackOpen, width] of [[true, 390], [false, 1280]]) {
     await expect(page.locator('#crackToggle')).toHaveAttribute('aria-expanded', String(crackOpen));
   });
 }
+
+test('PINs: length, weak ones and dates left out, and the exact count', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  await page.getByRole('tab', { name: 'PIN' }).click();
+  const output = page.locator('#outputText');
+  const note = page.locator('#pinNote');
+  await expect(output).toHaveText(/^\d{6}$/);
+  await expect(page.getByRole('textbox', { name: 'Generated PIN' })).toBeVisible();
+  await expect(page.locator('#legend')).toBeHidden();
+  await expect(page.locator('#pinDates')).toBeHidden(); // dates are 4 digits
+
+  await page.locator('#pinLength').fill('4');
+  await expect(output).toHaveText(/^\d{4}$/);
+  await expect(page.locator('#bits')).toHaveText('13 bits of entropy');
+  const allowed = async () => Number((await note.textContent()).split(' ')[0].replace(',', ''));
+  const withDates = await allowed();
+  expect(withDates).toBeLessThan(9900);
+  await page.locator('#pinDates').check();
+  expect(await allowed()).toBeLessThan(withDates - 600);
+  await page.locator('#pinAvoid').uncheck();
+  await expect(page.locator('#pinDates')).toBeHidden();
+  await expect(note).toHaveText('10,000 of 10,000 PINs are allowed, each equally likely.');
+});
+
+test('pronounceable passwords: syllables, capitals, number, symbol and the note about length', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  await page.getByRole('tab', { name: 'Pronounceable' }).click();
+  const output = page.locator('#outputText');
+  const note = page.locator('#pronounceableStrength');
+  await expect(output).toHaveText(/^([^aeiou][aeiou]){3}(-([^aeiou][aeiou]){3}){3}-\d\d$/);
+  await expect(page.locator('#bits')).toHaveText('84 bits of entropy'); // 12 x 6.4 + 6.6
+  await expect(note).toHaveText(/need to be longer than random ones .* about as strong as 13 random/);
+  await expect(page.locator('#outputShown .s')).toHaveCount(0); // separators aren't underlined
+
+  await page.locator('#syllables').fill('4');
+  await page.locator('#shape').selectOption('mixed');
+  await page.locator('#prCap').selectOption('one');
+  await page.locator('#prSep').selectOption('.');
+  await page.locator('#prNum').selectOption('none');
+  await expect(page.locator('#prNumDigits')).toBeHidden();
+  await expect(output).toHaveText(/^([A-Z]+\.[a-z]+|[a-z]+\.[A-Z]+)$/);
+  await expect(page.locator('#bits')).toHaveText('39 bits of entropy'); // 4 x 9.58 + 1
+  await page.locator('#prSym').selectOption('end');
+  await page.locator('#pronounceableOpts #symbolChars').fill('~7');
+  await expect(output).toHaveText(/\.~$/);
+  await expect(page.locator('#pronounceableNote')).toHaveText(/^7 is skipped in pronounceable passwords/);
+});

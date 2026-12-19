@@ -58,6 +58,23 @@ test('the default source is crypto.getRandomValues', (t) => {
   assert.ok(spy.mock.calls[0].arguments[0] instanceof Uint32Array);
 });
 
+test('big takes just enough bits, from the top, and draws again at or above max', () => {
+  // max 10: 4 bits of one value. 0xA0000000 gives 10, too big; 0x9FFFFFFF gives 9.
+  let source = listSource([0xA0000000, 0xFFFFFFFF, 0x9FFFFFFF]);
+  assert.equal(Random.create(source).big(10n), 9n);
+  assert.equal(source.used(), 3);
+  // max 2^40: two values, 40 bits, never drawn again.
+  source = listSource([0xFFFFFFFF, 0xFFFFFFFF]);
+  assert.equal(Random.create(source).big(2n ** 40n), 2n ** 40n - 1n);
+  // 33 bits: 2^32 + 1 values, so 2^32 is allowed and 2^32 + 1 is not.
+  source = listSource([0x80000000, 0x80000000, 0x80000000, 0]);
+  assert.equal(Random.create(source).big(2n ** 32n + 1n), 2n ** 32n);
+  assert.equal(source.used(), 4);
+  source = listSource([]);
+  assert.equal(Random.create(source).big(1n), 0n); // nothing to choose, nothing drawn
+  assert.throws(() => Random.create(source).big(0n), RangeError);
+});
+
 test('no page script uses Math.random', () => {
   const dir = path.join(__dirname, '..', '..', 'assets', 'js');
   const files = fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.js'));

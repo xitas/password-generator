@@ -2,7 +2,9 @@
  * Entropy: how strong a password or passphrase is. Pure: no DOM.
  *
  *   Entropy.passwordBits(length, pools)
+ *   Entropy.countBits(count)   for a BigInt number of equally likely results
  *   Entropy.passphraseBits(listSize, options)   options as for Passphrase.make
+ *   Entropy.pronounceableBits(options, chunks)   options as for Pronounceable.make
  *   Entropy.describe(bits) -> { level, label, bitsText }
  *   Entropy.crackTimes(bits) -> the SCENARIOS, each with its time, such as 'about 3 days'
  */
@@ -65,7 +67,7 @@ const Entropy = (function () {
       sizes.forEach((s, i) => { if (subset & (1 << i)) { left -= s; sign = -sign; } });
       count += sign * BigInt(left) ** BigInt(length);
     }
-    return count > 0n ? log2Big(count) : 0;
+    return countBits(count);
   }
 
   /*
@@ -73,8 +75,23 @@ const Entropy = (function () {
    * random choice multiplies the number, because different choices always give different texts.
    */
   function passphraseBits(listSize, options) {
+    return countBits(BigInt(listSize) ** BigInt(options.count) * finishes(options));
+  }
+
+  /* log2 of a number of equally likely results. */
+  function countBits(count) {
+    return count > 0n ? log2Big(count) : 0;
+  }
+
+  /* Exact, as above: log2 of the number of results of Pronounceable.make, with its number of chunks. */
+  function pronounceableBits(options, chunks) {
+    return countBits(BigInt(options.syllables.length) ** BigInt(options.count) * finishes({ ...options, count: chunks }));
+  }
+
+  /* In how many ways Passphrase.finish can finish options.count parts. */
+  function finishes(options) {
     const { count: wordCount, cap = 'none', num = 'none', digits = 2, sym = 'none', symbols = [] } = options;
-    let total = BigInt(listSize) ** BigInt(wordCount);
+    let total = 1n;
     if (cap === 'one') total *= BigInt(wordCount); // which word
     if (num !== 'none') total *= 10n ** BigInt(digits);
     if (num === 'between') total *= BigInt(wordCount - 1); // which gap
@@ -82,7 +99,7 @@ const Entropy = (function () {
       total *= BigInt(symbols.length);
       if (sym === 'between') total *= BigInt(wordCount - 1);
     }
-    return log2Big(total);
+    return total;
   }
 
   function level(bits) {
@@ -147,7 +164,7 @@ const Entropy = (function () {
     });
   }
 
-  return { SCENARIOS, LEVELS, passwordBits, passphraseBits, level, describeTime, describe, crackTimes };
+  return { SCENARIOS, LEVELS, countBits, finishes, passwordBits, passphraseBits, pronounceableBits, level, describeTime, describe, crackTimes };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Entropy;
