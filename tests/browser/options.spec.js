@@ -93,7 +93,7 @@ test('the crack-time table: five scenarios with rate, explanation and time, and 
   await expect(times).toHaveText(['—', '—', '—', '—', '—']);
 });
 
-test('nothing is wider than a 390 px phone, in both modes', async ({ page }, testInfo) => {
+test('nothing is wider than a 390 px phone, in every mode, with site rules and with a list', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(testInfo.project.metadata.url);
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -102,6 +102,14 @@ test('nothing is wider than a 390 px phone, in both modes', async ({ page }, tes
   await page.locator('#sym').selectOption('between');
   await page.locator('#crackToggle').click(); // the table is closed on phones at first
   await expect(page.locator('#crackTable')).toBeVisible();
+  expect(await overflow()).toBe(0);
+  await page.locator('#howMany').fill('12');
+  for (const id of ['#modePin', '#modePronounceable', '#modePassword']) {
+    await page.locator(id).click();
+    expect(await overflow(), id).toBe(0);
+  }
+  await page.locator('#length').fill('64');
+  await page.locator('#rulesOn').check();
   expect(await overflow()).toBe(0);
 });
 

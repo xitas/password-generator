@@ -82,10 +82,23 @@ for (const scheme of ['light', 'dark']) {
     let result = await page.evaluate(contrastFailures);
     expect(result.failures).toEqual([]);
     expect(result.checked).toBeGreaterThan(20);
-    await page.locator('#modePassphrase').click();
-    await settled(page);
-    result = await page.evaluate(contrastFailures);
-    expect(result.failures).toEqual([]);
+    // Every mode, the site rules and a list of results.
+    const states = [
+      () => page.locator('#modePassphrase').click(),
+      () => page.locator('#modePin').click(),
+      () => page.locator('#modePronounceable').click(),
+      async () => {
+        await page.locator('#modePassword').click();
+        await page.locator('#rulesOn').check();
+        await page.locator('#howMany').fill('3');
+      }
+    ];
+    for (const show of states) {
+      await show();
+      await settled(page);
+      result = await page.evaluate(contrastFailures);
+      expect(result.failures).toEqual([]);
+    }
   });
 }
 

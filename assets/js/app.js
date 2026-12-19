@@ -34,18 +34,21 @@ const App = (function () {
     prNumDigits: $('prNumDigits'), prNumDigitsField: $('prNumDigitsField'), prSym: $('prSym'),
     pronounceableSymbols: $('pronounceableSymbols'), pronounceableNote: $('pronounceableNote'), pronounceableStrength: $('pronounceableStrength'),
     symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
+    results: $('results'), listTools: $('listTools'), copyAll: $('copyAll'), downloadTxt: $('downloadTxt'), downloadCsv: $('downloadCsv'),
+    clearList: $('clearList'), listNote: $('listNote'), howMany: $('howMany'), eachNote: $('eachNote'),
     clearClip: $('clearClip'), legend: $('legend'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
   /* The modes, in the order of their tabs. plan() is defined with each mode's options below. */
   const MODES = {
-    password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword },
-    passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase },
-    pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin },
-    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable }
+    password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword, file: 'passwords', heading: 'password' },
+    passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase, file: 'passphrases', heading: 'passphrase' },
+    pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin, file: 'pins', heading: 'PIN' },
+    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable, file: 'pronounceable-passwords', heading: 'password' }
   };
   let mode = 'password';
-  let current = '';   // the real value, never saved anywhere
+  let results = [];   // the real values, never saved anywhere
+  let asList = false; // several at once: the list instead of the box
   let hidden = false;
   let ruleSets = []; // saved site rules: { name, rules }
   let crackOpen = null; // the user's choice for the crack-time table; null: none yet
@@ -161,30 +164,56 @@ const App = (function () {
   /* ---------- Rendering ---------- */
   /* Sighted users see digits in bold and, in passwords, symbols underlined (separators in the
      other modes stay plain); screen readers get plain text. */
-  function renderOutput() {
-    el.outputShown.textContent = '';
-    el.outputText.textContent = '';
-    if (!current) return;
-    if (hidden) {
-      el.outputShown.textContent = '•'.repeat(Array.from(current).length);
-      el.outputText.textContent = 'Hidden';
-      return;
-    }
-    Array.from(current).forEach((ch) => {
+  function styled(value) {
+    const fragment = document.createDocumentFragment();
+    Array.from(value).forEach((ch) => {
       if (/[A-Za-z]/.test(ch) || (mode !== 'password' && !/[0-9]/.test(ch))) {
-        el.outputShown.appendChild(document.createTextNode(ch));
+        fragment.append(ch);
       } else {
         const span = document.createElement('span');
         span.className = /[0-9]/.test(ch) ? 'd' : 's';
         span.textContent = ch;
-        el.outputShown.appendChild(span);
+        fragment.append(span);
       }
     });
-    el.outputText.textContent = current;
+    return fragment;
+  }
+
+  /* Fills a pair of elements: one to look at, and one to read out. */
+  function show(value, shown, read) {
+    shown.replaceChildren(hidden ? '•'.repeat(Array.from(value).length) : styled(value));
+    read.textContent = hidden ? 'Hidden' : value;
+  }
+
+  function resultRow(value, i) {
+    const item = document.createElement('li');
+    item.innerHTML = '<div class="result-row"><span class="value" aria-hidden="true"></span><span class="sr-only"></span><button type="button">Copy</button></div>';
+    const [shown, read, button] = item.firstChild.children;
+    show(value, shown, read);
+    button.setAttribute('aria-label', `Copy number ${i + 1}`);
+    return item;
+  }
+
+  function renderOutput() {
+    if (results.length === 0) return; // the placeholder stays
+    if (asList) el.results.replaceChildren(...results.map(resultRow));
+    else show(results[0], el.outputShown, el.outputText);
+  }
+
+  /* The box for one result, or the list with its own buttons. */
+  function showAsList(list) {
+    asList = list;
+    el.output.hidden = list;
+    el.results.hidden = !list;
+    el.listTools.hidden = !list;
+    el.eachNote.hidden = !list;
+    el.copy.hidden = list;
+    if (!list) el.results.replaceChildren();
   }
 
   function showPlaceholder(text) {
-    current = '';
+    results = [];
+    showAsList(false);
     el.outputShown.textContent = '';
     const p = document.createElement('span');
     p.className = 'ph';
@@ -359,6 +388,7 @@ const App = (function () {
 
   function generate() {
     el.copyNote.textContent = '';
+    el.listNote.hidden = true;
     el.optsNote.hidden = true;
     el.symbolField.hidden = mode === 'password' && el.rulesOn.checked; // the rules have their own list
     const plan = MODES[mode].plan();
@@ -366,7 +396,8 @@ const App = (function () {
       showPlaceholder(plan.placeholder);
       return;
     }
-    current = plan.make();
+    results = Array.from({ length: numberIn(el.howMany) }, plan.make);
+    showAsList(results.length > 1);
     el.copy.disabled = false;
     el.generate.disabled = false;
     renderOutput();
@@ -426,6 +457,7 @@ const App = (function () {
   });
   el.lengthNum.addEventListener('change', () => {
     el.lengthNum.value = String(clampLength(el.lengthNum.value));
+    if (el.length.value === el.lengthNum.value) return; // already in use: keep the password shown
     el.length.value = el.lengthNum.value;
     generate();
     saveSettings();
@@ -436,13 +468,11 @@ const App = (function () {
   ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous',
     'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
     'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates',
-    'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
+    'howMany', 'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
-    el[k].addEventListener('change', () => {
-      if (el[k].type === 'number') el[k].value = String(numberIn(el[k]));
-      generate();
-      saveSettings();
-    });
+    // Leaving a number box shows the value in use. It must not make new results: the click that
+    // leaves it may be on a Copy or Download button.
+    if (el[k].type === 'number') el[k].addEventListener('change', () => { el[k].value = String(numberIn(el[k])); });
   });
 
   el.toggle.addEventListener('click', () => {
@@ -517,7 +547,7 @@ const App = (function () {
     navigator.clipboard.readText()
       .then((text) => {
         if (watch !== w) return;
-        if (text !== w.value) {
+        if (text.replace(/\r\n/g, '\n') !== w.value) { // Windows may change the line ends of a list
           clipMessage('The clipboard was left as it is: it no longer holds the password.');
           return;
         }
@@ -573,29 +603,102 @@ const App = (function () {
     clipMessage('');
   });
 
-  let copiedTimer = 0;
-  el.copy.addEventListener('click', () => {
-    if (!current) return;
-    const copied = current;
+  /* ---------- Copying ---------- */
+  let copied = null; // { button, timer } while a button says "Copied"
+
+  function endCopied() {
+    if (!copied) return;
+    clearTimeout(copied.timer);
+    copied.button.textContent = copied.label;
+    copied = null;
+  }
+
+  /* Copies text and says so on the button and in the note; blocked() runs when the browser refuses. */
+  function copyText(text, button, said, blocked) {
     const done = () => {
-      if (el.clearClip.checked) startWatching(copied);
-      el.copyNote.textContent = 'Copied to clipboard';
-      el.copy.textContent = 'Copied';
-      clearTimeout(copiedTimer); // a second copy gets its own full message
-      copiedTimer = setTimeout(() => { el.copy.textContent = 'Copy'; el.copyNote.textContent = ''; }, 1800);
-    };
-    const fallback = () => {
-      if (hidden) el.toggle.click();
-      const range = document.createRange();
-      range.selectNodeContents(el.outputShown);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      el.copyNote.textContent = 'Press Ctrl/Cmd + C to copy';
+      if (el.clearClip.checked) startWatching(text);
+      endCopied(); // a second copy gets its own full message
+      el.copyNote.textContent = said;
+      const label = button.textContent;
+      button.textContent = 'Copied';
+      copied = { button, label, timer: setTimeout(() => { endCopied(); el.copyNote.textContent = ''; }, 1800) };
     };
     try {
-      navigator.clipboard.writeText(current).then(done, fallback);
-    } catch (e) { fallback(); }
+      navigator.clipboard.writeText(text).then(done, blocked);
+    } catch (e) { blocked(); }
+  }
+
+  /* When copying is blocked: selects a result, so that Ctrl/Cmd + C copies it. */
+  function select(node) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    el.copyNote.textContent = 'Press Ctrl/Cmd + C to copy';
+  }
+
+  el.copy.addEventListener('click', () => {
+    if (results.length === 0) return;
+    copyText(results[0], el.copy, 'Copied to clipboard', () => {
+      if (hidden) el.toggle.click();
+      select(el.outputShown);
+    });
+  });
+
+  el.results.addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const i = Array.from(el.results.children).indexOf(button.closest('li'));
+    copyText(results[i], button, `Copied number ${i + 1}`, () => {
+      if (hidden) el.toggle.click();
+      select(el.results.children[i].querySelector('.value'));
+    });
+  });
+
+  el.copyAll.addEventListener('click', () => {
+    copyText(results.join('\n'), el.copyAll, `Copied all ${results.length}`, () => {
+      el.copyNote.textContent = 'This browser blocked copying. Download the list instead.';
+    });
+  });
+
+  /* ---------- Downloading and clearing the list ---------- */
+  function listMessage(text) {
+    el.listNote.textContent = text;
+    el.listNote.hidden = text === '';
+  }
+
+  function download(text, type, extension) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${MODES[mode].file}.${extension}`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000); // after the browser has read it
+  }
+
+  el.downloadTxt.addEventListener('click', () => {
+    download(Exporter.txt(results), 'text/plain;charset=utf-8', 'txt');
+    listMessage('');
+  });
+
+  el.downloadCsv.addEventListener('click', () => {
+    download(Exporter.csv(results, MODES[mode].heading), 'text/csv;charset=utf-8', 'csv');
+    const risky = results.filter(Exporter.isRisky).length;
+    if (risky > 0) {
+      listMessage(`${risky} of them ${risky === 1 ? 'starts' : 'start'} with = + - or @. The .csv puts a ' in front, so a spreadsheet can't run them as formulas; leave it out when you use them.`);
+    } else {
+      listMessage(mode === 'pin' ? 'Spreadsheets may drop the zeros a PIN starts with. The .txt keeps them.' : '');
+    }
+  });
+
+  el.clearList.addEventListener('click', () => {
+    endCopied();
+    showPlaceholder('Cleared. Press Generate new for more.');
+    el.generate.disabled = false;
+    el.copyNote.textContent = '';
+    listMessage('');
+    el.generate.focus(); // the Clear button is gone
   });
 
   /* ---------- Theme: System, Light or Dark ---------- */

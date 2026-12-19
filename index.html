@@ -52,6 +52,8 @@
     <section class="panel result" aria-label="Result">
       <!-- Shown with digits in bold and symbols underlined; read out as plain text, as a read-only text box. -->
       <div id="output" class="output" role="textbox" aria-readonly="true" tabindex="0" aria-label="Generated password"><span id="outputShown" aria-hidden="true"></span><span id="outputText" class="sr-only"></span></div>
+      <!-- With How many above 1, this list takes the place of the box. Nothing in it is ever saved. -->
+      <ol id="results" class="results" hidden></ol>
       <p class="legend" id="legend" aria-hidden="true">
         <span>Abc letters</span>
         <span><span class="d">123</span> digits in bold</span>
@@ -65,7 +67,16 @@
         <span id="copyNote" class="copy-note" role="status" aria-live="polite"></span>
       </div>
 
+      <div id="listTools" class="actions" role="group" aria-label="All results" hidden>
+        <button id="copyAll" type="button">Copy all</button>
+        <button id="downloadTxt" type="button">Download .txt</button>
+        <button id="downloadCsv" type="button">Download .csv</button>
+        <button id="clearList" type="button">Clear</button>
+      </div>
+      <p id="listNote" class="hint" role="status" hidden></p>
+
       <div class="clip">
+        <label class="many" for="howMany">How many <input type="number" id="howMany" min="1" max="500" value="1"></label>
         <label class="check" for="clearClip"><input type="checkbox" id="clearClip"> Clear the clipboard 30 seconds after copying</label>
         <!-- clipNote is announced; the countdown beside it only shows, so it isn't read out every second. -->
         <p class="hint clip-line"><span id="clipNote" role="status"></span> <span id="clipCountdown" class="countdown" aria-hidden="true"></span></p>
@@ -74,6 +85,7 @@
       <div class="strength">
         <!-- One segment per level, filled up to the current one; the level word says the same. -->
         <div class="meter" id="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p id="eachNote" class="hint" hidden>The strength and the times are for each result.</p>
         <p class="strength-text">
           <strong id="strengthLabel">Strong</strong>
           <span id="bits"></span>
@@ -315,11 +327,12 @@
       6. assets/js/pronounceable.js       Pronounceable    passwords made of syllables
       7. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
       8. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
-      9. assets/js/settings.js            Settings         saves and loads the options, never a password
-     10. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-     11. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+      9. assets/js/export.js              Exporter         a list of results as .txt and .csv
+     10. assets/js/settings.js            Settings         saves and loads the options, never a password
+     11. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+     12. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-     12. assets/js/app.js                 App
+     13. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
@@ -329,6 +342,7 @@
   <script src="assets/js/pronounceable.js" defer></script>
   <script src="assets/js/pin.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
+  <script src="assets/js/export.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
   <script src="assets/js/wordlists/eff-long.js" defer></script>
   <script src="assets/js/wordlists/eff-short.js" defer></script>
