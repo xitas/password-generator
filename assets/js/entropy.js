@@ -156,6 +156,15 @@ const Entropy = (function () {
     return count(n, UNITS[i].one, UNITS[i].many);
   }
 
+  /* A number of guesses in words: "about 840 guesses", "about 12 million guesses", "about 10²³ guesses". */
+  function describeGuesses(guesses) {
+    const exponent = Math.round(Math.log10(guesses));
+    if (exponent >= 15) return `about 10${String(exponent).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])} guesses`;
+    const rounded = Number(Math.max(1, guesses).toPrecision(2));
+    const [size, name] = [[1e12, ' trillion'], [1e9, ' billion'], [1e6, ' million'], [1, '']].find(([s]) => rounded >= s);
+    return `about ${(rounded / size).toLocaleString('en-US')}${name} ${rounded === 1 ? 'guess' : 'guesses'}`;
+  }
+
   /* Everything the strength meter shows for a number of bits. */
   function describe(bits) {
     // The level comes from the same rounded number that is shown, so they always agree:
@@ -178,7 +187,7 @@ const Entropy = (function () {
   }
 
   return { SCENARIOS, LEVELS, countBits, finishes,
-    passwordCount, passwordBits, passphraseCount, passphraseBits, pronounceableCount, pronounceableBits, level, describeTime, describe, crackTimes };
+    passwordCount, passwordBits, passphraseCount, passphraseBits, pronounceableCount, pronounceableBits, level, describeTime, describeGuesses, describe, crackTimes };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Entropy;

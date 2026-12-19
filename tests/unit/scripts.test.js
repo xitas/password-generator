@@ -17,6 +17,7 @@ const ORDER = [
   ['assets/js/pronounceable.js', 'Pronounceable'],
   ['assets/js/pin.js', 'Pin'],
   ['assets/js/batch.js', 'Batch'],
+  ['assets/js/check.js', 'Checker'],
   ['assets/js/entropy.js', 'Entropy'],
   ['assets/js/export.js', 'Exporter'],
   ['assets/js/settings.js', 'Settings'],
