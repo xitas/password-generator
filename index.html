@@ -75,8 +75,13 @@
           <strong id="strengthLabel">Strong</strong>
           <span id="bits"></span>
         </p>
-        <!-- app.js adds a row for each of Entropy.SCENARIOS. -->
-        <table class="crack">
+        <!-- One line is always shown; the button opens the full table. app.js opens it on wide
+             windows unless the user chose, and adds a row for each of Entropy.SCENARIOS. -->
+        <div class="crack-summary">
+          <p class="hint">Time to crack: <strong id="crackTime"></strong> (slow hashing)</p>
+          <button id="crackToggle" type="button" aria-expanded="false" aria-controls="crackTable">Show all attack types</button>
+        </div>
+        <table id="crackTable" class="crack" hidden>
           <caption>Average time to crack: when half of all possibilities have been tried</caption>
           <thead>
             <tr><th scope="col">Attack</th><th scope="col">Guesses</th><th scope="col">Time</th></tr>

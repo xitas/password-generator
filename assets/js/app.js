@@ -20,6 +20,7 @@ const App = (function () {
     modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
     output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
     strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crackRows: $('crackRows'),
+    crackTime: $('crackTime'), crackToggle: $('crackToggle'), crackTable: $('crackTable'),
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
@@ -31,11 +32,13 @@ const App = (function () {
   let mode = 'password';
   let current = '';   // the real value, never saved anywhere
   let hidden = false;
+  let crackOpen = null; // the user's choice for the crack-time table; null: none yet
 
   /* ---------- Settings (saved without the password itself) ---------- */
   function saveSettings() {
     const data = { mode };
     Settings.FIELDS.forEach((k) => { data[k] = el[k].type === 'checkbox' ? el[k].checked : el[k].value; });
+    data.crackOpen = crackOpen;
     Settings.save(data);
   }
 
@@ -48,6 +51,7 @@ const App = (function () {
       else el[k].value = data[k];
     });
     if (data.mode === 'passphrase') mode = 'passphrase';
+    crackOpen = data.crackOpen;
     el.lengthNum.value = el.length.value;
   }
 
@@ -103,8 +107,26 @@ const App = (function () {
     el.strengthLabel.textContent = strength.label;
     el.bits.textContent = strength.bitsText;
     el.meterSegments.forEach((seg, i) => seg.classList.toggle('on', i <= strength.level));
-    Entropy.crackTimes(bits).forEach(({ time }, i) => { crackCells[i].textContent = time; });
+    Entropy.crackTimes(bits).forEach(({ id, time }, i) => {
+      crackCells[i].textContent = time;
+      if (id === 'slow-hash') el.crackTime.textContent = time;
+    });
   }
+
+  /* The full table: open on wide windows and closed on narrow ones, until the user chooses. */
+  const wideWindow = window.matchMedia('(min-width: 600px)');
+  function showCrackTable() {
+    const open = crackOpen === null ? wideWindow.matches : crackOpen;
+    el.crackTable.hidden = !open;
+    el.crackToggle.setAttribute('aria-expanded', String(open));
+    el.crackToggle.textContent = open ? 'Hide attack types' : 'Show all attack types';
+  }
+  wideWindow.addEventListener('change', showCrackTable);
+  el.crackToggle.addEventListener('click', () => {
+    crackOpen = el.crackTable.hidden;
+    showCrackTable();
+    saveSettings();
+  });
 
   /* ---------- Rendering ---------- */
   /* Sighted users see digits in bold and, in passwords, symbols underlined (a passphrase's
@@ -145,7 +167,7 @@ const App = (function () {
     el.strengthLabel.textContent = '—';
     el.bits.textContent = '';
     el.meterSegments.forEach((seg) => seg.classList.remove('on'));
-    crackCells.forEach((cell) => { cell.textContent = '—'; });
+    [el.crackTime, ...crackCells].forEach((node) => { node.textContent = '—'; });
   }
 
   function generate() {
@@ -429,6 +451,7 @@ const App = (function () {
   /* ---------- Start ---------- */
   applyTheme();
   loadSettings();
+  showCrackTable();
   setMode(mode);
 
   return Object.freeze({ generate, setMode });
