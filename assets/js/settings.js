@@ -41,6 +41,7 @@ const Settings = (function () {
     symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none', clearClip: false,
     crackOpen: null // the crack-time table: true or false once the user chose, until then by width
   });
+  const MODES = ['password', 'passphrase'];
   const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
   const CAPS = ['none', 'first', 'one'];
@@ -63,7 +64,7 @@ const Settings = (function () {
   function check(data) {
     if (data === null || typeof data !== 'object' || Array.isArray(data)) return null;
     const valid = {
-      mode: ['password', 'passphrase'].includes(data.mode) ? data.mode : null,
+      mode: MODES.includes(data.mode) ? data.mode : null,
       length: wholeNumber(data.length, 8, 64),
       list: WORD_LISTS.includes(data.list) ? data.list : null,
       words: wholeNumber(data.words, 3, 10),

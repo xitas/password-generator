@@ -41,9 +41,10 @@
       </div>
     </header>
 
-    <div class="seg" role="group" aria-label="What to generate">
-      <button id="modePassword" type="button" aria-pressed="true">Password</button>
-      <button id="modePassphrase" type="button" aria-pressed="false">Passphrase</button>
+    <!-- Tabs: arrows, Home and End move and choose; Tab goes on to the result and the options. -->
+    <div class="seg" role="tablist" aria-label="What to generate">
+      <button id="modePassword" type="button" role="tab" aria-selected="true" aria-controls="passwordOpts">Password</button>
+      <button id="modePassphrase" type="button" role="tab" aria-selected="false" aria-controls="passphraseOpts" tabindex="-1">Passphrase</button>
     </div>
 
     <section class="panel result" aria-label="Result">
@@ -93,7 +94,7 @@
     </section>
 
     <section class="panel opts" aria-label="Options">
-      <div id="passwordOpts" class="group">
+      <div id="passwordOpts" class="group" role="tabpanel" aria-labelledby="modePassword">
         <label class="col" for="length">
           <span class="row">Length <output id="lengthOut" for="length">20</output></span>
           <span class="len">
@@ -120,7 +121,7 @@
         <p id="optsNote" class="hint err" role="alert" hidden></p>
       </div>
 
-      <div id="passphraseOpts" class="group" hidden>
+      <div id="passphraseOpts" class="group" role="tabpanel" aria-labelledby="modePassphrase" hidden>
         <label class="col" for="words">
           <span class="row">Words <output id="wordsOut" for="words">6</output></span>
           <input type="range" id="words" min="3" max="10" value="6">

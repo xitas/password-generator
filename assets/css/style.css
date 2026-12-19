@@ -106,9 +106,9 @@ button:focus-visible, select:focus-visible, input:focus-visible, .output:focus-v
 .btn { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
 .btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
 
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 8px; }
-.seg button { border: 0; background: transparent; height: 34px; }
-.seg button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 8px; }
+.seg button { flex: 1 1 auto; padding: 0 8px; border: 0; background: transparent; height: 34px; }
+.seg button[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-fg); }
 
 /* Result */
 .result { display: flex; flex-direction: column; gap: 14px; }

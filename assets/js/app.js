@@ -17,11 +17,9 @@ const App = (function () {
   /* ---------- Elements ---------- */
   const $ = (id) => document.getElementById(id);
   const el = {
-    modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
     output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
     strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crackRows: $('crackRows'),
     crackTime: $('crackTime'), crackToggle: $('crackToggle'), crackTable: $('crackTable'),
-    passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
@@ -29,6 +27,11 @@ const App = (function () {
     clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
+  /* The modes, in the order of their tabs. plan() is defined with each mode's options below. */
+  const MODES = {
+    password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword },
+    passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase }
+  };
   let mode = 'password';
   let current = '';   // the real value, never saved anywhere
   let hidden = false;
@@ -50,7 +53,7 @@ const App = (function () {
       if (el[k].type === 'checkbox') el[k].checked = !!data[k];
       else el[k].value = data[k];
     });
-    if (data.mode === 'passphrase') mode = 'passphrase';
+    mode = data.mode;
     crackOpen = data.crackOpen;
     el.lengthNum.value = el.length.value;
   }
@@ -129,8 +132,8 @@ const App = (function () {
   });
 
   /* ---------- Rendering ---------- */
-  /* Sighted users see digits in bold and, in passwords, symbols underlined (a passphrase's
-     separators stay plain); screen readers get plain text. */
+  /* Sighted users see digits in bold and, in passwords, symbols underlined (separators in the
+     other modes stay plain); screen readers get plain text. */
   function renderOutput() {
     el.outputShown.textContent = '';
     el.outputText.textContent = '';
@@ -141,7 +144,7 @@ const App = (function () {
       return;
     }
     Array.from(current).forEach((ch) => {
-      if (/[A-Za-z]/.test(ch) || (mode === 'passphrase' && !/[0-9]/.test(ch))) {
+      if (/[A-Za-z]/.test(ch) || (mode !== 'password' && !/[0-9]/.test(ch))) {
         el.outputShown.appendChild(document.createTextNode(ch));
       } else {
         const span = document.createElement('span');
@@ -170,68 +173,91 @@ const App = (function () {
     [el.crackTime, ...crackCells].forEach((node) => { node.textContent = '—'; });
   }
 
+  /*
+   * What each mode makes with its options: { make, bits }, where make() gives one result and bits
+   * is its exact strength, or { placeholder } when nothing can be made. Also updates the mode's notes.
+   */
+  function planPassword() {
+    el.lengthOut.textContent = el.length.value;
+    const { pools, repeated, onlyLookalikes } = analyzePools();
+    el.symbolsNote.hidden = repeated.length === 0;
+    el.symbolsNote.textContent = repeated.length === 0 ? '' :
+      `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
+
+    if (el.symbols.checked && symbolPool().length === 0) {
+      showProblem('Enter at least one symbol, or turn Symbols off.');
+    } else if (onlyLookalikes) {
+      showProblem('All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.');
+    }
+    if (pools.length === 0) return { placeholder: 'Choose at least one character type.' };
+    const length = Number(el.length.value);
+    return { make: () => Password.make(length, pools, rng), bits: Entropy.passwordBits(length, pools) };
+  }
+
+  function planPassphrase() {
+    el.wordsOut.textContent = el.words.value;
+    el.numDigitsField.hidden = el.num.value === 'none';
+    el.passphraseSymbols.hidden = el.sym.value === 'none';
+    el.passphraseNote.textContent = passphraseSymbolNote();
+    el.passphraseNote.hidden = el.passphraseNote.textContent === '';
+    const { words, enough } = LISTS[el.list.value];
+    el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
+    const options = passphraseOptions();
+    return { make: () => Passphrase.make(words, options, rng), bits: Entropy.passphraseBits(words.length, options) };
+  }
+
+  function showProblem(text) {
+    el.optsNote.textContent = text;
+    el.optsNote.hidden = false;
+  }
+
   function generate() {
     el.copyNote.textContent = '';
     el.optsNote.hidden = true;
-    let bits;
-
-    if (mode === 'password') {
-      el.lengthOut.textContent = el.length.value;
-      const { pools, repeated, onlyLookalikes } = analyzePools();
-      el.symbolsNote.hidden = repeated.length === 0;
-      el.symbolsNote.textContent = repeated.length === 0 ? '' :
-        `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
-
-      if (el.symbols.checked && symbolPool().length === 0) {
-        el.optsNote.textContent = 'Enter at least one symbol, or turn Symbols off.';
-        el.optsNote.hidden = false;
-      } else if (onlyLookalikes) {
-        el.optsNote.textContent = 'All your symbols look like letters or digits and are left out, so there are no symbols. Add others, or allow look-alikes.';
-        el.optsNote.hidden = false;
-      }
-      if (pools.length === 0) {
-        showPlaceholder('Choose at least one character type.');
-        return;
-      }
-      current = Password.make(Number(el.length.value), pools, rng);
-      bits = Entropy.passwordBits(Number(el.length.value), pools);
-    } else {
-      el.wordsOut.textContent = el.words.value;
-      el.numDigitsField.hidden = el.num.value === 'none';
-      el.passphraseSymbols.hidden = el.sym.value === 'none';
-      el.passphraseNote.textContent = passphraseSymbolNote();
-      el.passphraseNote.hidden = el.passphraseNote.textContent === '';
-      const { words, enough } = LISTS[el.list.value];
-      el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
-      const options = passphraseOptions();
-      current = Passphrase.make(words, options, rng);
-      bits = Entropy.passphraseBits(words.length, options);
+    const plan = MODES[mode].plan();
+    if (plan.placeholder) {
+      showPlaceholder(plan.placeholder);
+      return;
     }
-
+    current = plan.make();
     el.copy.disabled = false;
     el.generate.disabled = false;
     renderOutput();
-    renderStrength(bits);
+    renderStrength(plan.bits);
   }
 
   function setMode(next) {
     mode = next;
-    el.modePassword.setAttribute('aria-pressed', String(next === 'password'));
-    el.modePassphrase.setAttribute('aria-pressed', String(next === 'passphrase'));
-    el.passwordOpts.hidden = next !== 'password';
-    el.passphraseOpts.hidden = next !== 'passphrase';
+    Object.entries(MODES).forEach(([name, { tab, options }]) => {
+      tab.setAttribute('aria-selected', String(name === next));
+      tab.tabIndex = name === next ? 0 : -1;
+      options.hidden = name !== next;
+    });
     el.legendSymbols.hidden = next !== 'password';
-    // One symbol list for both modes: the field sits with the options in use.
-    if (next === 'passphrase') el.passphraseSymbols.append(el.symbolField);
-    else el.symbolsNote.before(el.symbolField);
-    el.output.setAttribute('aria-label', next === 'password' ? 'Generated password' : 'Generated passphrase');
+    placeSymbolField();
+    el.output.setAttribute('aria-label', MODES[next].label);
     generate();
     saveSettings();
   }
 
+  /* One symbol list for every mode: the field sits with the options in use. */
+  function placeSymbolField() {
+    if (mode === 'passphrase') el.passphraseSymbols.append(el.symbolField);
+    else el.symbolsNote.before(el.symbolField);
+  }
+
   /* ---------- Events ---------- */
-  el.modePassword.addEventListener('click', () => setMode('password'));
-  el.modePassphrase.addEventListener('click', () => setMode('passphrase'));
+  Object.entries(MODES).forEach(([name, { tab }], i, all) => {
+    tab.addEventListener('click', () => setMode(name));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: all.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const [next, { tab: nextTab }] = all[(to + all.length) % all.length];
+      nextTab.focus();
+      setMode(next);
+    });
+  });
   el.generate.addEventListener('click', generate);
 
   const clampLength = (v) => Math.min(64, Math.max(8, Math.round(Number(v)) || 8));

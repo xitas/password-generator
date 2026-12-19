@@ -17,7 +17,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   }, JSON.stringify(OLD_SAVED));
   await page.goto(testInfo.project.metadata.url);
 
-  await expect(page.locator('#modePassphrase')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#modePassphrase')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#passphraseOpts')).toBeVisible();
   await expect(page.locator('#words')).toHaveValue('7');
   await expect(page.locator('#wordsOut')).toHaveText('7');
@@ -94,7 +94,7 @@ test('the defaults in Settings match the page as it is written', async ({ page }
   await page.goto(testInfo.project.metadata.url);
   const page_ = await page.evaluate(() => {
     const v = (id) => document.getElementById(id);
-    const out = { mode: v('modePassword').getAttribute('aria-pressed') === 'true' ? 'password' : 'passphrase' };
+    const out = { mode: document.querySelector('[role="tab"][aria-selected="true"]').id.slice(4).toLowerCase() };
     for (const k of Settings.FIELDS) out[k] = v(k).type === 'checkbox' ? v(k).defaultChecked : (v(k).tagName === 'SELECT' ? ([...v(k).options].find((o) => o.defaultSelected) || v(k).options[0]).value : v(k).defaultValue);
     out.crackOpen = null; // not on the page: it follows the width until the user chooses
     return { page: out, defaults: { ...Settings.DEFAULTS }, maxlength: v('symbolChars').maxLength, max: Settings.MAX_SYMBOL_CHARS };

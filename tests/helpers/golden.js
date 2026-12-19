@@ -97,7 +97,7 @@ function runCombosInPage(list) {
 
   const results = [];
   for (const c of list) {
-    $(c.mode === 'password' ? 'modePassword' : 'modePassphrase').click();
+    $('mode' + c.mode[0].toUpperCase() + c.mode.slice(1)).click();
     if (c.mode === 'password') {
       ['upper', 'lower', 'digits', 'symbols', 'ambiguous'].forEach((k) => setCheck(k, c[k]));
       setValue('symbolChars', c.symbolChars);
@@ -128,7 +128,7 @@ function readExtrasInPage() {
     label: $('strengthLabel').textContent,
     bits: $('bits').textContent,
     crack: $('crackRows').textContent,
-    modePassword: $('modePassword').getAttribute('aria-pressed'),
+    modePassword: $('modePassword').getAttribute('aria-selected'),
     passwordOptsHidden: $('passwordOpts').hidden,
     passphraseOptsHidden: $('passphraseOpts').hidden
   };
