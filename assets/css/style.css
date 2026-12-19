@@ -233,7 +233,26 @@ input::placeholder { color: var(--muted); opacity: 1; font-family: var(--font-ui
 .qr { display: block; width: min(100%, 320px); align-self: center; background: var(--qr-light); border-radius: 4px; }
 .qr path { fill: var(--qr-dark); }
 
-.foot { color: var(--muted); font-size: 12px; }
+.keys { margin: 0; }
+.keys div { display: flex; align-items: baseline; gap: 12px; padding: 6px 0; }
+.keys div + div { border-top: 1px solid var(--line); }
+.keys dt { flex: none; width: 112px; }
+.keys dd { margin: 0; }
+kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px solid var(--field-line); border-radius: 4px; background: var(--bg); font-family: var(--font-code); font-size: 12px; text-align: center; }
+
+/* Tooltip with the shortcut. The empty alternative text keeps it out of the button's name. */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip); content: attr(data-tip) / ""; position: absolute; top: calc(100% + 6px); left: 0; z-index: 1;
+  padding: 4px 8px; border-radius: 4px; background: var(--btn-bg); color: var(--btn-fg);
+  font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; pointer-events: none; display: none;
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after { display: block; }
+/* A touch leaves :hover behind, and has no keys. */
+@media (hover: none) { [data-tip]:hover:not(:focus-visible)::after { display: none; } }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; color: var(--muted); font-size: 12px; }
+.foot p { margin: 0; }
 
 @media (max-width: 480px) {
   .seg { gap: 2px; padding: 3px; }

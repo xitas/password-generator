@@ -339,9 +339,25 @@
     </section>
 
     <footer class="foot">
-      Tip: use a different password for every account and keep them in a password manager.
+      <p>Tip: use a different password for every account and keep them in a password manager.</p>
+      <button id="helpOpen" type="button" aria-haspopup="dialog">Keyboard shortcuts</button>
     </footer>
   </main>
+
+  <dialog id="helpDialog" class="dialog" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Keyboard shortcuts</h2>
+    <!-- The same keys as SHORTCUTS in app.js. -->
+    <dl class="keys">
+      <div><dt><kbd>G</kbd> or <kbd>Space</kbd></dt><dd>New result</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Copy, or copy all in a list</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Hide or show</dd></div>
+      <div><dt><kbd>Q</kbd></dt><dd>QR code; in a list, for the result you are on</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+    </dl>
+    <p class="hint">They work when you aren't in a text field, number box or drop-down. Space keeps its usual job on buttons, checkboxes and sliders.</p>
+    <label class="check" for="shortcuts"><input type="checkbox" id="shortcuts" checked> Use these shortcuts</label>
+    <button type="button" data-close autofocus>Close</button>
+  </dialog>
 
   <!-- The code is made when the dialog opens and removed when it closes. -->
   <dialog id="qrDialog" class="dialog" aria-labelledby="qrTitle" aria-describedby="qrWarning">

@@ -27,6 +27,7 @@ const App = (function () {
     checkBox: $('checkBox'), checkInput: $('checkInput'), checkShow: $('checkShow'), checkStatus: $('checkStatus'), checkPieces: $('checkPieces'), checkAdvice: $('checkAdvice'),
     makeActions: $('makeActions'), makeOptions: $('makeOptions'), crackCaption: $('crackCaption'),
     qr: $('qr'), qrDialog: $('qrDialog'), qrTitle: $('qrTitle'), qrCode: $('qrCode'), qrCountdown: $('qrCountdown'),
+    helpOpen: $('helpOpen'), helpDialog: $('helpDialog'), shortcuts: $('shortcuts'),
     lengthField: $('lengthField'), rulesOn: $('rulesOn'), rulesPanel: $('rulesPanel'), ruleMin: $('ruleMin'), ruleMax: $('ruleMax'),
     ruleSymbols: $('ruleSymbols'), ruleStart: $('ruleStart'), ruleTwice: $('ruleTwice'), ruleUnique: $('ruleUnique'),
     ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
@@ -931,9 +932,65 @@ const App = (function () {
   showTheme();
   darkQuery.addEventListener('change', applyTheme); // follow the system while on System
 
+  /* ---------- Keyboard shortcuts ----------
+     Each presses a button of the page, so it does just what the button does, and nothing while the
+     button is hidden or disabled. index.html lists the same keys in the dialog. */
+  const SHORTCUTS = [
+    { keys: ['g', ' '], button: () => el.generate },
+    { keys: ['c'], button: () => (asList ? el.copyAll : el.copy) },
+    { keys: ['h'], button: () => (mode === 'check' ? el.checkShow : el.toggle) },
+    { keys: ['q'], button: () => (asList ? focusedRowQr() : el.qr) },
+    { keys: ['?'], button: () => el.helpOpen }
+  ];
+  const TIPS = [
+    [el.generate, 'New result', 'G', 'Space'], [el.copy, 'Copy', 'C'], [el.copyAll, 'Copy all', 'C'], [el.qr, 'Show as QR code', 'Q'],
+    [el.toggle, 'Hide or show', 'H'], [el.checkShow, 'Hide or show', 'H'], [el.helpOpen, 'Show this list', '?']
+  ];
+
+  /* In a list the key is for the row with the focus; without one, it says what to do. */
+  function focusedRowQr() {
+    const row = document.activeElement.closest('#results li');
+    if (!row) el.copyNote.textContent = 'Each result in the list has its own QR button.';
+    return row && row.querySelector('[data-qr]');
+  }
+
+  /* Where keys belong to what has the focus: typing, choosing from a list, and the result box,
+     which screen readers treat as a text field. Space also belongs to anything it can press. */
+  const TEXT_FIELDS = 'input:not([type="checkbox"], [type="range"]), select, textarea, [role="textbox"], [contenteditable]';
+  const USES_SPACE = 'button, input, a[href], summary, [tabindex]';
+
+  document.addEventListener('keydown', (e) => {
+    if (!el.shortcuts.checked || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.shiftKey && e.key !== '?') return;
+    const key = e.key.toLowerCase();
+    const shortcut = SHORTCUTS.find(({ keys }) => keys.includes(key));
+    if (!shortcut || document.querySelector('dialog[open]')) return;
+    if (e.target.closest(TEXT_FIELDS) || (key === ' ' && e.target.closest(USES_SPACE))) return;
+    const button = shortcut.button();
+    if (!button || button.disabled || !button.checkVisibility()) return;
+    e.preventDefault(); // Space would also scroll, and Firefox may search the page
+    if (!e.repeat) button.click();
+  });
+
+  /* Tooltips and aria-keyshortcuts, only while the shortcuts are on. */
+  function showShortcuts() {
+    for (const [button, what, ...keys] of TIPS) {
+      if (el.shortcuts.checked) {
+        button.dataset.tip = `${what} (${keys.join(' or ')})`;
+        button.setAttribute('aria-keyshortcuts', keys.join(' '));
+      } else {
+        delete button.dataset.tip;
+        button.removeAttribute('aria-keyshortcuts');
+      }
+    }
+  }
+  el.shortcuts.addEventListener('change', () => { showShortcuts(); saveSettings(); });
+  el.helpOpen.addEventListener('click', () => el.helpDialog.showModal());
+
   /* ---------- Start ---------- */
   applyTheme();
   loadSettings();
+  showShortcuts();
   showCrackTable();
   setMode(mode);
 
