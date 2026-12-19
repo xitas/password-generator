@@ -13,7 +13,7 @@ const Passphrase = require('../../assets/js/passphrase.js');
 const words = require('../../assets/js/wordlists/eff-long.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { chiSquareCritical, chiSquareTail } = require('../helpers/stats.js');
-const { checkInt, checkPositions, checkWholePasswords, checkWords, countValid, cellProbabilities } = require('../helpers/checks.js');
+const { checkInt, checkBig, checkPositions, checkWholePasswords, checkWords, countValid, cellProbabilities } = require('../helpers/checks.js');
 
 const rng = (seed) => Random.create(makeSequence(seed));
 
@@ -27,6 +27,11 @@ test('the limits are exact chi-square critical values for p = 1e-6', () => {
 test('int is uniform (quick sample)', () => {
   const r = rng(2024);
   for (const max of [2, 3, 7, 62, 2 ** 31 + 1]) checkInt(r, max, 50000);
+});
+
+test('big is uniform (quick sample)', () => {
+  const r = rng(2025);
+  for (const max of [3n, 10n, 75n ** 20n]) checkBig(r, max, 50000);
 });
 
 test('the expected chances per position match a count of every valid password', () => {

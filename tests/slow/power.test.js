@@ -12,7 +12,7 @@ const Passphrase = require('../../assets/js/passphrase.js');
 const LONG = require('../../assets/js/wordlists/eff-long.js');
 const SHORT = require('../../assets/js/wordlists/eff-short.js');
 const { makeSequence } = require('../helpers/sequence.js');
-const { checkInt, checkPositions, checkWholePasswords, checkWords, eachOf } = require('../helpers/checks.js');
+const { checkInt, checkBig, checkPositions, checkWholePasswords, checkWords, eachOf } = require('../helpers/checks.js');
 
 const TIMEOUT = { timeout: 120000 };
 const fails = (fn) => assert.throws(fn, /over the limit/);
@@ -85,4 +85,10 @@ test('passphrases: a careless choice of gap is caught', TIMEOUT, () => {
   const careless = { int: (max) => (max === 3 ? Math.min(rng.int(4), 2) : rng.int(max)) };
   const gap = () => String(Passphrase.make(['a'], { count: 4, sep: ' ', num: 'between', digits: 1 }, careless).split(' ').findIndex((p) => p !== 'a'));
   fails(() => checkWords(gap, ['1', '2', '3'], 3000000));
+});
+
+test('big: modulo instead of drawing again is caught', TIMEOUT, () => {
+  const rng = Random.create(makeSequence(9));
+  const careless = { big: (max) => rng.big(2n ** 64n) % max };
+  fails(() => checkBig(careless, 3n * 2n ** 62n, 1000000));
 });
