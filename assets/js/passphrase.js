@@ -30,6 +30,8 @@ const Passphrase = (function () {
       parts[i] = parts[i].toUpperCase();
     }
 
+    if (num === 'none' && sym === 'none') return parts.join(sep);
+
     // What follows each word: the last word for 'end', any other word for 'between'.
     const after = parts.map(() => []);
     const place = (where) => after[where === 'between' ? rng.int(count - 1) : count - 1];

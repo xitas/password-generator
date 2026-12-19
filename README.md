@@ -58,7 +58,7 @@ The page itself needs no installation. The tests need [Node.js](https://nodejs.o
 npm ci
 npx playwright install chromium firefox
 npm test                # unit tests, a few seconds
-npm run test:slow       # statistical checks with millions of samples, under a minute
+npm run test:slow       # statistical checks with millions of samples, about a minute
 npm run test:browser    # Chromium and Firefox, from file:// and over HTTP
 npm run test:chromium   # Chromium only
 ```
