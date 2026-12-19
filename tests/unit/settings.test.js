@@ -58,15 +58,16 @@ test('round trip of every field, both modes', () => {
   }
 });
 
-test('every value the original version saved loads unchanged', () => {
-  // golden.json holds what the original single-file app wrote to localStorage for 200 settings.
-  const golden = require('../fixtures/golden.json');
-  const saved = new Set(golden.combos.map((c) => c.expected.saved));
-  assert.ok(saved.size > 100);
-  for (const value of saved) {
-    const data = Settings.load(() => memoryStorage({ 'password-generator': value }));
-    assert.deepEqual(data, { ...JSON.parse(value), clearClip: false }); // the option they didn't have is off
-    assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS]);
+test('every value earlier versions saved still loads', () => {
+  // What the original single-file app and step 2 really wrote to localStorage, kept as they were.
+  const old = require('../fixtures/old-settings.json');
+  for (const [key, values] of [[Settings.OLD_KEY, old.original], [Settings.KEY, old.step2]]) {
+    assert.ok(values.length > 100);
+    for (const value of values) {
+      const data = Settings.load(() => memoryStorage({ [key]: value }));
+      assert.deepEqual(data, { clearClip: false, ...JSON.parse(value) }); // an option they didn't have is off
+      assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS]);
+    }
   }
 });
 
