@@ -258,6 +258,6 @@ test('a faster attacker never takes longer, at any strength the page can show', 
 
 test('guesses in words: two digits, then million, billion and trillion, then a power of ten', () => {
   const cases = [[1, 'about 1 guess'], [2, 'about 2 guesses'], [844, 'about 840 guesses'], [12345, 'about 12,000 guesses'], [999999, 'about 1 million guesses'],
-    [12.4e6, 'about 12 million guesses'], [3.5e9, 'about 3.5 billion guesses'], [7e12, 'about 7 trillion guesses'], [1e15, 'about 10¹⁵ guesses'], [4e23, 'about 10²⁴ guesses']];
+    [12.4e6, 'about 12 million guesses'], [3.5e9, 'about 3.5 billion guesses'], [7e12, 'about 7 trillion guesses'], [1e15, 'about 10^15 guesses'], [4e23, 'about 10^24 guesses']];
   for (const [n, text] of cases) assert.equal(Entropy.describeGuesses(n), text);
 });

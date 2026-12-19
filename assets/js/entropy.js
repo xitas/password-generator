@@ -156,10 +156,10 @@ const Entropy = (function () {
     return count(n, UNITS[i].one, UNITS[i].many);
   }
 
-  /* A number of guesses in words: "about 840 guesses", "about 12 million guesses", "about 10²³ guesses". */
+  /* A number of guesses in words: "about 840 guesses", "about 12 million guesses", "about 10^23 guesses". */
   function describeGuesses(guesses) {
     const exponent = Math.round(Math.log10(guesses));
-    if (exponent >= 15) return `about 10${String(exponent).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])} guesses`;
+    if (exponent >= 15) return `about 10^${exponent} guesses`; // small raised digits can't be read at this size
     const rounded = Number(Math.max(1, guesses).toPrecision(2));
     const [size, name] = [[1e12, ' trillion'], [1e9, ' billion'], [1e6, ' million'], [1, '']].find(([s]) => rounded >= s);
     return `about ${(rounded / size).toLocaleString('en-US')}${name} ${rounded === 1 ? 'guess' : 'guesses'}`;
