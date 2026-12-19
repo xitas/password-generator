@@ -9057,16 +9057,16 @@
     "seed": 241
    },
    "expected": {
-    "text": "092657",
-    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">2</span><span class=\"d\">6</span><span class=\"d\">5</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">092657</span>",
+    "text": "396097",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">3</span><span class=\"d\">9</span><span class=\"d\">6</span><span class=\"d\">0</span><span class=\"d\">9</span><span class=\"d\">7</span></span><span id=\"outputText\" class=\"sr-only\">396097</span>",
     "outputLabel": "Generated PIN",
     "level": "0",
     "label": "Very weak",
     "bits": "20 bits of entropy",
     "crack": [
-     "about 208 days",
-     "about 14 hours",
-     "about 50 seconds",
+     "about 191 days",
+     "about 13 hours",
+     "about 46 seconds",
      "less than a second",
      "less than a second"
     ],
@@ -11230,6 +11230,39 @@
     "lengthOut": "20",
     "wordsOut": "6",
     "saved": "{\"mode\":\"password\",\"length\":\"20\",\"upper\":true,\"lower\":true,\"digits\":true,\"symbols\":true,\"symbolChars\":\"!@#$%^&*-_+=?\",\"ambiguous\":false,\"rulesOn\":true,\"ruleMin\":\"12\",\"ruleMax\":\"8\",\"ruleSymbols\":\"!#$a\",\"ruleStart\":false,\"ruleTwice\":false,\"ruleUnique\":false,\"ruleUpper\":\"0\",\"ruleDigits\":\"0\",\"ruleSymbolsLeast\":\"0\",\"list\":\"long\",\"words\":\"6\",\"sep\":\"-\",\"cap\":\"first\",\"num\":\"end\",\"numDigits\":\"2\",\"sym\":\"end\",\"pinLength\":\"12\",\"pinAvoid\":true,\"pinDates\":true,\"syllables\":\"15\",\"shape\":\"simple\",\"prSep\":\"_\",\"prCap\":\"one\",\"prNum\":\"between\",\"prNumDigits\":\"4\",\"prSym\":\"end\",\"howMany\":\"1\",\"clearClip\":false,\"crackOpen\":null,\"ruleSets\":[]}"
+   }
+  },
+  {
+   "input": {
+    "mode": "pin",
+    "pinLength": 8,
+    "pinAvoid": true,
+    "pinDates": true,
+    "seed": 297
+   },
+   "expected": {
+    "text": "99131868",
+    "outputHTML": "<span id=\"outputShown\" aria-hidden=\"true\"><span class=\"d\">9</span><span class=\"d\">9</span><span class=\"d\">1</span><span class=\"d\">3</span><span class=\"d\">1</span><span class=\"d\">8</span><span class=\"d\">6</span><span class=\"d\">8</span></span><span id=\"outputText\" class=\"sr-only\">99131868</span>",
+    "outputLabel": "Generated PIN",
+    "level": "0",
+    "label": "Very weak",
+    "bits": "27 bits of entropy",
+    "crack": [
+     "about 57 years",
+     "about 58 days",
+     "about 1 hour",
+     "less than a second",
+     "less than a second"
+    ],
+    "segments": 1,
+    "note": null,
+    "symbolsNote": "a is skipped: the ticked types say which letters and digits are allowed.",
+    "passphraseNote": "There is no symbol to add: enter at least one that isn't a letter or digit.",
+    "copyDisabled": false,
+    "generateDisabled": false,
+    "lengthOut": "20",
+    "wordsOut": "6",
+    "saved": "{\"mode\":\"pin\",\"length\":\"20\",\"upper\":true,\"lower\":true,\"digits\":true,\"symbols\":true,\"symbolChars\":\"!@#$%^&*-_+=?\",\"ambiguous\":false,\"rulesOn\":true,\"ruleMin\":\"12\",\"ruleMax\":\"8\",\"ruleSymbols\":\"!#$a\",\"ruleStart\":false,\"ruleTwice\":false,\"ruleUnique\":false,\"ruleUpper\":\"0\",\"ruleDigits\":\"0\",\"ruleSymbolsLeast\":\"0\",\"list\":\"long\",\"words\":\"6\",\"sep\":\"-\",\"cap\":\"first\",\"num\":\"end\",\"numDigits\":\"2\",\"sym\":\"end\",\"pinLength\":\"8\",\"pinAvoid\":true,\"pinDates\":true,\"syllables\":\"15\",\"shape\":\"simple\",\"prSep\":\"_\",\"prCap\":\"one\",\"prNum\":\"between\",\"prNumDigits\":\"4\",\"prSym\":\"end\",\"howMany\":\"1\",\"clearClip\":false,\"crackOpen\":null,\"ruleSets\":[]}"
    }
   }
  ]

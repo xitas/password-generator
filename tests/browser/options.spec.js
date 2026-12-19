@@ -165,7 +165,11 @@ test('PINs: length, weak ones and dates left out, and the exact count', async ({
   await expect(output).toHaveText(/^\d{6}$/);
   await expect(page.getByRole('textbox', { name: 'Generated PIN' })).toBeVisible();
   await expect(page.locator('#legend')).toBeHidden();
-  await expect(page.locator('#pinDates')).toBeHidden(); // dates are 4 digits
+  await expect(page.locator('#pinDatesForm')).toHaveText('DDMMYY MMDDYY YYMMDD');
+  await page.locator('#pinLength').fill('8');
+  await expect(page.locator('#pinDatesForm')).toHaveText('DDMMYYYY MMDDYYYY YYYYMMDD');
+  await page.locator('#pinLength').fill('7');
+  await expect(page.locator('#pinDates')).toBeHidden(); // dates have 4, 6 or 8 digits
 
   await page.locator('#pinLength').fill('4');
   await expect(output).toHaveText(/^\d{4}$/);

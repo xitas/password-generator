@@ -6,8 +6,9 @@
  *   Pin.isWeak(pin, options)  whether a PIN is left out
  *
  * avoid leaves out one digit repeated, any shorter block repeated (1212, 123123), straight runs
- * up or down (1234, 9876, and past 9 or 0 as in 7890), and COMMON. dates also leaves out 4-digit
- * PINs that read as MMDD, DDMM or a year from 1900 to 2099.
+ * up or down (1234, 9876, and past 9 or 0 as in 7890), and COMMON. dates also leaves out PINs
+ * that read as a real date from 1900 to 2099: with 4 digits MMDD, DDMM or the year, with 6 digits
+ * DDMMYY, MMDDYY or YYMMDD, and with 8 digits DDMMYYYY, MMDDYYYY or YYYYMMDD.
  * A PIN that is left out is drawn again, so every allowed PIN is equally likely.
  */
 const Pin = (function () {
@@ -27,7 +28,7 @@ const Pin = (function () {
     '10000000000 12345654321 31415926535 ' +
     '100000000000 111222333444 112233445566 123456654321 314159265358'
   ).split(' '));
-  const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const DATE_LENGTHS = Object.freeze([4, 6, 8]);
 
   /* Is the whole PIN one shorter block, repeated? Covers 0000, 1212 and 123123. */
   function isRepeated(pin) {
@@ -39,6 +40,25 @@ const Pin = (function () {
 
   const two = (n) => String(n).padStart(2, '0');
 
+  /* Every PIN of this length that reads as a date, for each real day from 1900 to 2099. */
+  function datesOf(length) {
+    const pins = new Set();
+    for (let year = 1900; year <= 2099; year++) {
+      const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+      if (length === 4) pins.add(String(year));
+      [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31].forEach((days, month) => {
+        const m = two(month + 1);
+        const y = length === 8 ? String(year) : two(year % 100);
+        for (let day = 1; day <= days; day++) {
+          const d = two(day);
+          if (length === 4) pins.add(d + m).add(m + d);
+          else pins.add(d + m + y).add(m + d + y).add(y + m + d);
+        }
+      });
+    }
+    return pins;
+  }
+
   /* Every PIN of this length left out by a rule other than repeating: few enough to list. */
   function listed(length, dates) {
     const pins = new Set(COMMON.filter((p) => p.length === length));
@@ -47,27 +67,25 @@ const Pin = (function () {
         pins.add(Array.from({ length }, (_, i) => (first + i * step) % 10).join(''));
       }
     }
-    if (dates && length === 4) {
-      DAYS.forEach((days, month) => {
-        for (let day = 1; day <= days; day++) {
-          pins.add(two(month + 1) + two(day));
-          pins.add(two(day) + two(month + 1));
-        }
-      });
-      for (let year = 1900; year <= 2099; year++) pins.add(String(year));
-    }
+    if (dates && DATE_LENGTHS.includes(length)) for (const pin of datesOf(length)) pins.add(pin);
     return pins;
   }
 
-  const cache = new Map(); // the lists, by length and dates
-  function listFor({ length, dates = false }) {
+  /* The lists, and how many of each no block repeats; there are about 190,000 8-digit dates, so both are kept. */
+  const cache = new Map();
+  function left({ length, dates = false }) {
     const key = `${length} ${dates}`;
-    if (!cache.has(key)) cache.set(key, listed(length, dates));
+    if (!cache.has(key)) {
+      const list = listed(length, dates);
+      let others = 0;
+      for (const pin of list) if (!isRepeated(pin)) others++;
+      cache.set(key, { list, others });
+    }
     return cache.get(key);
   }
 
   function isWeak(pin, options) {
-    return isRepeated(pin) || listFor(options).has(pin);
+    return isRepeated(pin) || left(options).list.has(pin);
   }
 
   /*
@@ -83,8 +101,7 @@ const Pin = (function () {
 
   function count(options) {
     if (!options.avoid) return 10n ** BigInt(options.length);
-    const others = Array.from(listFor(options)).filter((p) => !isRepeated(p)).length;
-    return primitive(options.length) - BigInt(others);
+    return primitive(options.length) - BigInt(left(options).others);
   }
 
   function make(options, rng) {
@@ -94,7 +111,7 @@ const Pin = (function () {
     }
   }
 
-  return { COMMON, isWeak, count, make };
+  return { COMMON, DATE_LENGTHS, isWeak, count, make };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Pin;

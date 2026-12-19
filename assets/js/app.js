@@ -29,7 +29,7 @@ const App = (function () {
     ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
     ruleSet: $('ruleSet'), ruleSetDelete: $('ruleSetDelete'), ruleName: $('ruleName'), ruleSetSave: $('ruleSetSave'), ruleSetNote: $('ruleSetNote'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
-    pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinNote: $('pinNote'),
+    pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinDatesForm: $('pinDatesForm'), pinNote: $('pinNote'),
     syllables: $('syllables'), syllablesOut: $('syllablesOut'), shape: $('shape'), prSep: $('prSep'), prCap: $('prCap'), prNum: $('prNum'),
     prNumDigits: $('prNumDigits'), prNumDigitsField: $('prNumDigitsField'), prSym: $('prSym'),
     pronounceableSymbols: $('pronounceableSymbols'), pronounceableNote: $('pronounceableNote'), pronounceableStrength: $('pronounceableStrength'),
@@ -360,7 +360,8 @@ const App = (function () {
   function planPin() {
     const length = Number(el.pinLength.value);
     el.pinLengthOut.textContent = el.pinLength.value;
-    el.pinDatesField.hidden = !el.pinAvoid.checked || length !== 4; // the dates are all 4 digits
+    el.pinDatesField.hidden = !el.pinAvoid.checked || !Pin.DATE_LENGTHS.includes(length);
+    el.pinDatesForm.textContent = { 4: 'MMDD DDMM 1900–2099', 6: 'DDMMYY MMDDYY YYMMDD', 8: 'DDMMYYYY MMDDYYYY YYYYMMDD' }[length] || '';
     const options = { length, avoid: el.pinAvoid.checked, dates: el.pinDates.checked };
     const count = Pin.count(options);
     el.pinNote.textContent = `${count.toLocaleString('en-US')} of ${(10n ** BigInt(length)).toLocaleString('en-US')} PINs are allowed, each equally likely.`;
