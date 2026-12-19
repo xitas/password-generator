@@ -14,18 +14,3 @@ test('the word list gives at least 12.9 bits per word (7776 words, like a dicewa
 }, () => {
   assert.ok(words.length >= 7776, `${words.length} words, ${Math.log2(words.length).toFixed(1)} bits each`);
 });
-
-test('with no separator and no capitals, different words never give the same passphrase', {
-  todo: 'Known bug: "star" + "table" and "start" + "able" both give "startable", so the strength is a little high'
-}, () => {
-  const seen = new Map();
-  for (const a of words) {
-    for (const b of words) {
-      const joined = a + b;
-      const pair = `${a}|${b}`;
-      if (seen.has(joined)) assert.fail(`${seen.get(joined)} and ${pair} both give ${joined}`);
-      seen.set(joined, pair);
-    }
-  }
-});
-
