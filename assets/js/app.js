@@ -24,6 +24,8 @@ const App = (function () {
     crackTime: $('crackTime'), crackToggle: $('crackToggle'), crackTable: $('crackTable'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
+    checkBox: $('checkBox'), checkInput: $('checkInput'), checkShow: $('checkShow'), checkStatus: $('checkStatus'), checkPieces: $('checkPieces'), checkAdvice: $('checkAdvice'),
+    makeActions: $('makeActions'), makeOptions: $('makeOptions'), crackCaption: $('crackCaption'),
     lengthField: $('lengthField'), rulesOn: $('rulesOn'), rulesPanel: $('rulesPanel'), ruleMin: $('ruleMin'), ruleMax: $('ruleMax'),
     ruleSymbols: $('ruleSymbols'), ruleStart: $('ruleStart'), ruleTwice: $('ruleTwice'), ruleUnique: $('ruleUnique'),
     ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
@@ -44,7 +46,8 @@ const App = (function () {
     password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword, file: 'passwords', heading: 'password' },
     passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase, file: 'passphrases', heading: 'passphrase' },
     pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin, file: 'pins', heading: 'PIN' },
-    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable, file: 'pronounceable-passwords', heading: 'password' }
+    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable, file: 'pronounceable-passwords', heading: 'password' },
+    check: { tab: $('modeCheck'), options: $('checkOpts') } // makes nothing: see Check mode below
   };
   let mode = 'password';
   let results = [];   // the real values, never saved anywhere
@@ -134,13 +137,14 @@ const App = (function () {
     return time;
   });
 
-  function renderStrength(bits) {
+  /* bits sets the level; text says it, and times are the crack times that go with it. */
+  function renderStrength(bits, text, times = Entropy.crackTimes(bits)) {
     const strength = Entropy.describe(bits);
     el.strength.dataset.level = String(strength.level);
     el.strengthLabel.textContent = strength.label;
-    el.bits.textContent = strength.bitsText;
+    el.bits.textContent = text || strength.bitsText;
     el.meterSegments.forEach((seg, i) => seg.classList.toggle('on', i <= strength.level));
-    Entropy.crackTimes(bits).forEach(({ id, time }, i) => {
+    times.forEach(({ id, time }, i) => {
       crackCells[i].textContent = time;
       if (id === 'slow-hash') el.crackTime.textContent = time;
     });
@@ -211,6 +215,14 @@ const App = (function () {
     if (!list) el.results.replaceChildren();
   }
 
+  function renderNoStrength() {
+    el.strength.dataset.level = 'none';
+    el.strengthLabel.textContent = '—';
+    el.bits.textContent = '';
+    el.meterSegments.forEach((seg) => seg.classList.remove('on'));
+    [el.crackTime, ...crackCells].forEach((node) => { node.textContent = '—'; });
+  }
+
   function showPlaceholder(text) {
     results = [];
     showAsList(false);
@@ -222,11 +234,7 @@ const App = (function () {
     el.outputText.textContent = text;
     el.copy.disabled = true;
     el.generate.disabled = true;
-    el.strength.dataset.level = 'none';
-    el.strengthLabel.textContent = '—';
-    el.bits.textContent = '';
-    el.meterSegments.forEach((seg) => seg.classList.remove('on'));
-    [el.crackTime, ...crackCells].forEach((node) => { node.textContent = '—'; });
+    renderNoStrength();
   }
 
   /*
@@ -388,6 +396,7 @@ const App = (function () {
   }
 
   function generate() {
+    if (mode === 'check') return;
     el.copyNote.textContent = '';
     el.listNote.hidden = true;
     el.optsNote.hidden = true;
@@ -413,17 +422,27 @@ const App = (function () {
   }
 
   function setMode(next) {
+    clearCheck('');
     mode = next;
+    const checking = next === 'check';
+    el.checkBox.hidden = !checking;
+    el.makeActions.hidden = checking;
+    el.makeOptions.hidden = checking;
+    el.crackCaption.textContent = checking ? 'Estimated time to crack: trying likely passwords first' : 'Average time to crack: when half of all possibilities have been tried';
     Object.entries(MODES).forEach(([name, { tab, options }]) => {
       tab.setAttribute('aria-selected', String(name === next));
       tab.tabIndex = name === next ? 0 : -1;
       options.hidden = name !== next;
     });
     el.legendSymbols.hidden = next !== 'password';
-    el.legend.hidden = next === 'pin'; // a PIN has only digits
+    el.legend.hidden = next === 'pin' || checking; // a PIN has only digits
     placeSymbolField();
-    el.output.setAttribute('aria-label', MODES[next].label);
-    generate();
+    if (checking) {
+      openCheck();
+    } else {
+      el.output.setAttribute('aria-label', MODES[next].label);
+      generate();
+    }
     saveSettings();
   }
 
@@ -489,6 +508,119 @@ const App = (function () {
     el.toggle.textContent = hidden ? 'Show' : 'Hide';
     renderOutput();
   });
+
+  /* ---------- Check mode ----------
+     What is typed lives only in the field. It is not in Settings.FIELDS, so it can't be saved, and
+     it is cleared when leaving Check and when the page is hidden, closed or left. */
+  const CHECKER_FILES = ['core', 'language-common', 'language-en'].map((name) => `assets/js/vendor/zxcvbn-ts/${name}.js`);
+  let sayTimer = 0;
+  let checker = null; // a promise of Checker's check function, once Check mode was opened
+
+  /* Adds scripts to the page, one after the other. */
+  function loadScripts(files) {
+    return files.reduce((before, src) => before.then(() => new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(src));
+      document.head.append(script);
+    })), Promise.resolve());
+  }
+
+  /* The word lists are large (1.8 MB), so they load when Check is opened for the first time. */
+  function openCheck() {
+    results = [];
+    showAsList(false);
+    el.output.hidden = true;
+    el.listNote.hidden = true;
+    showNoCheck(); // not the strength of the mode before
+    if (checker) return;
+    el.checkStatus.textContent = 'Loading the word lists…';
+    checker = loadScripts(CHECKER_FILES).then(() => Checker.create(window.zxcvbnts));
+    checker.then(() => {
+      el.checkStatus.textContent = '';
+      runCheck();
+    }, () => {
+      checker = null; // try again next time
+      el.checkStatus.textContent = 'The word lists could not be loaded, so nothing can be checked. Reload the page to try again.';
+    });
+  }
+
+  const listItems = (texts) => texts.map((text) => {
+    const item = document.createElement('li');
+    item.append(...[text].flat());
+    return item;
+  });
+
+  /* The pieces found. Their text only shows while the password does. */
+  function describePieces(pieces) {
+    const known = pieces.filter((p) => p.what !== 'a separator');
+    if (el.checkInput.type === 'text') {
+      return known.map(({ text, what }) => {
+        const code = document.createElement('code');
+        code.textContent = text;
+        return [code, `: ${what}`];
+      });
+    }
+    const counts = new Map();
+    known.forEach(({ what }) => counts.set(what, (counts.get(what) || 0) + 1));
+    return Array.from(counts, ([what, n]) => `${what[0].toUpperCase()}${what.slice(1)}${n > 1 ? `, ${n} times` : ''}`);
+  }
+
+  async function runCheck() {
+    if (!checker || mode !== 'check') return;
+    const check = await checker;
+    const password = el.checkInput.value;
+    if (password === '' || mode !== 'check') {
+      if (mode === 'check') showNoCheck();
+      return;
+    }
+    const { bits, guesses, pieces, suggestions } = check(password);
+    // The estimate is the number of guesses itself, not half of all possibilities.
+    renderStrength(bits, Entropy.describeGuesses(guesses), Entropy.crackTimes(bits + 1));
+    const { level, label } = Entropy.describe(bits);
+    el.checkPieces.replaceChildren(...listItems(describePieces(pieces)));
+    const advice = level >= 4 ? ['Use it for one account only, and keep it in a password manager.']
+      : ['Make a random one instead, with the Password or Passphrase tab.'];
+    el.checkAdvice.replaceChildren(...listItems(suggestions.concat(advice)));
+    // Read out once typing stops, not at every character.
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => { el.checkStatus.textContent = `${label}. ${el.crackTime.textContent} to crack with slow hashing.`; }, 700);
+  }
+
+  function showNoCheck() {
+    clearTimeout(sayTimer);
+    renderNoStrength();
+    el.checkPieces.replaceChildren(...listItems(['Type a password to see what it is made of.']));
+    el.checkAdvice.replaceChildren(...listItems(['Check a password before you keep using it.']));
+  }
+
+  function showTyped(visible) {
+    el.checkInput.type = visible ? 'text' : 'password';
+    el.checkShow.textContent = visible ? 'Hide' : 'Show';
+    el.checkShow.setAttribute('aria-pressed', String(visible));
+  }
+
+  /* Forgets what was typed, and everything shown about it. */
+  function clearCheck(message) {
+    if (mode !== 'check') return;
+    const had = el.checkInput.value !== '';
+    el.checkInput.value = '';
+    showTyped(false);
+    showNoCheck();
+    if (checker) el.checkStatus.textContent = had ? message : '';
+  }
+
+  el.checkInput.addEventListener('input', () => {
+    el.checkStatus.textContent = '';
+    runCheck();
+  });
+  el.checkShow.addEventListener('click', () => {
+    showTyped(el.checkInput.type === 'password');
+    runCheck();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearCheck('Cleared, because the page was hidden.'); });
+  window.addEventListener('pagehide', () => clearCheck(''));
 
   /* ---------- Clearing the clipboard ----------
      An option, off by default. Turning it on asks the browser, right then, to let the page read

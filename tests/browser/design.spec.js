@@ -60,7 +60,7 @@ function contrastFailures() {
     const style = getComputedStyle(el);
     if (!el.checkVisibility() || el.closest('.sr-only') || el.closest(':disabled')) continue;
     const ownText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-    const isField = el.matches('input[type="text"], input[type="number"], select');
+    const isField = el.matches('input[type="text"], input[type="password"], input[type="number"], select');
     if (!ownText && !isField) continue;
     const size = parseFloat(style.fontSize);
     const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
@@ -84,6 +84,12 @@ for (const scheme of ['light', 'dark']) {
     expect(result.checked).toBeGreaterThan(20);
     // Every mode, the site rules and a list of results.
     const states = [
+      async () => {
+        await page.locator('#modeCheck').click();
+        await page.locator('#checkInput').fill('Welcome2024!');
+        await expect(page.locator('#checkPieces')).toContainText('A year');
+        await page.locator('#checkShow').click();
+      },
       () => page.locator('#modePassphrase').click(),
       () => page.locator('#modePin').click(),
       () => page.locator('#modePronounceable').click(),

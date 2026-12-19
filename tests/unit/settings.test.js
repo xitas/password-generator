@@ -59,7 +59,7 @@ test('blocked storage and bad data are ignored', () => {
 
 test('round trip of every field, in every mode', () => {
   const storage = memoryStorage();
-  for (const mode of ['password', 'passphrase', 'pin', 'pronounceable']) {
+  for (const mode of ['password', 'passphrase', 'pin', 'pronounceable', 'check']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
       ambiguous: true,

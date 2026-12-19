@@ -82,7 +82,7 @@ body {
 }
 
 /* Controls */
-button, select, input[type="text"], input[type="number"] {
+button, select, input[type="text"], input[type="password"], input[type="number"] {
   font: inherit;
   font-size: 14px;
   color: var(--fg);
@@ -134,6 +134,17 @@ button:focus-visible, select:focus-visible, input:focus-visible, .output:focus-v
 .result-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .result-row .value { min-width: 0; font-family: var(--font-code); font-size: 16px; color: var(--fg); overflow-wrap: anywhere; }
 .result-row button { flex: none; min-width: 72px; }
+/* Check mode */
+.check-box { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500; }
+.check-row { display: flex; gap: 8px; }
+.check-row input { flex: 1 1 auto; min-width: 0; height: 44px; font-size: 18px; font-family: var(--font-code); }
+.check-row button { flex: none; height: 44px; min-width: 64px; }
+.check-box .hint { font-weight: 400; }
+#checkStatus:empty { display: none; }
+.opts h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.found { margin: 0; padding-left: 20px; }
+.found li + li { margin-top: 4px; }
+.found code { font-family: var(--font-code); font-weight: 600; overflow-wrap: anywhere; }
 /* Digits and symbols differ from letters by shape, not only by color. */
 .output .d, .results .d, .legend .d { font-weight: 700; }
 .output .s, .results .s, .legend .s { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -183,7 +194,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .output:focus-v
 .row output { font-family: var(--font-code); font-size: 12px; color: var(--muted); }
 .len { display: grid; grid-template-columns: minmax(0, 1fr) 72px; align-items: center; gap: 14px; }
 input[type="range"] { width: 100%; margin: 0; accent-color: var(--btn-bg); }
-input[type="number"], input[type="text"], select {
+input[type="number"], input[type="text"], input[type="password"], select {
   width: 100%;
   height: 36px;
   padding: 0 10px;
@@ -207,6 +218,8 @@ input::placeholder { color: var(--muted); opacity: 1; font-family: var(--font-ui
 .foot { color: var(--muted); font-size: 12px; }
 
 @media (max-width: 480px) {
+  .seg { gap: 2px; padding: 3px; }
+  .seg button { padding: 0 4px; font-size: 12px; }
   .output { font-size: 20px; }
   .actions button { flex: 1 1 auto; }
   .copy-note { flex-basis: 100%; }

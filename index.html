@@ -47,9 +47,22 @@
       <button id="modePassphrase" type="button" role="tab" aria-selected="false" aria-controls="passphraseOpts" tabindex="-1">Passphrase</button>
       <button id="modePin" type="button" role="tab" aria-selected="false" aria-controls="pinOpts" tabindex="-1">PIN</button>
       <button id="modePronounceable" type="button" role="tab" aria-selected="false" aria-controls="pronounceableOpts" tabindex="-1">Pronounceable</button>
+      <button id="modeCheck" type="button" role="tab" aria-selected="false" aria-controls="checkOpts" tabindex="-1">Check</button>
     </div>
 
     <section class="panel result" aria-label="Result">
+      <!-- Check mode: what is typed here is never stored, and app.js clears it when leaving. No form and
+           no name, so the browser has nothing to remember. -->
+      <div id="checkBox" class="check-box" hidden>
+        <label for="checkInput">Password to check</label>
+        <div class="check-row">
+          <input type="password" id="checkInput" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="checkPrivacy">
+          <button id="checkShow" type="button" aria-pressed="false">Show</button>
+        </div>
+        <p id="checkPrivacy" class="hint">It stays in this page: never stored, never sent, and cleared when you leave Check or hide the page.</p>
+        <p id="checkStatus" class="hint" role="status"></p>
+      </div>
+
       <!-- Shown with digits in bold and symbols underlined; read out as plain text, as a read-only text box. -->
       <div id="output" class="output" role="textbox" aria-readonly="true" tabindex="0" aria-label="Generated password"><span id="outputShown" aria-hidden="true"></span><span id="outputText" class="sr-only"></span></div>
       <!-- With How many above 1, this list takes the place of the box. Nothing in it is ever saved. -->
@@ -60,7 +73,7 @@
         <span id="legendSymbols"><span class="s">#$%</span> symbols underlined</span>
       </p>
 
-      <div class="actions">
+      <div class="actions" id="makeActions">
         <button id="generate" class="btn" type="button">Generate new</button>
         <button id="copy" class="ghost" type="button">Copy</button>
         <button id="toggle" class="ghost" type="button" aria-pressed="false">Hide</button>
@@ -75,7 +88,7 @@
       </div>
       <p id="listNote" class="hint" role="status" hidden></p>
 
-      <div class="clip">
+      <div class="clip" id="makeOptions">
         <label class="many" for="howMany">How many <input type="number" id="howMany" min="1" max="500" value="1"></label>
         <label class="check" for="distinct" id="distinctField" hidden><input type="checkbox" id="distinct"> No repeats in the list</label>
         <label class="check" for="clearClip"><input type="checkbox" id="clearClip"> Clear the clipboard 30 seconds after copying</label>
@@ -98,7 +111,7 @@
           <button id="crackToggle" type="button" aria-expanded="false" aria-controls="crackTable">Show all attack types</button>
         </div>
         <table id="crackTable" class="crack" hidden>
-          <caption>Average time to crack: when half of all possibilities have been tried</caption>
+          <caption id="crackCaption">Average time to crack: when half of all possibilities have been tried</caption>
           <thead>
             <tr><th scope="col">Attack</th><th scope="col">Guesses</th><th scope="col">Time</th></tr>
           </thead>
@@ -309,6 +322,18 @@
         <div id="pronounceableSymbols" class="group" hidden></div>
         <p id="pronounceableNote" class="hint" role="status" hidden></p>
         <p id="pronounceableStrength" class="hint"></p>
+      </div>
+
+      <div id="checkOpts" class="group" role="tabpanel" aria-labelledby="modeCheck" hidden>
+        <div>
+          <h2>Why</h2>
+          <ul id="checkPieces" class="found"><li>Type a password to see what it is made of.</li></ul>
+        </div>
+        <div>
+          <h2>What to do</h2>
+          <ul id="checkAdvice" class="found"><li>Check a password before you keep using it.</li></ul>
+        </div>
+        <p class="hint">This is an estimate from word lists, names, keyboard patterns and dates, mostly English. Words in other languages may be rated too high. It doesn't know whether a password has leaked.</p>
       </div>
     </section>
 

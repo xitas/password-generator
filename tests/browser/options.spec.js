@@ -104,7 +104,7 @@ test('nothing is wider than a 390 px phone, in every mode, with site rules and w
   await expect(page.locator('#crackTable')).toBeVisible();
   expect(await overflow()).toBe(0);
   await page.locator('#howMany').fill('12');
-  for (const id of ['#modePin', '#modePronounceable', '#modePassword']) {
+  for (const id of ['#modeCheck', '#modePin', '#modePronounceable', '#modePassword']) {
     await page.locator(id).click();
     expect(await overflow(), id).toBe(0);
   }

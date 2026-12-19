@@ -48,7 +48,7 @@ const Settings = (function () {
     ruleSets: Object.freeze([]), // saved site rules: { name, rules }
     crackOpen: null // the crack-time table: true or false once the user chose, until then by width
   });
-  const MODES = ['password', 'passphrase', 'pin', 'pronounceable'];
+  const MODES = ['password', 'passphrase', 'pin', 'pronounceable', 'check'];
   const SHAPES = ['simple', 'mixed'];
   const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
