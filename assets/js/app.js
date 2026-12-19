@@ -24,7 +24,7 @@ const App = (function () {
     crackTime: $('crackTime'), crackToggle: $('crackToggle'), crackTable: $('crackTable'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
-    checkBox: $('checkBox'), checkInput: $('checkInput'), checkShow: $('checkShow'), checkStatus: $('checkStatus'), checkPieces: $('checkPieces'), checkAdvice: $('checkAdvice'),
+    checkBox: $('checkBox'), checkInput: $('checkInput'), checkShow: $('checkShow'), checkStatus: $('checkStatus'), checkSaid: $('checkSaid'), checkPieces: $('checkPieces'), checkAdvice: $('checkAdvice'),
     makeActions: $('makeActions'), makeOptions: $('makeOptions'), crackCaption: $('crackCaption'),
     qr: $('qr'), qrDialog: $('qrDialog'), qrTitle: $('qrTitle'), qrCode: $('qrCode'), qrCountdown: $('qrCountdown'),
     helpOpen: $('helpOpen'), helpDialog: $('helpDialog'), shortcuts: $('shortcuts'),
@@ -591,11 +591,12 @@ const App = (function () {
     el.checkAdvice.replaceChildren(...listItems(suggestions.concat(advice)));
     // Read out once typing stops, not at every character.
     clearTimeout(sayTimer);
-    sayTimer = setTimeout(() => { el.checkStatus.textContent = `${label}. ${el.crackTime.textContent} to crack with slow hashing.`; }, 700);
+    sayTimer = setTimeout(() => { el.checkSaid.textContent = `${label}: ${el.crackTime.textContent} to crack with slow hashing.`; }, 700);
   }
 
   function showNoCheck() {
     clearTimeout(sayTimer);
+    el.checkSaid.textContent = '';
     renderNoStrength();
     el.checkPieces.replaceChildren(...listItems(['Type a password to see what it is made of.']));
     el.checkAdvice.replaceChildren(...listItems(['Check a password before you keep using it.']));
@@ -619,6 +620,7 @@ const App = (function () {
 
   el.checkInput.addEventListener('input', () => {
     el.checkStatus.textContent = '';
+    el.checkSaid.textContent = '';
     runCheck();
   });
   el.checkShow.addEventListener('click', () => {

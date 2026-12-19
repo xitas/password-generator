@@ -37,7 +37,9 @@ test('rates a password: level, guesses, times, why and what to do', async ({ pag
   // Hidden, so the reasons don't give the password away.
   await expect(page.locator('#checkPieces li')).toHaveText(['A common password', 'A year', 'No known pattern']);
   await expect(page.locator('#checkAdvice')).toContainText('Make a random one instead');
-  await expect(page.locator('#checkStatus')).toHaveText(/^Very weak\. /); // read out after typing
+  await expect(page.locator('#checkSaid')).toHaveText(/^Very weak: about \d+ \w+ to crack/); // read out after typing
+  const height = (id) => page.locator(id).evaluate((n) => n.offsetHeight);
+  expect(await height('#checkInput')).toBe(await height('#checkShow'));
 
   await page.getByRole('button', { name: 'Show', exact: true }).click();
   await expect(page.locator('#checkPieces li')).toHaveText(['Welcome: a common password', '2024: a year', '!: no known pattern']);

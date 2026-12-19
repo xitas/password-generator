@@ -144,7 +144,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .output:focus-v
 /* Check mode */
 .check-box { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500; }
 .check-row { display: flex; gap: 8px; }
-.check-row input { flex: 1 1 auto; min-width: 0; height: 44px; font-size: 18px; font-family: var(--font-code); }
+.check-box .check-row input { flex: 1 1 auto; min-width: 0; height: 44px; font-size: 18px; font-family: var(--font-code); }
 .check-row button { flex: none; height: 44px; min-width: 64px; }
 .check-box .hint { font-weight: 400; }
 #checkStatus:empty { display: none; }
