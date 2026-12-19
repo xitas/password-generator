@@ -2,7 +2,7 @@
 
 /*
  * Captures the page in Playwright's own Chromium (never the desktop): light and dark,
- * desktop and 390 px phone width, password and passphrase mode, with a fixed random
+ * desktop and 390 px phone width, every mode, site rules and a list, with a fixed random
  * sequence so two runs of an unchanged page are pixel for pixel identical.
  * Usage: node tools/screenshots.js <out-dir> [url]   (default: index.html as a file)
  */
@@ -28,24 +28,53 @@ const sizes = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
         const page = await context.newPage();
         await page.goto(url, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
-        for (const mode of ['password', 'passphrase']) {
-          if (mode === 'passphrase') {
-            await page.evaluate(() => { window.__sequence.reset(4242); });
+        const shoot = async (name) => {
+          const file = path.join(outDir, `${name}-${scheme}-${sizeName}.png`);
+          await page.mouse.move(0, 0);
+          await page.screenshot({ path: file, fullPage: true, animations: 'disabled', caret: 'hide' });
+          console.log(path.relative(process.cwd(), file));
+        };
+        const check = (id) => page.locator(id).check();
+        const choose = (id, value) => page.locator(id).selectOption(value);
+        // Each state starts from the fixed sequence and leaves the page ready for the next one.
+        const states = {
+          password: async () => {},
+          passphrase: async () => {
             await page.locator('#modePassphrase').click();
-            await page.locator('#sym').selectOption('between'); // show every option, the symbol list too
-            await page.evaluate(() => document.fonts.ready);
+            await choose('#sym', 'between'); // show every option, the symbol list too
+          },
+          pin: async () => {
+            await page.locator('#modePin').click();
+            await page.locator('#pinLength').fill('4'); // with the dates option
+          },
+          pronounceable: () => page.locator('#modePronounceable').click(),
+          rules: async () => {
+            await page.locator('#modePassword').click();
+            await check('#rulesOn');
+            await page.locator('#ruleMax').fill('16');
+            await page.locator('#ruleDigits').fill('3');
+            await check('#ruleStart');
+            await page.locator('#ruleName').fill('My bank');
+            await page.locator('#ruleSetSave').click();
+          },
+          'rules-impossible': async () => {
+            await page.locator('#ruleMax').fill('8');
+            await page.locator('#ruleSymbolsLeast').fill('10');
+          },
+          list: async () => {
+            await page.locator('#rulesOn').uncheck();
+            await page.locator('#howMany').fill('12');
           }
-          const shoot = async (name) => {
-            const file = path.join(outDir, `${name}-${scheme}-${sizeName}.png`);
-            await page.screenshot({ path: file, fullPage: true, animations: 'disabled', caret: 'hide' });
-            console.log(path.relative(process.cwd(), file));
-          };
-          await shoot(mode);
-          if (mode === 'passphrase' && sizeName === 'phone') { // closed at first on a phone
-            await page.locator('#crackToggle').click();
-            await page.mouse.move(0, 0);
-            await shoot('crack-table-open');
-          }
+        };
+        for (const [name, show] of Object.entries(states)) {
+          await show();
+          await page.evaluate(() => { window.__sequence.reset(4242); });
+          if (name !== 'rules-impossible') await page.locator('#generate').click();
+          await shoot(name);
+        }
+        if (sizeName === 'phone') { // closed at first on a phone
+          await page.locator('#crackToggle').click();
+          await shoot('crack-table-open');
         }
         await context.close();
       }

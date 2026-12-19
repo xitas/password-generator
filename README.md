@@ -6,13 +6,17 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 
 ## Features
 
-- **Two modes:** random passwords and word-based passphrases
+- **Four modes:** random passwords, word-based passphrases, PINs and pronounceable passwords
 - **Password options:** length from 8 to 64, uppercase, lowercase, numbers and symbols, a custom symbol list, and an option to leave out look-alike characters (`I`, `l`, `1`, `O`, `0`)
 - **Passphrase options:** 3 to 10 words from EFF's long or short word list, choice of separator (or none), capitals (none, each first letter, or one whole word), and an optional number of 1 to 4 digits and symbol, each at the end or between two random words
+- **Site rules** for passwords: length range, allowed symbols, at least N capitals, digits or symbols, starting with a letter, and no character twice in a row or more than once. Rules can be saved under a name, such as "My bank"
+- **PIN options:** 4 to 12 digits, leaving out easily guessed PINs such as `1234`, `1212` or `2580`, and dates
+- **Pronounceable options:** 4 to 20 syllables, simple or mixed, with a separator, capitals, a number and a symbol, such as `bakomi-tefuro-42`
+- **Up to 500 at once**, as a numbered list to copy one by one or all together, or to download as `.txt` or `.csv`
 - **Exact strength:** entropy in bits, a level word with a segmented meter, and the average time to crack for five kinds of attack, in a table that opens and closes
 - **Readable output:** digits are bold and, in passwords, symbols are underlined, so they stand out without relying on color; screen readers get the password as plain text
 - **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
-- Every selected character type appears in the password, and every such password is equally likely
+- Every selected character type appears in the password, and in every mode, every result the options allow is equally likely
 - Remembers your settings (never the passwords)
 - **System, light and dark** themes in soft grays, chosen with three icon buttons (monitor, sun, moon)
 - Works offline: nothing is loaded from or sent to any other site
@@ -28,8 +32,12 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 │       ├── random.js           # Random: uniform random integers
 │       ├── charsets.js         # Charsets: character sets and look-alike filtering
 │       ├── password.js         # Password: random passwords from character pools
-│       ├── passphrase.js       # Passphrase: random words joined by a separator
+│       ├── rules.js            # Rules: passwords that follow a site's rules
+│       ├── passphrase.js       # Passphrase: random words, with capitals, a number and a symbol
+│       ├── pronounceable.js    # Pronounceable: passwords made of syllables
+│       ├── pin.js              # Pin: random PINs without the easily guessed ones
 │       ├── entropy.js          # Entropy: strength, bits and time to crack
+│       ├── export.js           # Exporter: a list of results as .txt and .csv
 │       ├── settings.js         # Settings: saves and loads the options, never a password
 │       ├── wordlists/
 │       │   ├── eff-long.js     # WordlistLong: EFF's long word list, 7,776 words
@@ -110,6 +118,9 @@ Then visit `http://localhost:8000`.
 - Picking a character or word uses rejection sampling, so every option is equally likely and there is no modulo bias.
 - A password draws every character from all chosen types together. If a chosen type is missing, it is thrown away and drawn again, so every password that has every chosen type is equally likely. A custom symbol that is also a chosen letter or digit counts once.
 - Password entropy is exact: `log2` of the number of passwords that have every chosen type, counted by inclusion-exclusion. Passphrase entropy is exact too: `log2` of the number of different passphrases the options allow, counting the words, which word is in capitals, the number, the symbol, and where they go. This works because different choices never give the same text: in both word lists no word is the start of another, so even `None` as separator leaves only one way to read a passphrase. The tests check this with the Sardinas-Patterson algorithm. Letters and digits in the symbol list are skipped in passphrases, because they could be mistaken for part of a word or the number.
+- With site rules, the passwords that follow every rule are counted exactly and numbered. One uniform random number then picks one of them, so strict rules are as fast and as fair as loose ones. If no password can follow the rules, the page says why.
+- PINs are drawn digit by digit, and drawn again when they are left out: one digit, a repeated block, a run up or down, or one of a short list of common PINs. The strength counts exactly the PINs that remain.
+- Pronounceable passwords are made of syllables that start with a consonant and have one vowel. A text can be split into such syllables in only one way, so different picks always give different passwords, and the strength is exact.
 - Time to crack is the average case, when half of all possibilities have been tried, for five attackers: 100 guesses per hour (online login with limits), 10 per second (without limits), 10,000 per second (stolen database, slow hashing), 10 billion per second (fast hashing) and 1 trillion per second (a very large attacker). These are rough estimates, and reusing a password anywhere makes them meaningless.
 - A Content-Security-Policy forbids the page to fetch, post or embed anything, and no referrer is sent.
 
@@ -117,6 +128,9 @@ Then visit `http://localhost:8000`.
 
 - Each word from the long list adds about 12.9 bits, and from the short list about 10.3. For important accounts, use 6 or more long words or 8 or more short ones.
 - Passwords are only kept in memory while the page is open. Only your settings and theme are saved in `localStorage`, under `password-generator.settings` and `password-generator.theme`.
+- The list of results is never saved. Saved site rules hold only the rules and their name, and stay on your device.
+- In the `.csv`, results that start with `=`, `+`, `-`, `@`, a tab or a carriage return get a `'` in front, so a spreadsheet can't run them as formulas. Leave it out when you use them. Spreadsheets may also drop the zeros a PIN starts with; the `.txt` is always exact.
+- A PIN is only safe where wrong guesses are limited, such as on a phone or a bank card.
 - **Clearing the clipboard** is off by default. It works only where the browser lets the page check that the clipboard still holds the password, so nothing you copied since is lost. When you turn it on in Chrome, Edge or another Chromium browser, the browser asks you to let the page read the clipboard; if you say no, the option turns itself off. In Firefox and Safari the page can't check, so the option stays off. Copying never asks for permission.
 - If **Copy** is blocked when the page is opened as a local file, the page selects the text so you can press `Ctrl/Cmd + C`.
 
