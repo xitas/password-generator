@@ -32,6 +32,7 @@ const sizes = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
           if (mode === 'passphrase') {
             await page.evaluate(() => { window.__sequence.reset(4242); });
             await page.locator('#modePassphrase').click();
+            await page.locator('#sym').selectOption('between'); // show every option, the symbol list too
             await page.evaluate(() => document.fonts.ready);
           }
           const file = path.join(outDir, `${mode}-${scheme}-${sizeName}.png`);
