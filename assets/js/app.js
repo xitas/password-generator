@@ -1,6 +1,6 @@
 /*
  * App: the page UI. Reads the controls, calls the pure modules (Random, Charsets, Password,
- * Passphrase, Entropy, Settings, WordlistCurrent), renders the result and handles events.
+ * Passphrase, Entropy, Settings, the word lists), renders the result and handles events.
  * The only script that touches the DOM. It starts as soon as it runs (deferred, so the
  * page is parsed by then).
  */
@@ -8,7 +8,8 @@ const App = (function () {
   'use strict';
 
   /* ---------- Data ---------- */
-  const WORDS = WordlistCurrent;
+  // Enough words for about 80 bits from each list.
+  const LISTS = { long: { words: WordlistLong, enough: 6 }, short: { words: WordlistShort, enough: 8 } };
 
   /* ---------- Secure randomness ---------- */
   const rng = Random.create(); // crypto.getRandomValues
@@ -18,11 +19,12 @@ const App = (function () {
   const el = {
     modePassword: $('modePassword'), modePassphrase: $('modePassphrase'),
     output: $('output'), outputShown: $('outputShown'), outputText: $('outputText'), generate: $('generate'), copy: $('copy'), toggle: $('toggle'), copyNote: $('copyNote'),
-    strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crack: $('crack'),
+    strength: document.querySelector('.strength'), meterSegments: Array.from(document.querySelectorAll('#meter span')), strengthLabel: $('strengthLabel'), bits: $('bits'), crackRows: $('crackRows'),
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
-    words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote'),
+    list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
+    symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
     clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
@@ -61,20 +63,47 @@ const App = (function () {
     });
   }
 
-  /* Estimated entropy in bits for the current settings. */
-  function entropyBits(pools) {
-    if (mode === 'passphrase') return Entropy.passphraseBits(Number(el.words.value), WORDS.length, el.num.checked);
-    return Entropy.passwordBits(Number(el.length.value), pools);
+  /* Why a passphrase has no symbol, or which typed characters it skips; '' when all is well. */
+  function passphraseSymbolNote() {
+    if (el.sym.value === 'none') return '';
+    const { symbols, skipped } = Charsets.passphraseSymbols(el.symbolChars.value);
+    if (symbols.length === 0) return 'There is no symbol to add: enter at least one that isn\'t a letter or digit.';
+    if (skipped.length === 0) return '';
+    return `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped in passphrases: letters and digits could be mistaken for part of a word or the number.`;
+  }
+
+  function passphraseOptions() {
+    return {
+      count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
+      sym: el.sym.value, symbols: Charsets.passphraseSymbols(el.symbolChars.value).symbols
+    };
   }
 
   /* ---------- Strength text ---------- */
+  /* One table row per scenario; the last cell of each is its time. */
+  const crackCells = Entropy.SCENARIOS.map((scenario) => {
+    const cell = (tag, text) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+    const row = document.createElement('tr');
+    const attack = cell('th', scenario.name);
+    attack.scope = 'row';
+    attack.appendChild(cell('span', scenario.plain));
+    const time = cell('td', '—');
+    row.append(attack, cell('td', scenario.rateText), time);
+    el.crackRows.appendChild(row);
+    return time;
+  });
+
   function renderStrength(bits) {
     const strength = Entropy.describe(bits);
     el.strength.dataset.level = String(strength.level);
     el.strengthLabel.textContent = strength.label;
     el.bits.textContent = strength.bitsText;
     el.meterSegments.forEach((seg, i) => seg.classList.toggle('on', i <= strength.level));
-    el.crack.textContent = strength.crackText;
+    Entropy.crackTimes(bits).forEach(({ time }, i) => { crackCells[i].textContent = time; });
   }
 
   /* ---------- Rendering ---------- */
@@ -116,7 +145,7 @@ const App = (function () {
     el.strengthLabel.textContent = '—';
     el.bits.textContent = '';
     el.meterSegments.forEach((seg) => seg.classList.remove('on'));
-    el.crack.textContent = '';
+    crackCells.forEach((cell) => { cell.textContent = '—'; });
   }
 
   function generate() {
@@ -143,11 +172,18 @@ const App = (function () {
         return;
       }
       current = Password.make(Number(el.length.value), pools, rng);
-      bits = entropyBits(pools);
+      bits = Entropy.passwordBits(Number(el.length.value), pools);
     } else {
       el.wordsOut.textContent = el.words.value;
-      current = Passphrase.make(WORDS, Number(el.words.value), el.sep.value, el.cap.checked, el.num.checked, rng);
-      bits = entropyBits([]);
+      el.numDigitsField.hidden = el.num.value === 'none';
+      el.passphraseSymbols.hidden = el.sym.value === 'none';
+      el.passphraseNote.textContent = passphraseSymbolNote();
+      el.passphraseNote.hidden = el.passphraseNote.textContent === '';
+      const { words, enough } = LISTS[el.list.value];
+      el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
+      const options = passphraseOptions();
+      current = Passphrase.make(words, options, rng);
+      bits = Entropy.passphraseBits(words.length, options);
     }
 
     el.copy.disabled = false;
@@ -163,6 +199,9 @@ const App = (function () {
     el.passwordOpts.hidden = next !== 'password';
     el.passphraseOpts.hidden = next !== 'passphrase';
     el.legendSymbols.hidden = next !== 'password';
+    // One symbol list for both modes: the field sits with the options in use.
+    if (next === 'passphrase') el.passphraseSymbols.append(el.symbolField);
+    else el.symbolsNote.before(el.symbolField);
     el.output.setAttribute('aria-label', next === 'password' ? 'Generated password' : 'Generated passphrase');
     generate();
     saveSettings();
@@ -197,7 +236,7 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num'].forEach((k) => {
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
   });
@@ -390,7 +429,6 @@ const App = (function () {
   /* ---------- Start ---------- */
   applyTheme();
   loadSettings();
-  el.wordlistNote.textContent = 'Words are picked at random from a list of ' + WORDS.length + ' (about ' + Math.log2(WORDS.length).toFixed(1) + ' bits per word). Use 6 or more words for important accounts.';
   setMode(mode);
 
   return Object.freeze({ generate, setMode });

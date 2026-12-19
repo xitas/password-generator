@@ -39,13 +39,20 @@ function combos() {
 
   // Every separator, capitalization and number, at three word counts.
   for (const sep of ['-', ' ', '.', '_', '']) {
-    for (const cap of [false, true]) {
-      for (const num of [false, true]) {
-        for (const words of [3, 5, 10]) {
-          list.push({ mode: 'passphrase', words, sep, cap, num, seed: seed++ });
+    for (const cap of ['none', 'first', 'one']) {
+      for (const num of ['none', 'end', 'between']) {
+        for (const words of [3, 10]) {
+          const sym = ['none', 'end', 'between'][Math.floor(seed / 2) % 3];
+          const numDigits = (seed % 4) + 1;
+          list.push({ mode: 'passphrase', list: words === 3 ? 'short' : 'long', words, sep, cap, num, numDigits, sym, symbolChars: DEFAULT_SYMBOLS, seed: seed++ });
         }
       }
     }
+  }
+
+  // Letters and digits typed as symbols are skipped in a passphrase; with nothing left, no symbol.
+  for (const symbolChars of ['a1#', 'abc']) {
+    list.push({ mode: 'passphrase', list: 'long', words: 6, sep: '-', cap: 'first', num: 'end', numDigits: 2, sym: 'end', symbolChars, seed: seed++ });
   }
   return list;
 }
@@ -75,10 +82,11 @@ function runCombosInPage(list) {
       level: document.querySelector('.strength').dataset.level,
       label: $('strengthLabel').textContent,
       bits: $('bits').textContent,
-      crack: $('crack').textContent,
+      crack: [...document.querySelectorAll('#crackRows td:last-child')].map((td) => td.textContent),
       segments: document.querySelectorAll('#meter span.on').length,
       note: $('optsNote').hidden ? null : $('optsNote').textContent,
       symbolsNote: !$('symbolsNote') || $('symbolsNote').hidden ? null : $('symbolsNote').textContent,
+      passphraseNote: $('passphraseNote').hidden ? null : $('passphraseNote').textContent,
       copyDisabled: $('copy').disabled,
       generateDisabled: $('generate').disabled,
       lengthOut: $('lengthOut').textContent,
@@ -95,10 +103,14 @@ function runCombosInPage(list) {
       setValue('symbolChars', c.symbolChars);
       setValue('length', c.length);
     } else {
+      setValue('list', c.list);
       setValue('words', c.words);
       setValue('sep', c.sep);
-      setCheck('cap', c.cap);
-      setCheck('num', c.num);
+      setValue('cap', c.cap);
+      setValue('num', c.num);
+      setValue('numDigits', c.numDigits);
+      setValue('sym', c.sym);
+      setValue('symbolChars', c.symbolChars);
     }
     window.__sequence.reset(c.seed);
     $('generate').click();
@@ -115,8 +127,7 @@ function readExtrasInPage() {
     outputHTML: $('output').innerHTML,
     label: $('strengthLabel').textContent,
     bits: $('bits').textContent,
-    crack: $('crack').textContent,
-    wordlistNote: $('wordlistNote').textContent,
+    crack: $('crackRows').textContent,
     modePassword: $('modePassword').getAttribute('aria-pressed'),
     passwordOptsHidden: $('passwordOpts').hidden,
     passphraseOptsHidden: $('passphraseOpts').hidden
@@ -141,6 +152,7 @@ function readExtrasInPage() {
   const plain = () => ($('outputText') || $('output')).textContent;
   out.hidden = { text: plain(), shown: $('output').textContent.replace(plain(), ''), button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed') };
   $('modePassphrase').click();
+  out.wordlistNote = $('wordlistNote').textContent;
   out.hiddenPassphrase = { text: plain(), label: $('output').getAttribute('aria-label') };
   $('toggle').click();
   out.shown = { button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed'), html: $('output').innerHTML };

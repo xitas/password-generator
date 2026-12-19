@@ -108,3 +108,9 @@ test('reports when leaving out look-alikes removes every symbol', () => {
   assert.equal(Charsets.analyze({ ...ALL, symbolChars: '  ', ambiguous: true }).onlyLookalikes, false); // no symbols typed at all
   assert.equal(Charsets.analyze({ ...ALL, symbols: false, symbolChars: 'O0', ambiguous: true }).onlyLookalikes, false);
 });
+
+test('a passphrase uses only real symbols: letters and digits of any alphabet are skipped', () => {
+  assert.deepEqual(Charsets.passphraseSymbols('#a1 #-é٣😀'), { symbols: ['#', '-', '😀'], skipped: ['a', '1', 'é', '٣'] });
+  assert.deepEqual(Charsets.passphraseSymbols('abc'), { symbols: [], skipped: ['a', 'b', 'c'] });
+  assert.deepEqual(Charsets.passphraseSymbols(SYMBOLS), { symbols: Array.from(SYMBOLS), skipped: [] });
+});

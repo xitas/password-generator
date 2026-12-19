@@ -8,8 +8,8 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 
 - **Two modes:** random passwords and word-based passphrases
 - **Password options:** length from 8 to 64, uppercase, lowercase, numbers and symbols, a custom symbol list, and an option to leave out look-alike characters (`I`, `l`, `1`, `O`, `0`)
-- **Passphrase options:** 3 to 10 words, choice of separator, capitalized words and an optional number
-- **Exact strength:** entropy in bits, a level word with a segmented meter, and an estimated time to crack
+- **Passphrase options:** 3 to 10 words from EFF's long or short word list, choice of separator (or none), capitals (none, each first letter, or one whole word), and an optional number of 1 to 4 digits and symbol, each at the end or between two random words
+- **Exact strength:** entropy in bits, a level word with a segmented meter, and the average time to crack for five kinds of attack
 - **Readable output:** digits are bold and, in passwords, symbols are underlined, so they stand out without relying on color; screen readers get the password as plain text
 - **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
 - Every selected character type appears in the password, and every such password is equally likely
@@ -32,7 +32,9 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 │       ├── entropy.js          # Entropy: strength, bits and time to crack
 │       ├── settings.js         # Settings: saves and loads the options, never a password
 │       ├── wordlists/
-│       │   └── current.js      # WordlistCurrent: the passphrase word list
+│       │   ├── eff-long.js     # WordlistLong: EFF's long word list, 7,776 words
+│       │   ├── eff-short.js    # WordlistShort: EFF's short word list, 1,296 words
+│       │   └── LICENSE.txt     # Credit and license of the word lists (CC BY 4.0)
 │       └── app.js              # App: the page UI
 ├── .github/workflows/test.yml  # CI: unit, statistical and browser tests
 ├── tests/
@@ -41,7 +43,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 │   ├── browser/                # Playwright tests in Chromium and Firefox (npm run test:browser)
 │   ├── fixtures/               # Recorded outputs for a fixed random sequence
 │   └── helpers/
-├── tools/                      # Dev scripts: local server, golden recorder, screenshots
+├── tools/                      # Dev scripts: local server, golden recorder, screenshots, word lists
 ├── LICENSE
 └── README.md
 ```
@@ -56,7 +58,7 @@ The page itself needs no installation. The tests need [Node.js](https://nodejs.o
 npm ci
 npx playwright install chromium firefox
 npm test                # unit tests, a few seconds
-npm run test:slow       # statistical checks with millions of samples, under a minute
+npm run test:slow       # statistical checks with millions of samples, about a minute
 npm run test:browser    # Chromium and Firefox, from file:// and over HTTP
 npm run test:chromium   # Chromium only
 ```
@@ -107,13 +109,13 @@ Then visit `http://localhost:8000`.
 - Random numbers come from `crypto.getRandomValues`, the browser's secure random number generator. `Math.random` is never used.
 - Picking a character or word uses rejection sampling, so every option is equally likely and there is no modulo bias.
 - A password draws every character from all chosen types together. If a chosen type is missing, it is thrown away and drawn again, so every password that has every chosen type is equally likely. A custom symbol that is also a chosen letter or digit counts once.
-- Password entropy is exact: `log2` of the number of passwords that have every chosen type, counted by inclusion-exclusion. Passphrase entropy is `words × log2(word list size)`, plus about 6.6 bits when a number is added.
-- Time to crack assumes an attacker making 10 billion guesses per second and finding the password after searching half of all possibilities. It is a rough guide, not a guarantee.
+- Password entropy is exact: `log2` of the number of passwords that have every chosen type, counted by inclusion-exclusion. Passphrase entropy is exact too: `log2` of the number of different passphrases the options allow, counting the words, which word is in capitals, the number, the symbol, and where they go. This works because different choices never give the same text: in both word lists no word is the start of another, so even `None` as separator leaves only one way to read a passphrase. The tests check this with the Sardinas-Patterson algorithm. Letters and digits in the symbol list are skipped in passphrases, because they could be mistaken for part of a word or the number.
+- Time to crack is the average case, when half of all possibilities have been tried, for five attackers: 100 guesses per hour (online login with limits), 10 per second (without limits), 10,000 per second (stolen database, slow hashing), 10 billion per second (fast hashing) and 1 trillion per second (a very large attacker). These are rough estimates, and reusing a password anywhere makes them meaningless.
 - A Content-Security-Policy forbids the page to fetch, post or embed anything, and no referrer is sent.
 
 ## Notes
 
-- The passphrase word list has a few hundred words (about 9 bits per word), so a passphrase needs more words than you might expect. Use 6 or more for important accounts.
+- Each word from the long list adds about 12.9 bits, and from the short list about 10.3. For important accounts, use 6 or more long words or 8 or more short ones.
 - Passwords are only kept in memory while the page is open. Only your settings and theme are saved in `localStorage`, under `password-generator.settings` and `password-generator.theme`.
 - **Clearing the clipboard** is off by default. It works only where the browser lets the page check that the clipboard still holds the password, so nothing you copied since is lost. When you turn it on in Chrome, Edge or another Chromium browser, the browser asks you to let the page read the clipboard; if you say no, the option turns itself off. In Firefox and Safari the page can't check, so the option stays off. Copying never asks for permission.
 - If **Copy** is blocked when the page is opened as a local file, the page selects the text so you can press `Ctrl/Cmd + C`.
@@ -128,6 +130,17 @@ Then visit `http://localhost:8000`.
 ## License
 
 Free for personal and other non-commercial use. Commercial use needs my permission: to ask, open an issue on GitHub. The full terms are in [LICENSE](LICENSE) (PolyForm Noncommercial License 1.0.0).
+
+### Word lists
+
+The passphrase word lists are the [long](https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt) and [short](https://www.eff.org/files/2016/09/08/eff_short_wordlist_1.txt) lists from [EFF's New Wordlists for Random Passphrases](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) by the Electronic Frontier Foundation, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the words are kept, without the dice numbers. The project's own license does not cover them.
+
+| List | SHA-256 of EFF's file |
+| --- | --- |
+| Long | `addd35536511597a02fa0a9ff1e5284677b8883b83e986e43f15a3db996b903e` |
+| Short | `8f5ca830b8bffb6fe39c9736c024a00a6a6411adb3f83a9be8bfeeb6e067ae69` |
+
+`npm test` checks that the bundled words match these files.
 
 ## Contributing
 

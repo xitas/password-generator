@@ -118,6 +118,19 @@ function checkWholePasswords(make, pools, length, n, what) {
   assertFair(chiSquareUniform(counts), `${what}: ${valid.length} passwords`);
 }
 
+/* Turns a function that returns an array into one that hands out its items one at a time. */
+function eachOf(makeArray) {
+  let items = [];
+  let next = 0;
+  return () => {
+    if (next === items.length) {
+      items = makeArray();
+      next = 0;
+    }
+    return items[next++];
+  };
+}
+
 /* pick() returns one word of `words`; every word must come up equally often. */
 function checkWords(pick, words, n) {
   const distinct = [...new Set(words)];
@@ -131,4 +144,4 @@ function checkWords(pick, words, n) {
   assertFair(chiSquareUniform(counts), `words (${distinct.length})`);
 }
 
-module.exports = { checkInt, checkPositions, checkWholePasswords, checkWords, countPositions, countValid, cellProbabilities };
+module.exports = { checkInt, checkPositions, checkWholePasswords, checkWords, eachOf, countPositions, countValid, cellProbabilities };

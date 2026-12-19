@@ -1,21 +1,49 @@
 /*
- * Passphrase: random words joined by a separator. Pure: no DOM.
+ * Passphrase: random words, with options. Pure: no DOM.
  *
- *   Passphrase.make(words, count, sep, capitalize, withNumber, rng)
- *   words: the word list, rng: from Random.create(). withNumber adds 0 to 99 at the end.
+ *   Passphrase.make(words, options, rng)
+ *   words: the word list, rng: from Random.create().
+ *   options:
+ *     count   how many words
+ *     sep     what goes between the parts, or ''
+ *     cap     'none', 'first' (first letter of each word) or 'one' (one random word in capitals)
+ *     num     a number: 'none', 'end', or 'between' two random words
+ *     digits  how many digits it has, 1 to 4; leading zeros count, so 2 digits are 00 to 99
+ *     sym     one symbol: 'none', 'end', or 'between' two random words; after the number when
+ *             both land in the same place
+ *     symbols what the symbol is picked from (Charsets.passphraseSymbols: no letters or digits,
+ *             which could be mistaken for part of a word or of the number)
+ *
+ * Every random choice is uniform, and different choices always give different texts, so every
+ * passphrase is equally likely and Entropy.passphraseBits can count them exactly.
  */
 const Passphrase = (function () {
   'use strict';
 
-  function make(words, count, sep, capitalize, withNumber, rng) {
-    const picked = [];
-    for (let i = 0; i < count; i++) {
-      let w = words[rng.int(words.length)];
-      if (capitalize) w = w.charAt(0).toUpperCase() + w.slice(1);
-      picked.push(w);
+  function make(words, options, rng) {
+    const { count, sep, cap = 'none', num = 'none', digits = 2, sym = 'none', symbols = [] } = options;
+    if ((num === 'between' || sym === 'between') && count < 2) throw new RangeError('between needs at least two words');
+    let parts = Array.from({ length: count }, () => words[rng.int(words.length)]);
+    if (cap === 'first') parts = parts.map((w) => w.charAt(0).toUpperCase() + w.slice(1));
+    if (cap === 'one') {
+      const i = rng.int(count);
+      parts[i] = parts[i].toUpperCase();
     }
-    if (withNumber) picked.push(String(rng.int(100)));
-    return picked.join(sep);
+
+    if (num === 'none' && sym === 'none') return parts.join(sep);
+
+    // What follows each word: the last word for 'end', any other word for 'between'.
+    const after = parts.map(() => []);
+    const place = (where) => after[where === 'between' ? rng.int(count - 1) : count - 1];
+    if (num !== 'none') {
+      const number = String(rng.int(10 ** digits)).padStart(digits, '0');
+      place(num).push(number);
+    }
+    if (sym !== 'none' && symbols.length > 0) {
+      const symbol = symbols[rng.int(symbols.length)];
+      place(sym).push(symbol);
+    }
+    return parts.flatMap((w, i) => [w, ...after[i]]).join(sep);
   }
 
   return { make };

@@ -75,7 +75,15 @@
           <strong id="strengthLabel">Strong</strong>
           <span id="bits"></span>
         </p>
-        <p id="crack" class="hint"></p>
+        <!-- app.js adds a row for each of Entropy.SCENARIOS. -->
+        <table class="crack">
+          <caption>Average time to crack: when half of all possibilities have been tried</caption>
+          <thead>
+            <tr><th scope="col">Attack</th><th scope="col">Guesses</th><th scope="col">Time</th></tr>
+          </thead>
+          <tbody id="crackRows"></tbody>
+        </table>
+        <p class="hint">These are rough estimates, and reusing a password anywhere makes them meaningless.</p>
       </div>
     </section>
 
@@ -96,7 +104,8 @@
           <label class="check" for="symbols"><input type="checkbox" id="symbols" checked> Symbols</label>
         </div>
 
-        <label class="col" for="symbolChars">Symbols to use
+        <!-- Shared with passphrases: app.js moves it to passphraseSymbols while that mode uses it. -->
+        <label class="col" for="symbolChars" id="symbolField">Symbols to use
           <input type="text" id="symbolChars" value="!@#$%^&*-_+=?" maxlength="100" autocomplete="off" spellcheck="false">
         </label>
 
@@ -108,11 +117,17 @@
 
       <div id="passphraseOpts" class="group" hidden>
         <label class="col" for="words">
-          <span class="row">Words <output id="wordsOut" for="words">5</output></span>
-          <input type="range" id="words" min="3" max="10" value="5">
+          <span class="row">Words <output id="wordsOut" for="words">6</output></span>
+          <input type="range" id="words" min="3" max="10" value="6">
         </label>
 
         <div class="two">
+          <label class="col" for="list">Word list
+            <select id="list">
+              <option value="long">Long: 7,776 words</option>
+              <option value="short">Short: 1,296 shorter words</option>
+            </select>
+          </label>
           <label class="col" for="sep">Separator
             <select id="sep">
               <option value="-">Hyphen ( - )</option>
@@ -122,12 +137,43 @@
               <option value="">None</option>
             </select>
           </label>
+
+          <label class="col" for="cap">Capitals
+            <select id="cap">
+              <option value="none">None</option>
+              <option value="first" selected>First letter of each word</option>
+              <option value="one">One random word in capitals</option>
+            </select>
+          </label>
+
+          <label class="col" for="num">Number
+            <select id="num">
+              <option value="none">None</option>
+              <option value="end" selected>At the end</option>
+              <option value="between">Between two words</option>
+            </select>
+          </label>
+
+          <label class="col" for="numDigits" id="numDigitsField">Digits in the number
+            <select id="numDigits">
+              <option value="1">1 digit</option>
+              <option value="2" selected>2 digits</option>
+              <option value="3">3 digits</option>
+              <option value="4">4 digits</option>
+            </select>
+          </label>
+
+          <label class="col" for="sym">Symbol
+            <select id="sym">
+              <option value="none" selected>None</option>
+              <option value="end">At the end</option>
+              <option value="between">Between two words</option>
+            </select>
+          </label>
         </div>
 
-        <div class="checks">
-          <label class="check" for="cap"><input type="checkbox" id="cap" checked> Capitalize words</label>
-          <label class="check" for="num"><input type="checkbox" id="num" checked> Add a number at the end</label>
-        </div>
+        <div id="passphraseSymbols" class="group" hidden></div>
+        <p id="passphraseNote" class="hint" role="status" hidden></p>
         <p id="wordlistNote" class="hint"></p>
       </div>
     </section>
@@ -146,9 +192,10 @@
       4. assets/js/passphrase.js          Passphrase       random words joined by a separator
       5. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
       6. assets/js/settings.js            Settings         saves and loads the options, never a password
-      7. assets/js/wordlists/current.js   WordlistCurrent  the passphrase word list
+      7. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+      8. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-      8. assets/js/app.js                 App
+      9. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
@@ -156,7 +203,8 @@
   <script src="assets/js/passphrase.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
-  <script src="assets/js/wordlists/current.js" defer></script>
+  <script src="assets/js/wordlists/eff-long.js" defer></script>
+  <script src="assets/js/wordlists/eff-short.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>

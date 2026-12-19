@@ -15,7 +15,7 @@ const Settings = (function () {
 
   const KEY = 'password-generator.settings';
   const OLD_KEY = 'password-generator'; // before step 2; read once, then deleted
-  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num', 'clearClip'];
+  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'clearClip'];
 
   function defaultStorage() {
     return localStorage;
@@ -38,9 +38,12 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, words: '5', sep: '-', cap: true, num: true, clearClip: false
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none', clearClip: false
   });
+  const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
+  const CAPS = ['none', 'first', 'one'];
+  const PLACES = ['none', 'end', 'between'];
   const MAX_SYMBOL_CHARS = 100; // also the field's maxlength
 
   /* A whole number from min to max, as a number or a string of digits; returned as a string. */
@@ -49,17 +52,28 @@ const Settings = (function () {
     return Number.isInteger(n) && n >= min && n <= max ? String(n) : null;
   }
 
+  /* A choice that was a checkbox before step 3: on loads as the choice that did the same. */
+  function oneOf(choices, value, on) {
+    if (typeof value === 'boolean') return value ? on : 'none';
+    return choices.includes(value) ? value : null;
+  }
+
   /* Every field checked; anything missing or not allowed gets its default. */
   function check(data) {
     if (data === null || typeof data !== 'object' || Array.isArray(data)) return null;
     const valid = {
       mode: ['password', 'passphrase'].includes(data.mode) ? data.mode : null,
       length: wholeNumber(data.length, 8, 64),
+      list: WORD_LISTS.includes(data.list) ? data.list : null,
       words: wholeNumber(data.words, 3, 10),
       sep: SEPARATORS.includes(data.sep) ? data.sep : null,
+      cap: oneOf(CAPS, data.cap, 'first'),
+      num: oneOf(PLACES, data.num, 'end'),
+      numDigits: wholeNumber(data.numDigits, 1, 4),
+      sym: PLACES.includes(data.sym) ? data.sym : null,
       symbolChars: typeof data.symbolChars === 'string' && data.symbolChars.length <= MAX_SYMBOL_CHARS ? data.symbolChars : null
     };
-    for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num', 'clearClip']) {
+    for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'clearClip']) {
       valid[k] = typeof data[k] === 'boolean' ? data[k] : null;
     }
     const result = {};

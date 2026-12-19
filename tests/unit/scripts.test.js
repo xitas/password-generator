@@ -15,7 +15,8 @@ const ORDER = [
   ['assets/js/passphrase.js', 'Passphrase'],
   ['assets/js/entropy.js', 'Entropy'],
   ['assets/js/settings.js', 'Settings'],
-  ['assets/js/wordlists/current.js', 'WordlistCurrent'],
+  ['assets/js/wordlists/eff-long.js', 'WordlistLong'],
+  ['assets/js/wordlists/eff-short.js', 'WordlistShort'],
   ['assets/js/app.js', 'App']
 ];
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');

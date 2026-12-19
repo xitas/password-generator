@@ -11,13 +11,13 @@ const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
 const Entropy = require('../../assets/js/entropy.js');
-const words = require('../../assets/js/wordlists/current.js');
+const LISTS = { long: require('../../assets/js/wordlists/eff-long.js'), short: require('../../assets/js/wordlists/eff-short.js') };
 const { makeSequence } = require('../helpers/sequence.js');
 const golden = require('../fixtures/golden.json');
 
 
 test('every recorded combination is reproduced by the modules', () => {
-  assert.equal(golden.combos.length, 200);
+  assert.equal(golden.combos.length, 232);
   golden.combos.forEach(({ input: c, expected }, i) => {
     const what = `combo ${i}: ${JSON.stringify(c)}`;
     const rng = Random.create(makeSequence(c.seed));
@@ -32,15 +32,17 @@ test('every recorded combination is reproduced by the modules', () => {
       value = Password.make(c.length, pools, rng);
       bits = Entropy.passwordBits(c.length, pools);
     } else {
-      value = Passphrase.make(words, c.words, c.sep, c.cap, c.num, rng);
-      bits = Entropy.passphraseBits(c.words, words.length, c.num);
+      const words = LISTS[c.list];
+      const options = { ...c, count: c.words, digits: c.numDigits, symbols: Charsets.passphraseSymbols(c.symbolChars).symbols };
+      value = Passphrase.make(words, options, rng);
+      bits = Entropy.passphraseBits(words.length, options);
     }
     const strength = Entropy.describe(bits);
     assert.equal(value, expected.text, what);
     assert.equal(String(strength.level), expected.level, what);
     assert.equal(strength.label, expected.label, what);
     assert.equal(strength.bitsText, expected.bits, what);
-    assert.equal(strength.crackText, expected.crack, what);
+    assert.deepEqual(Entropy.crackTimes(bits).map((s) => s.time), expected.crack, what);
     assert.equal(expected.segments, strength.level + 1, what);
   });
 });

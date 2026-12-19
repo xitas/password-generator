@@ -1,0 +1,11 @@
+The word lists in eff-long.js and eff-short.js are by the Electronic Frontier Foundation (EFF),
+from "EFF's New Wordlists for Random Passphrases" by Joseph Bonneau, 19 July 2016:
+https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases
+
+They are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+EFF's copyright policy: https://www.eff.org/copyright
+
+Change made here: only the words are kept, in EFF's order, without the dice numbers.
+
+These two lists are not covered by this project's own license.
