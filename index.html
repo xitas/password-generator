@@ -149,6 +149,21 @@
             <label class="check" for="ruleTwice"><input type="checkbox" id="ruleTwice"> No character twice in a row</label>
             <label class="check" for="ruleUnique"><input type="checkbox" id="ruleUnique"> No character used more than once</label>
           </div>
+
+          <div class="saved">
+            <label class="col" for="ruleSet">Saved rules
+              <select id="ruleSet"><option value="">None chosen</option></select>
+            </label>
+            <button id="ruleSetDelete" type="button" disabled>Delete</button>
+          </div>
+          <div class="saved">
+            <label class="col" for="ruleName">Name for these rules
+              <input type="text" id="ruleName" maxlength="40" placeholder="My bank" autocomplete="off">
+            </label>
+            <button id="ruleSetSave" type="button">Save rules</button>
+          </div>
+          <p class="hint">Only the rules are saved, never a password. The names stay on this device.</p>
+          <p id="ruleSetNote" class="hint" role="status"></p>
         </div>
         <p id="optsNote" class="hint err" role="alert" hidden></p>
       </div>

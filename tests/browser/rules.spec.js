@@ -88,3 +88,60 @@ test('number boxes stay within their limits', async ({ page }, testInfo) => {
   await page.locator('#ruleDigits').blur();
   await expect(page.locator('#ruleDigits')).toHaveValue('0');
 });
+
+test('rule sets: save, switch, update, delete, kept for the next visit, and never a password', async ({ page }, testInfo) => {
+  await openRules(page, testInfo);
+  const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('password-generator.settings')));
+  const choice = page.getByLabel('Saved rules');
+  const name = page.getByLabel('Name for these rules');
+  const note = page.locator('#ruleSetNote');
+  await expect(page.getByText('The names stay on this device.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Save rules' }).click();
+  await expect(note).toHaveText('Enter a name first, such as My bank.');
+  await page.locator('#ruleMin').fill('6');
+  await page.locator('#ruleMax').fill('6');
+  await page.locator('#symbols').uncheck();
+  await name.fill('My bank');
+  await name.press('Enter');
+  await expect(note).toHaveText('Saved the rules for My bank.');
+  await expect(choice).toHaveValue('My bank');
+
+  await page.locator('#ruleMax').fill('30');
+  await expect(choice).toHaveValue(''); // changed, so no longer that set
+  await page.locator('#ruleStart').check();
+  await name.fill('Work <b>"mail"</b>');
+  await page.getByRole('button', { name: 'Save rules' }).click();
+  await expect(choice.locator('option')).toHaveText(['None chosen', 'My bank', 'Work <b>"mail"</b>']);
+
+  await choice.selectOption('My bank');
+  await expect(page.locator('#ruleMax')).toHaveValue('6');
+  await expect(page.locator('#ruleStart')).not.toBeChecked();
+  await expect(page.locator('#symbols')).not.toBeChecked();
+  await expect(page.locator('#outputText')).toHaveText(/^[A-Za-z0-9]{6}$/);
+  await page.locator('#ruleDigits').fill('2');
+  await page.getByRole('button', { name: 'Save rules' }).click();
+  await expect(note).toHaveText('Updated the rules for My bank.');
+
+  const password = await page.locator('#outputText').textContent();
+  const saved = await stored();
+  expect(saved.ruleSets.map((s) => s.name)).toEqual(['My bank', 'Work <b>"mail"</b>']);
+  expect(Object.keys(saved.ruleSets[0]).sort()).toEqual(['name', 'rules']);
+  expect(saved.ruleSets[0].rules.ruleDigits).toBe('2');
+  expect(JSON.stringify(saved)).not.toContain(password);
+
+  await page.getByRole('button', { name: 'Delete' }).click();
+  await expect(note).toHaveText(/^Deleted the rules for My bank/);
+  await expect(choice.locator('option')).toHaveCount(2);
+  await expect(choice).toBeFocused();
+  expect((await stored()).ruleSets).toHaveLength(1);
+});
+
+test('rule sets saved earlier are there when the page opens', async ({ page }, testInfo) => {
+  await page.addInitScript(() => localStorage.setItem('password-generator.settings', JSON.stringify({
+    rulesOn: true, ruleSets: [{ name: 'My bank', rules: { ruleMin: '5', ruleMax: '5' } }]
+  })));
+  await page.goto(testInfo.project.metadata.url);
+  await page.getByLabel('Saved rules').selectOption('My bank');
+  await expect(page.locator('#outputText')).toHaveText(/^.{5}$/);
+});

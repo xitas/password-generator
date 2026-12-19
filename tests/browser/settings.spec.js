@@ -96,9 +96,10 @@ test('the defaults in Settings match the page as it is written', async ({ page }
     const v = (id) => document.getElementById(id);
     const out = { mode: document.querySelector('[role="tab"][aria-selected="true"]').id.slice(4).toLowerCase() };
     for (const k of Settings.FIELDS) out[k] = v(k).type === 'checkbox' ? v(k).defaultChecked : (v(k).tagName === 'SELECT' ? ([...v(k).options].find((o) => o.defaultSelected) || v(k).options[0]).value : v(k).defaultValue);
+    out.ruleSets = [];
     out.crackOpen = null; // not on the page: it follows the width until the user chooses
-    return { page: out, defaults: { ...Settings.DEFAULTS }, maxlength: v('symbolChars').maxLength, max: Settings.MAX_SYMBOL_CHARS };
+    return { page: out, defaults: { ...Settings.DEFAULTS }, maxlength: ['symbolChars', 'ruleSymbols', 'ruleName'].map((id) => v(id).maxLength), max: [Settings.MAX_SYMBOL_CHARS, Settings.MAX_SYMBOL_CHARS, Settings.MAX_NAME] };
   });
   expect(page_.page).toEqual(page_.defaults);
-  expect(page_.maxlength).toBe(page_.max);
+  expect(page_.maxlength).toEqual(page_.max);
 });

@@ -27,6 +27,7 @@ const App = (function () {
     lengthField: $('lengthField'), rulesOn: $('rulesOn'), rulesPanel: $('rulesPanel'), ruleMin: $('ruleMin'), ruleMax: $('ruleMax'),
     ruleSymbols: $('ruleSymbols'), ruleStart: $('ruleStart'), ruleTwice: $('ruleTwice'), ruleUnique: $('ruleUnique'),
     ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
+    ruleSet: $('ruleSet'), ruleSetDelete: $('ruleSetDelete'), ruleName: $('ruleName'), ruleSetSave: $('ruleSetSave'), ruleSetNote: $('ruleSetNote'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
     pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinNote: $('pinNote'),
     syllables: $('syllables'), syllablesOut: $('syllablesOut'), shape: $('shape'), prSep: $('prSep'), prCap: $('prCap'), prNum: $('prNum'),
@@ -46,6 +47,7 @@ const App = (function () {
   let mode = 'password';
   let current = '';   // the real value, never saved anywhere
   let hidden = false;
+  let ruleSets = []; // saved site rules: { name, rules }
   let crackOpen = null; // the user's choice for the crack-time table; null: none yet
 
   /* ---------- Settings (saved without the password itself) ---------- */
@@ -63,6 +65,7 @@ const App = (function () {
     const data = { mode };
     Settings.FIELDS.forEach((k) => { data[k] = valueOf(k); });
     data.crackOpen = crackOpen;
+    data.ruleSets = ruleSets;
     Settings.save(data);
   }
 
@@ -76,6 +79,7 @@ const App = (function () {
     });
     mode = data.mode;
     crackOpen = data.crackOpen;
+    ruleSets = data.ruleSets;
     el.lengthNum.value = el.length.value;
   }
 
@@ -204,7 +208,10 @@ const App = (function () {
     const byRules = el.rulesOn.checked;
     el.lengthField.hidden = byRules;
     el.rulesPanel.hidden = !byRules;
-    if (byRules) return planSiteRules();
+    if (byRules) {
+      showRuleSets();
+      return planSiteRules();
+    }
     el.lengthOut.textContent = el.length.value;
     const { pools, repeated, onlyLookalikes } = analyzePools(el.symbolChars.value);
     el.symbolsNote.hidden = repeated.length === 0;
@@ -220,6 +227,64 @@ const App = (function () {
     const length = Number(el.length.value);
     return { make: () => Password.make(length, pools, rng), bits: Entropy.passwordBits(length, pools) };
   }
+
+  /* ---------- Saved site rules ---------- */
+  const currentRules = () => Object.fromEntries(Settings.RULE_FIELDS.map((k) => [k, valueOf(k)]));
+
+  /* Lists the saved sets and chooses the one that matches the rules on the page, if any. */
+  function showRuleSets() {
+    const options = ruleSets.map(({ name }) => new Option(name, name));
+    el.ruleSet.replaceChildren(new Option(ruleSets.length === 0 ? 'None saved' : 'None chosen', ''), ...options);
+    const now = JSON.stringify(currentRules());
+    const matching = ruleSets.filter(({ rules }) => JSON.stringify(rules) === now);
+    // With several equal sets, the one whose name is in the name field.
+    const match = matching.find(({ name }) => name === el.ruleName.value.trim()) || matching[0];
+    el.ruleSet.value = match ? match.name : '';
+    el.ruleSetDelete.disabled = !match;
+  }
+
+  el.ruleSet.addEventListener('change', () => {
+    const set = ruleSets.find(({ name }) => name === el.ruleSet.value);
+    if (!set) return;
+    for (const [k, value] of Object.entries(set.rules)) {
+      if (el[k].type === 'checkbox') el[k].checked = value;
+      else el[k].value = value;
+    }
+    el.ruleName.value = set.name;
+    el.ruleSetNote.textContent = `Using the rules for ${set.name}.`;
+    generate();
+    saveSettings();
+  });
+
+  function saveRuleSet() {
+    const name = el.ruleName.value.trim();
+    if (name === '') {
+      el.ruleSetNote.textContent = 'Enter a name first, such as My bank.';
+      el.ruleName.focus();
+      return;
+    }
+    const set = { name, rules: currentRules() };
+    const at = ruleSets.findIndex((s) => s.name === name);
+    if (at === -1 && ruleSets.length === Settings.MAX_RULE_SETS) {
+      el.ruleSetNote.textContent = `There are already ${Settings.MAX_RULE_SETS} saved rule sets. Delete one first.`;
+      return;
+    }
+    ruleSets = at === -1 ? ruleSets.concat(set) : ruleSets.map((s, i) => (i === at ? set : s));
+    el.ruleSetNote.textContent = at === -1 ? `Saved the rules for ${name}.` : `Updated the rules for ${name}.`;
+    showRuleSets();
+    saveSettings();
+  }
+  el.ruleSetSave.addEventListener('click', saveRuleSet);
+  el.ruleName.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveRuleSet(); });
+
+  el.ruleSetDelete.addEventListener('click', () => {
+    const name = el.ruleSet.value;
+    ruleSets = ruleSets.filter((s) => s.name !== name);
+    el.ruleSetNote.textContent = `Deleted the rules for ${name}. They are still filled in here until you change them.`;
+    showRuleSets();
+    saveSettings();
+    el.ruleSet.focus(); // the Delete button may just have been turned off
+  });
 
   /* The counts for strict rules can take a moment, so the last plan is kept until the rules change. */
   let siteRules = { key: '', plan: null };

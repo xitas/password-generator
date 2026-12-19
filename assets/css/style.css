@@ -190,6 +190,10 @@ input[type="text"] { font-family: var(--font-code); }
 .eg { font-family: var(--font-code); font-size: 11px; font-weight: 400; color: var(--muted); }
 
 .rules { padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.saved { display: flex; align-items: flex-end; gap: 8px; }
+.saved .col { flex: 1 1 auto; min-width: 0; }
+.saved button { flex: none; height: 36px; }
+input::placeholder { color: var(--muted); opacity: 1; font-family: var(--font-ui); }
 
 .foot { color: var(--muted); font-size: 12px; }
 

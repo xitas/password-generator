@@ -1,7 +1,8 @@
 /*
  * Settings: saves and loads the options, never a password. No DOM.
  *
- *   Settings.save(data[, getStorage])   data: { mode, ...one value per Settings.FIELDS, crackOpen }
+ *   Settings.save(data[, getStorage])   data: { mode, ...one value per Settings.FIELDS,
+ *                                       crackOpen, ruleSets: [{ name, rules }] }
  *   Settings.load([getStorage])         the saved object, every field checked against what is
  *                                       allowed (invalid ones get their default), or null
  *   Settings.saveTheme(theme[, getStorage]) / Settings.loadTheme([getStorage])
@@ -44,6 +45,7 @@ const Settings = (function () {
     pinLength: '6', pinAvoid: true, pinDates: false,
     syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'end', prNumDigits: '2', prSym: 'none',
     clearClip: false,
+    ruleSets: Object.freeze([]), // saved site rules: { name, rules }
     crackOpen: null // the crack-time table: true or false once the user chose, until then by width
   });
   const MODES = ['password', 'passphrase', 'pin', 'pronounceable'];
@@ -84,12 +86,32 @@ const Settings = (function () {
   /* The fields that are controls on the page, with the same id. */
   const FIELDS = Object.keys(CHECKS);
 
+  /* Saved rule sets: [{ name, rules }], where rules holds these fields. Never a password. */
+  const RULE_FIELDS = ['upper', 'lower', 'digits', 'symbols', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique',
+    'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast'];
+  const MAX_RULE_SETS = 50;
+  const MAX_NAME = 40; // also the field's maxlength
+
+  /* Keeps the sets with a usable name, each name once; their rules are checked like any field. */
+  function checkRuleSets(sets) {
+    const names = new Set();
+    return (Array.isArray(sets) ? sets : []).flatMap((set) => {
+      if (set === null || typeof set !== 'object' || typeof set.name !== 'string') return [];
+      const name = set.name.trim();
+      if (name === '' || name.length > MAX_NAME || names.has(name)) return [];
+      names.add(name);
+      const saved = set.rules !== null && typeof set.rules === 'object' ? set.rules : {};
+      return [{ name, rules: Object.fromEntries(RULE_FIELDS.map((k) => [k, CHECKS[k](saved[k]) ?? DEFAULTS[k]])) }];
+    }).slice(0, MAX_RULE_SETS);
+  }
+
   /* Every field checked; anything missing or not allowed gets its default. */
   function check(data) {
     if (data === null || typeof data !== 'object' || Array.isArray(data)) return null;
     const result = { mode: oneOf(MODES)(data.mode) ?? DEFAULTS.mode };
     for (const k of FIELDS) result[k] = CHECKS[k](data[k]) ?? DEFAULTS[k];
     result.crackOpen = yesNo(data.crackOpen);
+    result.ruleSets = checkRuleSets(data.ruleSets);
     return result;
   }
 
@@ -122,7 +144,7 @@ const Settings = (function () {
     return THEMES.includes(theme) ? theme : 'system';
   }
 
-  return { KEY, OLD_KEY, FIELDS, DEFAULTS, SEPARATORS, MAX_SYMBOL_CHARS, save, load, THEME_KEY, THEMES, saveTheme, loadTheme };
+  return { KEY, OLD_KEY, FIELDS, DEFAULTS, SEPARATORS, MAX_SYMBOL_CHARS, RULE_FIELDS, MAX_RULE_SETS, MAX_NAME, save, load, THEME_KEY, THEMES, saveTheme, loadTheme };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Settings;
