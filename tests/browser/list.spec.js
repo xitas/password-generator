@@ -158,3 +158,28 @@ test('leaving a box makes no new results: what was shown is what gets copied', a
   await page.getByLabel('How many').blur();
   expect(await values(page)).toEqual(shown);
 });
+
+test('no repeats in the list, and a clear message when there are not enough different results', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  const option = page.getByLabel('No repeats in the list');
+  const note = page.locator('#listNote');
+  await expect(option).toBeHidden(); // it makes no difference for one result
+  for (const id of ['upper', 'lower', 'digits']) await page.locator('#' + id).uncheck();
+  await page.locator('#symbolChars').fill('#!');
+  await page.locator('#length').fill('8'); // 2^8 = 256 passwords
+  await page.getByLabel('How many').fill('500');
+  expect(new Set(await values(page)).size).toBeLessThanOrEqual(256);
+  await expect(note).toBeHidden();
+
+  await option.check();
+  await expect(note).toHaveText('Only 256 different results are possible with these options, so the list has 256 instead of 500.');
+  const all = await values(page);
+  expect(all).toHaveLength(256);
+  expect(new Set(all).size).toBe(256);
+  await page.getByLabel('How many').fill('200');
+  await expect(note).toBeHidden();
+  expect(new Set(await values(page)).size).toBe(200);
+  await page.locator('#symbolChars').fill('#');
+  await expect(note).toHaveText('Only 1 result is possible with these options, so the list has 1 instead of 200.');
+  await expect(page.locator('#results > li')).toHaveCount(1);
+});

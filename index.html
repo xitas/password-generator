@@ -77,6 +77,7 @@
 
       <div class="clip">
         <label class="many" for="howMany">How many <input type="number" id="howMany" min="1" max="500" value="1"></label>
+        <label class="check" for="distinct" id="distinctField" hidden><input type="checkbox" id="distinct"> No repeats in the list</label>
         <label class="check" for="clearClip"><input type="checkbox" id="clearClip"> Clear the clipboard 30 seconds after copying</label>
         <!-- clipNote is announced; the countdown beside it only shows, so it isn't read out every second. -->
         <p class="hint clip-line"><span id="clipNote" role="status"></span> <span id="clipCountdown" class="countdown" aria-hidden="true"></span></p>
@@ -326,13 +327,14 @@
       5. assets/js/passphrase.js          Passphrase       random words joined by a separator
       6. assets/js/pronounceable.js       Pronounceable    passwords made of syllables
       7. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
-      8. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
-      9. assets/js/export.js              Exporter         a list of results as .txt and .csv
-     10. assets/js/settings.js            Settings         saves and loads the options, never a password
-     11. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-     12. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+      8. assets/js/batch.js               Batch            several results at once, with or without repeats
+      9. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+     10. assets/js/export.js              Exporter         a list of results as .txt and .csv
+     11. assets/js/settings.js            Settings         saves and loads the options, never a password
+     12. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+     13. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-     13. assets/js/app.js                 App
+     14. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
@@ -341,6 +343,7 @@
   <script src="assets/js/passphrase.js" defer></script>
   <script src="assets/js/pronounceable.js" defer></script>
   <script src="assets/js/pin.js" defer></script>
+  <script src="assets/js/batch.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
   <script src="assets/js/export.js" defer></script>
   <script src="assets/js/settings.js" defer></script>

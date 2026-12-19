@@ -28,7 +28,7 @@ test('saves under password-generator.settings', () => {
     'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
     'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym',
     'pinLength', 'pinAvoid', 'pinDates',
-    'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym', 'howMany', 'clearClip']);
+    'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym', 'howMany', 'distinct', 'clearClip']);
   const storage = memoryStorage();
   Settings.save({ mode: 'password', length: '20', upper: true }, () => storage);
   assert.deepEqual(Object.keys(storage.items), ['password-generator.settings']);
@@ -66,7 +66,7 @@ test('round trip of every field, in every mode', () => {
       rulesOn: true, ruleMin: '4', ruleMax: '64', ruleSymbols: '', ruleStart: true, ruleTwice: true, ruleUnique: true,
       ruleUpper: '20', ruleDigits: '1', ruleSymbolsLeast: '2', list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end',
       pinLength: '12', pinAvoid: false, pinDates: true,
-      syllables: '20', shape: 'mixed', prSep: '_', prCap: 'one', prNum: 'between', prNumDigits: '4', prSym: 'end', howMany: '500', clearClip: false, crackOpen: true, ruleSets: []
+      syllables: '20', shape: 'mixed', prSep: '_', prCap: 'one', prNum: 'between', prNumDigits: '4', prSym: 'end', howMany: '500', distinct: true, clearClip: false, crackOpen: true, ruleSets: []
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
@@ -174,7 +174,7 @@ test('each invalid field gets its default; valid ones are kept', () => {
     rulesOn: 1, ruleMin: 3, ruleMax: 12, ruleSymbols: 7, ruleStart: true, ruleTwice: 'on', ruleUnique: null, ruleUpper: 21, ruleDigits: '2', ruleSymbolsLeast: -1,
     list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true,
     pinLength: 3, pinAvoid: 0, pinDates: true,
-    syllables: 3, shape: 'odd', prSep: '', prCap: true, prNum: 'between', prNumDigits: 9, prSym: 1, howMany: 501, clearClip: 'no', crackOpen: 'yes', ruleSets: 'none'
+    syllables: 3, shape: 'odd', prSep: '', prCap: true, prNum: 'between', prNumDigits: 9, prSym: 1, howMany: 501, distinct: 1, clearClip: 'no', crackOpen: 'yes', ruleSets: 'none'
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
@@ -182,7 +182,7 @@ test('each invalid field gets its default; valid ones are kept', () => {
     rulesOn: false, ruleMin: '8', ruleMax: '12', ruleSymbols: '!@#$%^&*-_+=?', ruleStart: true, ruleTwice: false, ruleUnique: false,
     ruleUpper: '0', ruleDigits: '2', ruleSymbolsLeast: '0', list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none',
     pinLength: '6', pinAvoid: true, pinDates: true,
-    syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'between', prNumDigits: '2', prSym: 'none', howMany: '1', clearClip: false, crackOpen: null, ruleSets: []
+    syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'between', prNumDigits: '2', prSym: 'none', howMany: '1', distinct: false, clearClip: false, crackOpen: null, ruleSets: []
   });
 });
 

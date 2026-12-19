@@ -35,7 +35,7 @@ const App = (function () {
     pronounceableSymbols: $('pronounceableSymbols'), pronounceableNote: $('pronounceableNote'), pronounceableStrength: $('pronounceableStrength'),
     symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
     results: $('results'), listTools: $('listTools'), copyAll: $('copyAll'), downloadTxt: $('downloadTxt'), downloadCsv: $('downloadCsv'),
-    clearList: $('clearList'), listNote: $('listNote'), howMany: $('howMany'), eachNote: $('eachNote'),
+    clearList: $('clearList'), listNote: $('listNote'), howMany: $('howMany'), distinct: $('distinct'), distinctField: $('distinctField'), eachNote: $('eachNote'),
     clearClip: $('clearClip'), legend: $('legend'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
@@ -230,8 +230,8 @@ const App = (function () {
   }
 
   /*
-   * What each mode makes with its options: { make, bits }, where make() gives one result and bits
-   * is its exact strength, or { placeholder } when nothing can be made. Also updates the mode's notes.
+   * What each mode makes with its options: { make, count }, where make() gives one of count equally
+   * likely results, or { placeholder } when nothing can be made. Also updates the mode's notes.
    */
   function planPassword() {
     const byRules = el.rulesOn.checked;
@@ -254,7 +254,7 @@ const App = (function () {
     }
     if (pools.length === 0) return { placeholder: 'Choose at least one character type.' };
     const length = Number(el.length.value);
-    return { make: () => Password.make(length, pools, rng), bits: Entropy.passwordBits(length, pools) };
+    return { make: () => Password.make(length, pools, rng), count: Entropy.passwordCount(length, pools) };
   }
 
   /* ---------- Saved site rules ---------- */
@@ -342,7 +342,7 @@ const App = (function () {
       return { placeholder: 'No password can follow these rules.' };
     }
     if (el.symbols.checked && symbols.length === 0) showProblem('Enter at least one symbol the site allows, or turn Symbols off.');
-    return { make: () => Rules.make(plan, rng), bits: Entropy.countBits(plan.count) };
+    return { make: () => Rules.make(plan, rng), count: plan.count };
   }
 
   function planPassphrase() {
@@ -354,7 +354,7 @@ const App = (function () {
       count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
       sym: el.sym.value, symbols: useSymbols(el.sym.value, el.passphraseSymbols, el.passphraseNote, 'passphrases')
     };
-    return { make: () => Passphrase.make(words, options, rng), bits: Entropy.passphraseBits(words.length, options) };
+    return { make: () => Passphrase.make(words, options, rng), count: Entropy.passphraseCount(words.length, options) };
   }
 
   function planPin() {
@@ -365,7 +365,7 @@ const App = (function () {
     const options = { length, avoid: el.pinAvoid.checked, dates: el.pinDates.checked };
     const count = Pin.count(options);
     el.pinNote.textContent = `${count.toLocaleString('en-US')} of ${(10n ** BigInt(length)).toLocaleString('en-US')} PINs are allowed, each equally likely.`;
-    return { make: () => Pin.make(options, rng), bits: Entropy.countBits(count) };
+    return { make: () => Pin.make(options, rng), count };
   }
 
   function planPronounceable() {
@@ -376,10 +376,10 @@ const App = (function () {
       sep: el.prSep.value, cap: el.prCap.value, num: el.prNum.value, digits: Number(el.prNumDigits.value),
       sym: el.prSym.value, symbols: useSymbols(el.prSym.value, el.pronounceableSymbols, el.pronounceableNote, 'pronounceable passwords')
     };
-    const bits = Entropy.pronounceableBits(options, Pronounceable.chunkSizes(options.count).length);
-    const asLong = Math.round(bits / Math.log2(RANDOM_CHARACTERS));
+    const count = Entropy.pronounceableCount(options, Pronounceable.chunkSizes(options.count).length);
+    const asLong = Math.round(Entropy.countBits(count) / Math.log2(RANDOM_CHARACTERS));
     el.pronounceableStrength.textContent = `Pronounceable passwords need to be longer than random ones for the same strength. This one is about as strong as ${asLong} random letters, digits and symbols.`;
-    return { make: () => Pronounceable.make(options, rng, Passphrase.finish), bits };
+    return { make: () => Pronounceable.make(options, rng, Passphrase.finish), count };
   }
 
   function showProblem(text) {
@@ -397,12 +397,19 @@ const App = (function () {
       showPlaceholder(plan.placeholder);
       return;
     }
-    results = Array.from({ length: numberIn(el.howMany) }, plan.make);
-    showAsList(results.length > 1);
+    const n = numberIn(el.howMany);
+    const distinct = el.distinct.checked;
+    el.distinctField.hidden = n === 1;
+    results = Batch.make({ ...plan, n, distinct });
+    showAsList(n > 1);
+    if (results.length < n) {
+      const possible = results.length === 1 ? 'Only 1 result is possible' : `Only ${results.length} different results are possible`;
+      listMessage(`${possible} with these options, so the list has ${results.length} instead of ${n}.`);
+    }
     el.copy.disabled = false;
     el.generate.disabled = false;
     renderOutput();
-    renderStrength(plan.bits);
+    renderStrength(Entropy.countBits(plan.count));
   }
 
   function setMode(next) {
@@ -469,7 +476,7 @@ const App = (function () {
   ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous',
     'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
     'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates',
-    'howMany', 'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
+    'howMany', 'distinct', 'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     // Leaving a number box shows the value in use. It must not make new results: the click that
     // leaves it may be on a Copy or Download button.
