@@ -10,10 +10,13 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
+const Pin = require('../../assets/js/pin.js');
+const Pronounceable = require('../../assets/js/pronounceable.js');
+const Rules = require('../../assets/js/rules.js');
 const words = require('../../assets/js/wordlists/eff-long.js');
 const { makeSequence } = require('../helpers/sequence.js');
-const { chiSquareCritical, chiSquareTail } = require('../helpers/stats.js');
-const { checkInt, checkBig, checkPositions, checkWholePasswords, checkWords, countValid, cellProbabilities } = require('../helpers/checks.js');
+const { chiSquare, chiSquareCritical, chiSquareTail, assertFair } = require('../helpers/stats.js');
+const { checkInt, checkBig, checkPositions, checkWholePasswords, checkWords, eachOf, countValid, cellProbabilities } = require('../helpers/checks.js');
 
 const rng = (seed) => Random.create(makeSequence(seed));
 
@@ -97,6 +100,32 @@ test('the symbol: every symbol and every gap equally often (quick sample)', () =
     const at = parts.findIndex((p) => p !== 'a');
     return `${parts[at]} at ${at}`;
   }, all, 30000);
+});
+
+test('every allowed PIN equally often, in blocks of 100 (quick sample)', () => {
+  // Blocks by first two digits; each holds a known number of allowed PINs.
+  const r = rng(103);
+  const options = { length: 4, avoid: true };
+  const sizes = new Array(100).fill(0);
+  for (let n = 0; n < 10000; n++) if (!Pin.isWeak(String(n).padStart(4, '0'), options)) sizes[Math.floor(n / 100)]++;
+  const total = sizes.reduce((a, b) => a + b, 0);
+  const counts = new Array(100).fill(0);
+  for (let i = 0; i < 60000; i++) counts[Number(Pin.make(options, r).slice(0, 2))]++;
+  assertFair(chiSquare(counts, sizes.map((s) => s / total)), 'PINs');
+});
+
+test('every syllable equally often (quick sample)', () => {
+  const r = rng(104);
+  const syllables = Pronounceable.SYLLABLES.simple;
+  const pick = eachOf(() => Pronounceable.make({ syllables, count: 12, sep: '' }, r, Passphrase.finish).match(/../g));
+  checkWords(pick, syllables, 60000);
+});
+
+test('every password that follows the site rules equally often (quick sample)', () => {
+  const r = rng(105);
+  const plan = Rules.plan({ pools: { upper: ['A', 'B'], digits: ['1', '2', '3'] }, min: 3, max: 4, startLetter: true, noTwice: true });
+  const all = Array.from({ length: Number(plan.count) }, (_, i) => plan.at(BigInt(i)));
+  checkWords(() => Rules.make(plan, r), all, 40000);
 });
 
 test('every word equally often (quick sample)', () => {
