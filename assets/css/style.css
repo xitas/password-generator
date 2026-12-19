@@ -155,7 +155,9 @@ button:focus-visible, select:focus-visible, input:focus-visible, .output:focus-v
 .hint { margin: 0; font-size: 12px; color: var(--muted); }
 .hint.err { color: var(--fg); font-weight: 600; }
 
-/* Time to crack in each scenario */
+/* Time to crack: one line, and a table with each scenario */
+.crack-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.crack-summary strong { color: var(--fg); }
 .crack { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
 .crack caption { padding-bottom: 6px; text-align: left; font-weight: 500; }
 .crack th, .crack td { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }

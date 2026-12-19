@@ -1,7 +1,7 @@
 /*
  * Settings: saves and loads the options, never a password. No DOM.
  *
- *   Settings.save(data[, getStorage])   data: { mode, ...one value per Settings.FIELDS }
+ *   Settings.save(data[, getStorage])   data: { mode, ...one value per Settings.FIELDS, crackOpen }
  *   Settings.load([getStorage])         the saved object, every field checked against what is
  *                                       allowed (invalid ones get their default), or null
  *   Settings.saveTheme(theme[, getStorage]) / Settings.loadTheme([getStorage])
@@ -38,7 +38,8 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none', clearClip: false
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none', clearClip: false,
+    crackOpen: null // the crack-time table: true or false once the user chose, until then by width
   });
   const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
@@ -76,8 +77,9 @@ const Settings = (function () {
     for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'clearClip']) {
       valid[k] = typeof data[k] === 'boolean' ? data[k] : null;
     }
+    valid.crackOpen = typeof data.crackOpen === 'boolean' ? data.crackOpen : null;
     const result = {};
-    for (const k of ['mode', ...FIELDS]) result[k] = valid[k] === null ? DEFAULTS[k] : valid[k];
+    for (const k of ['mode', ...FIELDS, 'crackOpen']) result[k] = valid[k] === null ? DEFAULTS[k] : valid[k];
     return result;
   }
 

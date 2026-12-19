@@ -35,9 +35,17 @@ const sizes = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
             await page.locator('#sym').selectOption('between'); // show every option, the symbol list too
             await page.evaluate(() => document.fonts.ready);
           }
-          const file = path.join(outDir, `${mode}-${scheme}-${sizeName}.png`);
-          await page.screenshot({ path: file, fullPage: true, animations: 'disabled', caret: 'hide' });
-          console.log(path.relative(process.cwd(), file));
+          const shoot = async (name) => {
+            const file = path.join(outDir, `${name}-${scheme}-${sizeName}.png`);
+            await page.screenshot({ path: file, fullPage: true, animations: 'disabled', caret: 'hide' });
+            console.log(path.relative(process.cwd(), file));
+          };
+          await shoot(mode);
+          if (mode === 'passphrase' && sizeName === 'phone') { // closed at first on a phone
+            await page.locator('#crackToggle').click();
+            await page.mouse.move(0, 0);
+            await shoot('crack-table-open');
+          }
         }
         await context.close();
       }

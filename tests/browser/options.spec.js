@@ -100,5 +100,51 @@ test('nothing is wider than a 390 px phone, in both modes', async ({ page }, tes
   expect(await overflow()).toBe(0);
   await page.locator('#modePassphrase').click();
   await page.locator('#sym').selectOption('between');
+  await page.locator('#crackToggle').click(); // the table is closed on phones at first
+  await expect(page.locator('#crackTable')).toBeVisible();
   expect(await overflow()).toBe(0);
 });
+
+test('the crack-time table opens and closes: by width at first, then as chosen, and the line always shows', async ({ page }, testInfo) => {
+  const table = page.locator('#crackTable');
+  const toggle = page.locator('#crackToggle');
+  const savedChoice = () => page.evaluate(() => JSON.parse(localStorage.getItem('password-generator.settings')).crackOpen);
+  const isOpen = async (open) => {
+    await expect(table).toBeVisible({ visible: open });
+    await expect(toggle).toHaveAttribute('aria-expanded', String(open));
+    await expect(toggle).toHaveText(open ? 'Hide attack types' : 'Show all attack types');
+    // The line and the table agree.
+    await expect(page.locator('#crackTime')).toBeVisible();
+    await expect(page.locator('#crackTime')).toHaveText(await table.locator('tbody tr').nth(2).locator('td').last().textContent());
+  };
+  await page.setViewportSize({ width: 599, height: 844 });
+  await page.goto(testInfo.project.metadata.url);
+  await isOpen(false);
+  await page.setViewportSize({ width: 600, height: 844 });
+  await isOpen(true);
+  expect(await savedChoice()).toBeNull(); // nothing chosen yet
+
+  // By keyboard; the choice holds at any width, and the button names what it controls.
+  await expect(toggle).toHaveAttribute('aria-controls', 'crackTable');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await isOpen(false);
+  await expect(toggle).toBeFocused();
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await isOpen(false);
+  expect(await savedChoice()).toBe(false);
+  await page.keyboard.press('Space');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await isOpen(true);
+  expect(await savedChoice()).toBe(true);
+});
+
+for (const [crackOpen, width] of [[true, 390], [false, 1280]]) {
+  test(`a saved choice for the crack-time table is kept: ${crackOpen ? 'open' : 'closed'} at ${width} px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript((open) => localStorage.setItem('password-generator.settings', JSON.stringify({ crackOpen: open })), crackOpen);
+    await page.goto(testInfo.project.metadata.url);
+    await expect(page.locator('#crackTable')).toBeVisible({ visible: crackOpen });
+    await expect(page.locator('#crackToggle')).toHaveAttribute('aria-expanded', String(crackOpen));
+  });
+}

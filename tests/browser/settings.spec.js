@@ -43,7 +43,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await page.locator('#lengthNum').fill('41');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('password-generator.settings')));
   expect(await page.evaluate(() => localStorage.getItem('password-generator'))).toBeNull();
-  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', list: 'long', cap: 'none', num: 'none', numDigits: '2', sym: 'none', clearClip: false });
+  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', list: 'long', cap: 'none', num: 'none', numDigits: '2', sym: 'none', clearClip: false, crackOpen: null });
 
   // And they survive a reload. Chromium from file:// on Linux can lose a localStorage write
   // made just before a reload (the page did save it, as checked above), so not there.
@@ -96,6 +96,7 @@ test('the defaults in Settings match the page as it is written', async ({ page }
     const v = (id) => document.getElementById(id);
     const out = { mode: v('modePassword').getAttribute('aria-pressed') === 'true' ? 'password' : 'passphrase' };
     for (const k of Settings.FIELDS) out[k] = v(k).type === 'checkbox' ? v(k).defaultChecked : (v(k).tagName === 'SELECT' ? ([...v(k).options].find((o) => o.defaultSelected) || v(k).options[0]).value : v(k).defaultValue);
+    out.crackOpen = null; // not on the page: it follows the width until the user chooses
     return { page: out, defaults: { ...Settings.DEFAULTS }, maxlength: v('symbolChars').maxLength, max: Settings.MAX_SYMBOL_CHARS };
   });
   expect(page_.page).toEqual(page_.defaults);

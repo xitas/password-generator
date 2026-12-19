@@ -9,7 +9,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - **Two modes:** random passwords and word-based passphrases
 - **Password options:** length from 8 to 64, uppercase, lowercase, numbers and symbols, a custom symbol list, and an option to leave out look-alike characters (`I`, `l`, `1`, `O`, `0`)
 - **Passphrase options:** 3 to 10 words from EFF's long or short word list, choice of separator (or none), capitals (none, each first letter, or one whole word), and an optional number of 1 to 4 digits and symbol, each at the end or between two random words
-- **Exact strength:** entropy in bits, a level word with a segmented meter, and the average time to crack for five kinds of attack
+- **Exact strength:** entropy in bits, a level word with a segmented meter, and the average time to crack for five kinds of attack, in a table that opens and closes
 - **Readable output:** digits are bold and, in passwords, symbols are underlined, so they stand out without relying on color; screen readers get the password as plain text
 - **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
 - Every selected character type appears in the password, and every such password is equally likely

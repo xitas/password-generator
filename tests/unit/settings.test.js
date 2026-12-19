@@ -58,11 +58,11 @@ test('round trip of every field, both modes', () => {
   for (const mode of ['password', 'passphrase']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end', clearClip: false
+      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end', clearClip: false, crackOpen: true
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
-    assert.deepEqual(Object.keys(JSON.parse(storage.items[Settings.KEY])), ['mode', ...Settings.FIELDS]);
+    assert.deepEqual(Object.keys(JSON.parse(storage.items[Settings.KEY])), ['mode', ...Settings.FIELDS, 'crackOpen']);
   }
 });
 
@@ -74,7 +74,7 @@ test('every value earlier versions saved still loads', () => {
     for (const value of values) {
       const data = Settings.load(() => memoryStorage({ [key]: value }));
       assert.deepEqual(data, upgraded(value)); // an option they didn't have gets its default
-      assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS]);
+      assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS, 'crackOpen']);
     }
   }
 });
@@ -162,11 +162,11 @@ test('saved settings are checked when loaded: a value that is not an object', ()
 test('each invalid field gets its default; valid ones are kept', () => {
   const saved = {
     mode: 'other', length: '12', upper: 'yes', lower: false, digits: 1, symbols: true, symbolChars: 'x'.repeat(101),
-    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true, clearClip: 'no'
+    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true, clearClip: 'no', crackOpen: 'yes'
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none', clearClip: false
+    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none', clearClip: false, crackOpen: null
   });
 });
 
@@ -202,4 +202,9 @@ test('the number checkbox saved before step 3 loads as the matching choice', () 
   assert.deepEqual([true, false, 'none', 'end', 'between', 'start'].map((num) => load({ num }).num), ['end', 'none', 'none', 'end', 'between', 'end']);
   assert.equal(load({ num: true }).numDigits, '2'); // it was 0 to 99
   assert.deepEqual(['1', '4', 3, '0', '5', 'x'].map((numDigits) => load({ numDigits }).numDigits), ['1', '4', '3', '2', '2', '2']);
+});
+
+test('the crack-time table: open or closed as chosen, and no choice until there is one', () => {
+  const openOf = (data) => Settings.load(stored(JSON.stringify(data))).crackOpen;
+  assert.deepEqual([{ crackOpen: true }, { crackOpen: false }, { crackOpen: null }, {}, { crackOpen: 1 }].map(openOf), [true, false, null, null, null]);
 });
