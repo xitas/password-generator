@@ -97,6 +97,10 @@ for (const scheme of ['light', 'dark']) {
         await page.locator('#modePassword').click();
         await page.locator('#rulesOn').check();
         await page.locator('#howMany').fill('3');
+      },
+      async () => { // last: it covers the page
+        await page.getByRole('button', { name: 'QR code for number 1' }).click();
+        await expect(page.locator('#qrDialog')).toBeVisible();
       }
     ];
     for (const show of states) {

@@ -76,6 +76,7 @@
       <div class="actions" id="makeActions">
         <button id="generate" class="btn" type="button">Generate new</button>
         <button id="copy" class="ghost" type="button">Copy</button>
+        <button id="qr" class="ghost" type="button" aria-haspopup="dialog">QR code</button>
         <button id="toggle" class="ghost" type="button" aria-pressed="false">Hide</button>
         <span id="copyNote" class="copy-note" role="status" aria-live="polite"></span>
       </div>
@@ -342,6 +343,16 @@
     </footer>
   </main>
 
+  <!-- The code is made when the dialog opens and removed when it closes. -->
+  <dialog id="qrDialog" class="dialog" aria-labelledby="qrTitle" aria-describedby="qrWarning">
+    <h2 id="qrTitle">QR code</h2>
+    <p id="qrWarning">Anyone who can see your screen can scan this.</p>
+    <svg id="qrCode" class="qr" role="img" aria-label="QR code" shape-rendering="crispEdges"><path/></svg>
+    <!-- The time left is only for the eye: read out every second, it would drown out the rest. -->
+    <p class="hint">Scan it with the camera of your phone. It closes by itself after 60 seconds<span aria-hidden="true">: <span id="qrCountdown" class="countdown"></span></span>.</p>
+    <button type="button" data-close autofocus>Close</button>
+  </dialog>
+
   <!--
     Plain scripts, run in this order (defer keeps it), each exposing one global.
     Pure logic, no DOM:
@@ -356,11 +367,12 @@
       9. assets/js/check.js               Checker          how strong an existing password is
      10. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
      11. assets/js/export.js              Exporter         a list of results as .txt and .csv
-     12. assets/js/settings.js            Settings         saves and loads the options, never a password
-     13. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-     14. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+     12. assets/js/qr.js                  Qr               a text as a QR code
+     13. assets/js/settings.js            Settings         saves and loads the options, never a password
+     14. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+     15. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-     15. assets/js/app.js                 App
+     16. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
@@ -373,6 +385,7 @@
   <script src="assets/js/check.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
   <script src="assets/js/export.js" defer></script>
+  <script src="assets/js/qr.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
   <script src="assets/js/wordlists/eff-long.js" defer></script>
   <script src="assets/js/wordlists/eff-short.js" defer></script>

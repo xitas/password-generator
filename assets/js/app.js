@@ -26,6 +26,7 @@ const App = (function () {
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
     checkBox: $('checkBox'), checkInput: $('checkInput'), checkShow: $('checkShow'), checkStatus: $('checkStatus'), checkPieces: $('checkPieces'), checkAdvice: $('checkAdvice'),
     makeActions: $('makeActions'), makeOptions: $('makeOptions'), crackCaption: $('crackCaption'),
+    qr: $('qr'), qrDialog: $('qrDialog'), qrTitle: $('qrTitle'), qrCode: $('qrCode'), qrCountdown: $('qrCountdown'),
     lengthField: $('lengthField'), rulesOn: $('rulesOn'), rulesPanel: $('rulesPanel'), ruleMin: $('ruleMin'), ruleMax: $('ruleMax'),
     ruleSymbols: $('ruleSymbols'), ruleStart: $('ruleStart'), ruleTwice: $('ruleTwice'), ruleUnique: $('ruleUnique'),
     ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
@@ -191,10 +192,11 @@ const App = (function () {
 
   function resultRow(value, i) {
     const item = document.createElement('li');
-    item.innerHTML = '<div class="result-row"><span class="value" aria-hidden="true"></span><span class="sr-only"></span><button type="button">Copy</button></div>';
-    const [shown, read, button] = item.firstChild.children;
+    item.innerHTML = '<div class="result-row"><span class="value" aria-hidden="true"></span><span class="sr-only"></span><button type="button">Copy</button><button type="button" data-qr aria-haspopup="dialog">QR</button></div>';
+    const [shown, read, button, qr] = item.firstChild.children;
     show(value, shown, read);
     button.setAttribute('aria-label', `Copy number ${i + 1}`);
+    qr.setAttribute('aria-label', `QR code for number ${i + 1}`);
     return item;
   }
 
@@ -212,6 +214,7 @@ const App = (function () {
     el.listTools.hidden = !list;
     el.eachNote.hidden = !list;
     el.copy.hidden = list;
+    el.qr.hidden = list; // each result in the list has its own
     if (!list) el.results.replaceChildren();
   }
 
@@ -233,6 +236,7 @@ const App = (function () {
     el.outputShown.appendChild(p);
     el.outputText.textContent = text;
     el.copy.disabled = true;
+    el.qr.disabled = true;
     el.generate.disabled = true;
     renderNoStrength();
   }
@@ -416,6 +420,7 @@ const App = (function () {
       listMessage(`${possible} with these options, so the list has ${results.length} instead of ${n}.`);
     }
     el.copy.disabled = false;
+    el.qr.disabled = false;
     el.generate.disabled = false;
     renderOutput();
     renderStrength(Entropy.countBits(plan.count));
@@ -622,6 +627,55 @@ const App = (function () {
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearCheck('Cleared, because the page was hidden.'); });
   window.addEventListener('pagehide', () => clearCheck(''));
 
+  /* ---------- QR code ----------
+     Made when asked for, and gone when the dialog closes: by its button, Escape, after 60 seconds
+     or when the page is left. */
+  const QR_OPEN = 60; // seconds
+  let qrLibrary = null; // a promise, once a code was asked for
+  let qrOpen = null;    // { endsAt, ticker } while the dialog is open
+
+  function showQr(text, title) {
+    qrLibrary = qrLibrary || loadScripts(['assets/js/vendor/qrcode-generator/qrcode.js']).then(() => window.qrcode);
+    qrLibrary.then((qrcode) => {
+      if (document.querySelector('dialog[open]')) return;
+      const matrix = Qr.matrix(qrcode, text);
+      const size = matrix.length + 2 * Qr.QUIET;
+      el.qrCode.setAttribute('viewBox', `${-Qr.QUIET} ${-Qr.QUIET} ${size} ${size}`);
+      el.qrCode.firstElementChild.setAttribute('d', Qr.svgPath(matrix));
+      el.qrCode.setAttribute('aria-label', title);
+      el.qrTitle.textContent = title;
+      el.qrDialog.showModal();
+      qrOpen = { endsAt: Date.now() + QR_OPEN * 1000, ticker: setInterval(tickQr, 1000) };
+      tickQr();
+    }).catch(() => {
+      qrLibrary = null; // try again next time
+      el.copyNote.textContent = 'The QR code could not be made. Reload the page to try again.';
+    });
+  }
+
+  function tickQr() {
+    if (!qrOpen) return;
+    const left = Math.ceil((qrOpen.endsAt - Date.now()) / 1000);
+    if (left > 0) {
+      el.qrCountdown.textContent = `${left} s left`;
+      return;
+    }
+    el.qrDialog.close();
+    el.copyNote.textContent = `The QR code closed after ${QR_OPEN} seconds.`;
+  }
+
+  el.qrDialog.addEventListener('close', () => {
+    if (qrOpen) clearInterval(qrOpen.ticker);
+    qrOpen = null;
+    el.qrCode.firstElementChild.removeAttribute('d');
+  });
+  el.qr.addEventListener('click', () => showQr(results[0], 'QR code'));
+  document.addEventListener('visibilitychange', tickQr); // timers of a hidden page can be late
+  window.addEventListener('pagehide', () => el.qrDialog.close());
+  document.querySelectorAll('[data-close]').forEach((button) => {
+    button.addEventListener('click', () => button.closest('dialog').close());
+  });
+
   /* ---------- Clearing the clipboard ----------
      An option, off by default. Turning it on asks the browser, right then, to let the page read
      the clipboard; refused or impossible (Firefox, Safari), the option goes back off with a note.
@@ -790,6 +844,10 @@ const App = (function () {
     const button = e.target.closest('button');
     if (!button) return;
     const i = Array.from(el.results.children).indexOf(button.closest('li'));
+    if ('qr' in button.dataset) {
+      showQr(results[i], `QR code for number ${i + 1}`);
+      return;
+    }
     copyText(results[i], button, `Copied number ${i + 1}`, () => {
       if (hidden) el.toggle.click();
       select(el.results.children[i].querySelector('.value'));

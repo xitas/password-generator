@@ -9,6 +9,7 @@ const path = require('node:path');
 
 const folder = path.join(__dirname, '..', '..', 'assets', 'js', 'vendor');
 const FILES = {
+  'qrcode-generator/qrcode.js': '79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c',
   'zxcvbn-ts/core.js': 'd6f1d29f7e9b89d5b8aa0195d01a5ddecc9eb56180a8748efd904265148e19aa',
   'zxcvbn-ts/language-common.js': '4541249ca2e666230b9a5ca729162ce7feb0891255ec92914a7f173dc507843a',
   'zxcvbn-ts/language-en.js': '8097ebef4edc2ecd3a501658b96ad3f52b92483dd733fceeb8c9af1c7ff27068',

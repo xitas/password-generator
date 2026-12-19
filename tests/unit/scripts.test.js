@@ -20,6 +20,7 @@ const ORDER = [
   ['assets/js/check.js', 'Checker'],
   ['assets/js/entropy.js', 'Entropy'],
   ['assets/js/export.js', 'Exporter'],
+  ['assets/js/qr.js', 'Qr'],
   ['assets/js/settings.js', 'Settings'],
   ['assets/js/wordlists/eff-long.js', 'WordlistLong'],
   ['assets/js/wordlists/eff-short.js', 'WordlistShort'],
