@@ -10,6 +10,7 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
+const Pronounceable = require('../../assets/js/pronounceable.js');
 const Pin = require('../../assets/js/pin.js');
 const Entropy = require('../../assets/js/entropy.js');
 const LISTS = { long: require('../../assets/js/wordlists/eff-long.js'), short: require('../../assets/js/wordlists/eff-short.js') };
@@ -18,7 +19,7 @@ const golden = require('../fixtures/golden.json');
 
 
 test('every recorded combination is reproduced by the modules', () => {
-  assert.equal(golden.combos.length, 247);
+  assert.equal(golden.combos.length, 283);
   golden.combos.forEach(({ input: c, expected }, i) => {
     const what = `combo ${i}: ${JSON.stringify(c)}`;
     const rng = Random.create(makeSequence(c.seed));
@@ -32,6 +33,13 @@ test('every recorded combination is reproduced by the modules', () => {
       }
       value = Password.make(c.length, pools, rng);
       bits = Entropy.passwordBits(c.length, pools);
+    } else if (c.mode === 'pronounceable') {
+      const options = {
+        syllables: Pronounceable.SYLLABLES[c.shape], count: c.syllables, sep: c.prSep, cap: c.prCap, num: c.prNum,
+        digits: c.prNumDigits, sym: c.prSym, symbols: Charsets.passphraseSymbols(c.symbolChars).symbols
+      };
+      value = Pronounceable.make(options, rng, Passphrase.finish);
+      bits = Entropy.pronounceableBits(options, Pronounceable.chunkSizes(c.syllables).length);
     } else if (c.mode === 'pin') {
       const options = { length: c.pinLength, avoid: c.pinAvoid, dates: c.pinDates };
       value = Pin.make(options, rng);

@@ -13,6 +13,7 @@ const ORDER = [
   ['assets/js/charsets.js', 'Charsets'],
   ['assets/js/password.js', 'Password'],
   ['assets/js/passphrase.js', 'Passphrase'],
+  ['assets/js/pronounceable.js', 'Pronounceable'],
   ['assets/js/pin.js', 'Pin'],
   ['assets/js/entropy.js', 'Entropy'],
   ['assets/js/settings.js', 'Settings'],

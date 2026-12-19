@@ -61,6 +61,19 @@ function combos() {
       list.push({ mode: 'pin', pinLength, pinAvoid, pinDates, seed: seed++ });
     }
   }
+
+  // Pronounceable: every separator, capitalization, number and symbol place, both kinds of syllable.
+  for (const prSep of ['-', ' ', '.', '_']) {
+    for (const prCap of ['none', 'first', 'one']) {
+      for (const prNum of ['none', 'end', 'between']) {
+        const prSym = ['none', 'end', 'between'][seed % 3];
+        list.push({
+          mode: 'pronounceable', syllables: 4 + (seed % 17), shape: seed % 2 ? 'simple' : 'mixed', prSep, prCap, prNum,
+          prNumDigits: (seed % 4) + 1, prSym, symbolChars: DEFAULT_SYMBOLS, seed: seed++
+        });
+      }
+    }
+  }
   return list;
 }
 

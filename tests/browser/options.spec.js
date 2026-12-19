@@ -171,3 +171,27 @@ test('PINs: length, weak ones and dates left out, and the exact count', async ({
   await expect(page.locator('#pinDates')).toBeHidden();
   await expect(note).toHaveText('10,000 of 10,000 PINs are allowed, each equally likely.');
 });
+
+test('pronounceable passwords: syllables, capitals, number, symbol and the note about length', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  await page.getByRole('tab', { name: 'Pronounceable' }).click();
+  const output = page.locator('#outputText');
+  const note = page.locator('#pronounceableStrength');
+  await expect(output).toHaveText(/^([^aeiou][aeiou]){3}(-([^aeiou][aeiou]){3}){3}-\d\d$/);
+  await expect(page.locator('#bits')).toHaveText('84 bits of entropy'); // 12 x 6.4 + 6.6
+  await expect(note).toHaveText(/need to be longer than random ones .* about as strong as 13 random/);
+  await expect(page.locator('#outputShown .s')).toHaveCount(0); // separators aren't underlined
+
+  await page.locator('#syllables').fill('4');
+  await page.locator('#shape').selectOption('mixed');
+  await page.locator('#prCap').selectOption('one');
+  await page.locator('#prSep').selectOption('.');
+  await page.locator('#prNum').selectOption('none');
+  await expect(page.locator('#prNumDigits')).toBeHidden();
+  await expect(output).toHaveText(/^([A-Z]+\.[a-z]+|[a-z]+\.[A-Z]+)$/);
+  await expect(page.locator('#bits')).toHaveText('39 bits of entropy'); // 4 x 9.58 + 1
+  await page.locator('#prSym').selectOption('end');
+  await page.locator('#pronounceableOpts #symbolChars').fill('~7');
+  await expect(output).toHaveText(/\.~$/);
+  await expect(page.locator('#pronounceableNote')).toHaveText(/^7 is skipped in pronounceable passwords/);
+});

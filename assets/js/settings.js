@@ -39,10 +39,12 @@ const Settings = (function () {
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
     symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none',
     pinLength: '6', pinAvoid: true, pinDates: false,
+    syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'end', prNumDigits: '2', prSym: 'none',
     clearClip: false,
     crackOpen: null // the crack-time table: true or false once the user chose, until then by width
   });
-  const MODES = ['password', 'passphrase', 'pin'];
+  const MODES = ['password', 'passphrase', 'pin', 'pronounceable'];
+  const SHAPES = ['simple', 'mixed'];
   const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
   const CAPS = ['none', 'first', 'one'];
@@ -70,6 +72,8 @@ const Settings = (function () {
     list: oneOf(WORD_LISTS), words: whole(3, 10), sep: oneOf(SEPARATORS), cap: oneOf(CAPS, 'first'),
     num: oneOf(PLACES, 'end'), numDigits: whole(1, 4), sym: oneOf(PLACES),
     pinLength: whole(4, 12), pinAvoid: yesNo, pinDates: yesNo,
+    syllables: whole(4, 20), shape: oneOf(SHAPES), prSep: oneOf(SEPARATORS.slice(0, 4)), prCap: oneOf(CAPS),
+    prNum: oneOf(PLACES), prNumDigits: whole(1, 4), prSym: oneOf(PLACES),
     clearClip: yesNo
   };
   /* The fields that are controls on the page, with the same id. */

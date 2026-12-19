@@ -11,6 +11,8 @@ const App = (function () {
   // Enough words for about 80 bits from each list.
   const LISTS = { long: { words: WordlistLong, enough: 6 }, short: { words: WordlistShort, enough: 8 } };
 
+  const RANDOM_CHARACTERS = 94; // every letter, digit and symbol on a keyboard, to compare with
+
   /* ---------- Secure randomness ---------- */
   const rng = Random.create(); // crypto.getRandomValues
 
@@ -24,6 +26,9 @@ const App = (function () {
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
     pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinNote: $('pinNote'),
+    syllables: $('syllables'), syllablesOut: $('syllablesOut'), shape: $('shape'), prSep: $('prSep'), prCap: $('prCap'), prNum: $('prNum'),
+    prNumDigits: $('prNumDigits'), prNumDigitsField: $('prNumDigitsField'), prSym: $('prSym'),
+    pronounceableSymbols: $('pronounceableSymbols'), pronounceableNote: $('pronounceableNote'), pronounceableStrength: $('pronounceableStrength'),
     symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
     clearClip: $('clearClip'), legend: $('legend'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
@@ -32,7 +37,8 @@ const App = (function () {
   const MODES = {
     password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword },
     passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase },
-    pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin }
+    pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin },
+    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable }
   };
   let mode = 'password';
   let current = '';   // the real value, never saved anywhere
@@ -72,20 +78,22 @@ const App = (function () {
     });
   }
 
-  /* Why a passphrase has no symbol, or which typed characters it skips; '' when all is well. */
-  function passphraseSymbolNote() {
-    if (el.sym.value === 'none') return '';
+  /*
+   * The symbol list for a passphrase or pronounceable password: shown when one is added, with a
+   * note when there is none to add or when typed characters are skipped. Returns the symbols.
+   */
+  function useSymbols(place, slot, note, plural) {
     const { symbols, skipped } = Charsets.passphraseSymbols(el.symbolChars.value);
-    if (symbols.length === 0) return 'There is no symbol to add: enter at least one that isn\'t a letter or digit.';
-    if (skipped.length === 0) return '';
-    return `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped in passphrases: letters and digits could be mistaken for part of a word or the number.`;
-  }
-
-  function passphraseOptions() {
-    return {
-      count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
-      sym: el.sym.value, symbols: Charsets.passphraseSymbols(el.symbolChars.value).symbols
-    };
+    let text = '';
+    if (place !== 'none' && symbols.length === 0) {
+      text = 'There is no symbol to add: enter at least one that isn\'t a letter or digit.';
+    } else if (place !== 'none' && skipped.length > 0) {
+      text = `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped in ${plural}: letters and digits could be mistaken for part of a word or the number.`;
+    }
+    slot.hidden = place === 'none';
+    note.textContent = text;
+    note.hidden = text === '';
+    return symbols;
   }
 
   /* ---------- Strength text ---------- */
@@ -199,12 +207,12 @@ const App = (function () {
   function planPassphrase() {
     el.wordsOut.textContent = el.words.value;
     el.numDigitsField.hidden = el.num.value === 'none';
-    el.passphraseSymbols.hidden = el.sym.value === 'none';
-    el.passphraseNote.textContent = passphraseSymbolNote();
-    el.passphraseNote.hidden = el.passphraseNote.textContent === '';
     const { words, enough } = LISTS[el.list.value];
     el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
-    const options = passphraseOptions();
+    const options = {
+      count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
+      sym: el.sym.value, symbols: useSymbols(el.sym.value, el.passphraseSymbols, el.passphraseNote, 'passphrases')
+    };
     return { make: () => Passphrase.make(words, options, rng), bits: Entropy.passphraseBits(words.length, options) };
   }
 
@@ -216,6 +224,20 @@ const App = (function () {
     const count = Pin.count(options);
     el.pinNote.textContent = `${count.toLocaleString('en-US')} of ${(10n ** BigInt(length)).toLocaleString('en-US')} PINs are allowed, each equally likely.`;
     return { make: () => Pin.make(options, rng), bits: Entropy.countBits(count) };
+  }
+
+  function planPronounceable() {
+    el.syllablesOut.textContent = el.syllables.value;
+    el.prNumDigitsField.hidden = el.prNum.value === 'none';
+    const options = {
+      syllables: Pronounceable.SYLLABLES[el.shape.value], count: Number(el.syllables.value),
+      sep: el.prSep.value, cap: el.prCap.value, num: el.prNum.value, digits: Number(el.prNumDigits.value),
+      sym: el.prSym.value, symbols: useSymbols(el.prSym.value, el.pronounceableSymbols, el.pronounceableNote, 'pronounceable passwords')
+    };
+    const bits = Entropy.pronounceableBits(options, Pronounceable.chunkSizes(options.count).length);
+    const asLong = Math.round(bits / Math.log2(RANDOM_CHARACTERS));
+    el.pronounceableStrength.textContent = `Pronounceable passwords need to be longer than random ones for the same strength. This one is about as strong as ${asLong} random letters, digits and symbols.`;
+    return { make: () => Pronounceable.make(options, rng, Passphrase.finish), bits };
   }
 
   function showProblem(text) {
@@ -255,7 +277,8 @@ const App = (function () {
 
   /* One symbol list for every mode: the field sits with the options in use. */
   function placeSymbolField() {
-    if (mode === 'passphrase') el.passphraseSymbols.append(el.symbolField);
+    const slot = { passphrase: el.passphraseSymbols, pronounceable: el.pronounceableSymbols }[mode];
+    if (slot) slot.append(el.symbolField);
     else el.symbolsNote.before(el.symbolField);
   }
 
@@ -297,7 +320,8 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates'].forEach((k) => {
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates',
+    'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
   });

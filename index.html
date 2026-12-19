@@ -46,6 +46,7 @@
       <button id="modePassword" type="button" role="tab" aria-selected="true" aria-controls="passwordOpts">Password</button>
       <button id="modePassphrase" type="button" role="tab" aria-selected="false" aria-controls="passphraseOpts" tabindex="-1">Passphrase</button>
       <button id="modePin" type="button" role="tab" aria-selected="false" aria-controls="pinOpts" tabindex="-1">PIN</button>
+      <button id="modePronounceable" type="button" role="tab" aria-selected="false" aria-controls="pronounceableOpts" tabindex="-1">Pronounceable</button>
     </div>
 
     <section class="panel result" aria-label="Result">
@@ -111,7 +112,7 @@
           <label class="check" for="symbols"><input type="checkbox" id="symbols" checked> Symbols</label>
         </div>
 
-        <!-- Shared with passphrases: app.js moves it to passphraseSymbols while that mode uses it. -->
+        <!-- Shared by the modes: app.js moves it to the options of the mode that uses it. -->
         <label class="col" for="symbolChars" id="symbolField">Symbols to use
           <input type="text" id="symbolChars" value="!@#$%^&*-_+=?" maxlength="100" autocomplete="off" spellcheck="false">
         </label>
@@ -194,6 +195,63 @@
         <p id="pinNote" class="hint"></p>
         <p class="hint">A PIN is only safe where wrong guesses are limited, such as on a phone or a bank card.</p>
       </div>
+
+      <div id="pronounceableOpts" class="group" role="tabpanel" aria-labelledby="modePronounceable" hidden>
+        <label class="col" for="syllables">
+          <span class="row">Syllables <output id="syllablesOut" for="syllables">12</output></span>
+          <input type="range" id="syllables" min="4" max="20" value="12">
+        </label>
+
+        <div class="two">
+          <label class="col" for="shape">Kind of syllables
+            <select id="shape">
+              <option value="simple">Simple, like ba</option>
+              <option value="mixed">Mixed, like ba or bak</option>
+            </select>
+          </label>
+          <label class="col" for="prSep">Separator
+            <select id="prSep">
+              <option value="-">Hyphen ( - )</option>
+              <option value=" ">Space</option>
+              <option value=".">Dot ( . )</option>
+              <option value="_">Underscore ( _ )</option>
+            </select>
+          </label>
+          <label class="col" for="prCap">Capitals
+            <select id="prCap">
+              <option value="none">None</option>
+              <option value="first">First letter of each part</option>
+              <option value="one">One random part in capitals</option>
+            </select>
+          </label>
+          <label class="col" for="prNum">Number
+            <select id="prNum">
+              <option value="none">None</option>
+              <option value="end" selected>At the end</option>
+              <option value="between">Between two parts</option>
+            </select>
+          </label>
+          <label class="col" for="prNumDigits" id="prNumDigitsField">Digits in the number
+            <select id="prNumDigits">
+              <option value="1">1 digit</option>
+              <option value="2" selected>2 digits</option>
+              <option value="3">3 digits</option>
+              <option value="4">4 digits</option>
+            </select>
+          </label>
+          <label class="col" for="prSym">Symbol
+            <select id="prSym">
+              <option value="none">None</option>
+              <option value="end">At the end</option>
+              <option value="between">Between two parts</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="pronounceableSymbols" class="group" hidden></div>
+        <p id="pronounceableNote" class="hint" role="status" hidden></p>
+        <p id="pronounceableStrength" class="hint"></p>
+      </div>
     </section>
 
     <footer class="foot">
@@ -208,18 +266,20 @@
       2. assets/js/charsets.js            Charsets         character sets and look-alike filtering
       3. assets/js/password.js            Password         random passwords from character pools
       4. assets/js/passphrase.js          Passphrase       random words joined by a separator
-      5. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
-      6. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
-      7. assets/js/settings.js            Settings         saves and loads the options, never a password
-      8. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-      9. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+      5. assets/js/pronounceable.js       Pronounceable    passwords made of syllables
+      6. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
+      7. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+      8. assets/js/settings.js            Settings         saves and loads the options, never a password
+      9. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+     10. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-     10. assets/js/app.js                 App
+     11. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
   <script src="assets/js/password.js" defer></script>
   <script src="assets/js/passphrase.js" defer></script>
+  <script src="assets/js/pronounceable.js" defer></script>
   <script src="assets/js/pin.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
