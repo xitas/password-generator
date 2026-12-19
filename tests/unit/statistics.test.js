@@ -10,7 +10,7 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
-const words = require('../../assets/js/wordlists/current.js');
+const words = require('../../assets/js/wordlists/eff-long.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { chiSquareCritical, chiSquareTail } = require('../helpers/stats.js');
 const { checkInt, checkPositions, checkWholePasswords, checkWords, countValid, cellProbabilities } = require('../helpers/checks.js');
@@ -68,5 +68,5 @@ test('every character as often as expected at every position (quick sample)', ()
 
 test('every word equally often (quick sample)', () => {
   const r = rng(99);
-  checkWords(() => Passphrase.make(words, 1, ' ', false, false, r), words, 100000);
+  checkWords(() => Passphrase.make(words, 1, ' ', false, false, r), words, 200000);
 });

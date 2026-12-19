@@ -20,7 +20,7 @@ test('password bits: one type is length × log2(size); with more, only passwords
 test('passphrase bits: words × log2(list size), plus log2(100) for the number', () => {
   assert.equal(Entropy.passphraseBits(4, 1024, false), 40);
   assert.equal(Entropy.passphraseBits(4, 1024, true), 40 + Math.log2(100));
-  assert.equal(Entropy.passphraseBits(5, 666, false), 5 * Math.log2(666));
+  assert.equal(Entropy.passphraseBits(6, 7776, false), 6 * Math.log2(7776));
 });
 
 test('every level boundary: label, bits text and time to crack, under and at it', () => {

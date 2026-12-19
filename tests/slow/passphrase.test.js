@@ -1,19 +1,31 @@
 'use strict';
 
-/* Every word in the list, and every number, comes up equally often. 2-minute timeout each. */
+/* Every word in the lists, and every number, comes up equally often. 2-minute timeout each. */
 const test = require('node:test');
 const Random = require('../../assets/js/random.js');
 const Passphrase = require('../../assets/js/passphrase.js');
-const words = require('../../assets/js/wordlists/current.js');
 const { bufferedSecureSource } = require('../helpers/stats.js');
-const { checkWords } = require('../helpers/checks.js');
+const { checkWords, eachOf } = require('../helpers/checks.js');
 
 const TIMEOUT = { timeout: 120000 };
+const LISTS = {
+  long: require('../../assets/js/wordlists/eff-long.js'),
+  short: require('../../assets/js/wordlists/eff-short.js')
+};
 
-test('every word in the list is picked equally often, at every position of a passphrase', TIMEOUT, () => {
+for (const [name, words] of Object.entries(LISTS)) {
+  test(`${name} list: every word is picked equally often`, TIMEOUT, () => {
+    const rng = Random.create(bufferedSecureSource());
+    // All six words of 2 million passphrases: enough to notice one doubled word in 7,776.
+    const pick = eachOf(() => Passphrase.make(words, 6, ' ', false, false, rng).split(' '));
+    checkWords(pick, words, 12000000);
+  });
+}
+
+test('every word is picked equally often at the first and the last position', TIMEOUT, () => {
   const rng = Random.create(bufferedSecureSource());
-  for (const position of [0, 4]) {
-    checkWords(() => Passphrase.make(words, 5, ' ', false, false, rng).split(' ')[position], words, 2000000);
+  for (const position of [0, 5]) {
+    checkWords(() => Passphrase.make(LISTS.short, 6, ' ', false, false, rng).split(' ')[position], LISTS.short, 1000000);
   }
 });
 

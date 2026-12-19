@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Random = require('../../assets/js/random.js');
 const Passphrase = require('../../assets/js/passphrase.js');
-const words = require('../../assets/js/wordlists/current.js');
+const words = require('../../assets/js/wordlists/eff-long.js');
 const { makeSequence } = require('../helpers/sequence.js');
 const { listSource } = require('../helpers/sources.js');
 
@@ -44,7 +44,7 @@ test('capitalization changes only the first letter', () => {
 
 test('picks the requested number of words from the list, 3 to 10', () => {
   for (let count = 3; count <= 10; count++) {
-    for (const sep of ['-', ' ', '.', '_']) {
+    for (const sep of [' ', '.', '_']) { // not '-': a few words contain one
       const parts = Passphrase.make(words, count, sep, false, false, Random.create(makeSequence(count))).split(sep);
       assert.equal(parts.length, count);
       parts.forEach((w) => assert.ok(words.includes(w), w));
@@ -58,7 +58,7 @@ test('with real words: every option combination has the right shape', () => {
     for (const cap of [false, true]) {
       for (const num of [false, true]) {
         const p = Passphrase.make(words, 5, sep, cap, num, Random.create(makeSequence(seed++)));
-        const word = cap ? '[A-Z][a-z]+' : '[a-z]+';
+        const word = cap ? '[A-Z][a-z]+(?:-[a-z]+)?' : '[a-z]+(?:-[a-z]+)?';
         const escaped = sep.replace(/[.\-]/g, '\\$&');
         const shape = new RegExp(`^${word}(${escaped}${word}){4}${num ? `${escaped}(\\d|[1-9]\\d)` : ''}$`);
         assert.match(p, shape, JSON.stringify({ sep, cap, num }));

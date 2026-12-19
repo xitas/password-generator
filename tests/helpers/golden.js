@@ -42,7 +42,7 @@ function combos() {
     for (const cap of [false, true]) {
       for (const num of [false, true]) {
         for (const words of [3, 5, 10]) {
-          list.push({ mode: 'passphrase', words, sep, cap, num, seed: seed++ });
+          list.push({ mode: 'passphrase', list: words === 5 ? 'short' : 'long', words, sep, cap, num, seed: seed++ });
         }
       }
     }
@@ -95,6 +95,7 @@ function runCombosInPage(list) {
       setValue('symbolChars', c.symbolChars);
       setValue('length', c.length);
     } else {
+      setValue('list', c.list);
       setValue('words', c.words);
       setValue('sep', c.sep);
       setCheck('cap', c.cap);
@@ -116,7 +117,6 @@ function readExtrasInPage() {
     label: $('strengthLabel').textContent,
     bits: $('bits').textContent,
     crack: $('crack').textContent,
-    wordlistNote: $('wordlistNote').textContent,
     modePassword: $('modePassword').getAttribute('aria-pressed'),
     passwordOptsHidden: $('passwordOpts').hidden,
     passphraseOptsHidden: $('passphraseOpts').hidden
@@ -141,6 +141,7 @@ function readExtrasInPage() {
   const plain = () => ($('outputText') || $('output')).textContent;
   out.hidden = { text: plain(), shown: $('output').textContent.replace(plain(), ''), button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed') };
   $('modePassphrase').click();
+  out.wordlistNote = $('wordlistNote').textContent;
   out.hiddenPassphrase = { text: plain(), label: $('output').getAttribute('aria-label') };
   $('toggle').click();
   out.shown = { button: $('toggle').textContent, pressed: $('toggle').getAttribute('aria-pressed'), html: $('output').innerHTML };

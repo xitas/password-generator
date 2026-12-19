@@ -15,7 +15,7 @@ const Settings = (function () {
 
   const KEY = 'password-generator.settings';
   const OLD_KEY = 'password-generator'; // before step 2; read once, then deleted
-  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num', 'clearClip'];
+  const FIELDS = ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'clearClip'];
 
   function defaultStorage() {
     return localStorage;
@@ -38,8 +38,9 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, words: '5', sep: '-', cap: true, num: true, clearClip: false
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: true, num: true, clearClip: false
   });
+  const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
   const MAX_SYMBOL_CHARS = 100; // also the field's maxlength
 
@@ -55,6 +56,7 @@ const Settings = (function () {
     const valid = {
       mode: ['password', 'passphrase'].includes(data.mode) ? data.mode : null,
       length: wholeNumber(data.length, 8, 64),
+      list: WORD_LISTS.includes(data.list) ? data.list : null,
       words: wholeNumber(data.words, 3, 10),
       sep: SEPARATORS.includes(data.sep) ? data.sep : null,
       symbolChars: typeof data.symbolChars === 'string' && data.symbolChars.length <= MAX_SYMBOL_CHARS ? data.symbolChars : null

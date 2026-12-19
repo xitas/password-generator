@@ -26,7 +26,8 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await expect(page.locator('#num')).not.toBeChecked();
   const words = (await page.locator('#outputText').textContent()).split('.');
   expect(words).toHaveLength(7);
-  words.forEach((w) => expect(w).toMatch(/^[a-z]+$/));
+  words.forEach((w) => expect(w).toMatch(/^[a-z]+(-[a-z]+)?$/));
+  await expect(page.locator('#list')).toHaveValue('long'); // saved before there was a choice
 
   await page.locator('#modePassword').click();
   await expect(page.locator('#length')).toHaveValue('33');
@@ -41,7 +42,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await page.locator('#lengthNum').fill('41');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('password-generator.settings')));
   expect(await page.evaluate(() => localStorage.getItem('password-generator'))).toBeNull();
-  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', clearClip: false });
+  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', list: 'long', clearClip: false });
 
   // And they survive a reload. Chromium from file:// on Linux can lose a localStorage write
   // made just before a reload (the page did save it, as checked above), so not there.
@@ -85,7 +86,7 @@ for (const saved of ['5', '"x"', 'true', '[]']) {
 test('an unknown saved separator falls back to one in the list', async ({ page }, testInfo) => {
   await openWithSaved(page, testInfo, JSON.stringify({ mode: 'passphrase', sep: '%', cap: false, num: false }));
   expect(await page.locator('#sep').evaluate((s) => s.selectedIndex)).toBe(0);
-  await expect(page.locator('#outputText')).toHaveText(/^[a-z]+(-[a-z]+){4}$/);
+  await expect(page.locator('#outputText')).toHaveText(/^[a-z]+(-[a-z]+){5,}$/);
 });
 
 test('the defaults in Settings match the page as it is written', async ({ page }, testInfo) => {

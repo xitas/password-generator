@@ -16,7 +16,7 @@ function memoryStorage(initial = {}) {
 
 test('saves under password-generator.settings', () => {
   assert.equal(Settings.KEY, 'password-generator.settings');
-  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num', 'clearClip']);
+  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'clearClip']);
   const storage = memoryStorage();
   Settings.save({ mode: 'password', length: '20', upper: true }, () => storage);
   assert.deepEqual(Object.keys(storage.items), ['password-generator.settings']);
@@ -33,7 +33,7 @@ test('loads what was saved, or null when nothing was', () => {
 
 test('loads a value written by the original version', () => {
   const old = '{"mode":"password","length":"33","upper":false,"lower":true,"digits":true,"symbols":true,"symbolChars":"#$","ambiguous":true,"words":"5","sep":"-","cap":true,"num":true}';
-  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), { ...JSON.parse(old), clearClip: false });
+  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), { ...Settings.DEFAULTS, ...JSON.parse(old) });
 });
 
 test('blocked storage and bad data are ignored', () => {
@@ -50,7 +50,7 @@ test('round trip of every field, both modes', () => {
   for (const mode of ['password', 'passphrase']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, words: '10', sep: '', cap: false, num: true, clearClip: false
+      ambiguous: true, list: 'short', words: '10', sep: '', cap: false, num: true, clearClip: false
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
@@ -65,7 +65,7 @@ test('every value earlier versions saved still loads', () => {
     assert.ok(values.length > 100);
     for (const value of values) {
       const data = Settings.load(() => memoryStorage({ [key]: value }));
-      assert.deepEqual(data, { clearClip: false, ...JSON.parse(value) }); // an option they didn't have is off
+      assert.deepEqual(data, { ...Settings.DEFAULTS, ...JSON.parse(value) }); // an option they didn't have gets its default
       assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS]);
     }
   }
@@ -154,12 +154,17 @@ test('saved settings are checked when loaded: a value that is not an object', ()
 test('each invalid field gets its default; valid ones are kept', () => {
   const saved = {
     mode: 'other', length: '12', upper: 'yes', lower: false, digits: 1, symbols: true, symbolChars: 'x'.repeat(101),
-    ambiguous: true, words: 7, sep: '%', cap: null, num: false, clearClip: 'no'
+    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, clearClip: 'no'
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, words: '7', sep: '-', cap: true, num: false, clearClip: false
+    ambiguous: true, list: 'long', words: '7', sep: '-', cap: true, num: false, clearClip: false
   });
+});
+
+test('the default passphrase is 6 words from the long list', () => {
+  assert.equal(Settings.DEFAULTS.list, 'long');
+  assert.equal(Settings.DEFAULTS.words, '6');
 });
 
 test('limits: length 8 to 64, words 3 to 10, whole numbers only, symbols up to 100 characters', () => {
@@ -167,7 +172,7 @@ test('limits: length 8 to 64, words 3 to 10, whole numbers only, symbols up to 1
   assert.deepEqual(['8', '64', 8, 64, '7', '65', '12.5', 12.5, ' 20', '1e1', '', true].map(lengthOf),
     ['8', '64', '8', '64', '20', '20', '20', '20', '20', '20', '20', '20']);
   const wordsOf = (words) => Settings.load(stored(JSON.stringify({ words }))).words;
-  assert.deepEqual(['3', '10', '2', '11'].map(wordsOf), ['3', '10', '5', '5']);
+  assert.deepEqual(['3', '10', '2', '11'].map(wordsOf), ['3', '10', '6', '6']);
   assert.equal(Settings.load(stored(JSON.stringify({ symbolChars: 'x'.repeat(100) }))).symbolChars.length, 100);
   assert.equal(Settings.load(stored(JSON.stringify({ symbolChars: '' }))).symbolChars, '');
   for (const sep of Settings.SEPARATORS) assert.equal(Settings.load(stored(JSON.stringify({ sep }))).sep, sep);

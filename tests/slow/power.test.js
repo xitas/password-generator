@@ -9,9 +9,10 @@ const assert = require('node:assert/strict');
 const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Passphrase = require('../../assets/js/passphrase.js');
-const words = require('../../assets/js/wordlists/current.js');
+const LONG = require('../../assets/js/wordlists/eff-long.js');
+const SHORT = require('../../assets/js/wordlists/eff-short.js');
 const { makeSequence } = require('../helpers/sequence.js');
-const { checkInt, checkPositions, checkWholePasswords, checkWords } = require('../helpers/checks.js');
+const { checkInt, checkPositions, checkWholePasswords, checkWords, eachOf } = require('../helpers/checks.js');
 
 const TIMEOUT = { timeout: 120000 };
 const fails = (fn) => assert.throws(fn, /over the limit/);
@@ -70,10 +71,10 @@ test('passwords: leaving out the shuffle is caught', TIMEOUT, () => {
   fails(() => checkPositions(unshuffled, pools, 8, 400000, 'no shuffle'));
 });
 
-test('passphrases: a word in the list twice is caught, and so is one 50 % more likely', TIMEOUT, () => {
+test('passphrases: one doubled word in the long list is caught, and one 50 % more likely in the short list', TIMEOUT, () => {
   const rng = Random.create(makeSequence(7));
-  const twice = words.concat(['zone']);
-  fails(() => checkWords(() => Passphrase.make(twice, 1, ' ', false, false, rng), twice, 2000000));
+  const twice = LONG.concat(['zoom']);
+  fails(() => checkWords(eachOf(() => Passphrase.make(twice, 6, ' ', false, false, rng).split(' ')), twice, 12000000));
   const favorite = { int: (max) => (rng.int(2 * max + 1) === 0 ? 0 : rng.int(max)) }; // word 0 about 50 % more often
-  fails(() => checkWords(() => words[favorite.int(words.length)], words, 2000000));
+  fails(() => checkWords(() => SHORT[favorite.int(SHORT.length)], SHORT, 12000000));
 });

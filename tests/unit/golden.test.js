@@ -11,7 +11,7 @@ const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
 const Entropy = require('../../assets/js/entropy.js');
-const words = require('../../assets/js/wordlists/current.js');
+const LISTS = { long: require('../../assets/js/wordlists/eff-long.js'), short: require('../../assets/js/wordlists/eff-short.js') };
 const { makeSequence } = require('../helpers/sequence.js');
 const golden = require('../fixtures/golden.json');
 
@@ -32,6 +32,7 @@ test('every recorded combination is reproduced by the modules', () => {
       value = Password.make(c.length, pools, rng);
       bits = Entropy.passwordBits(c.length, pools);
     } else {
+      const words = LISTS[c.list];
       value = Passphrase.make(words, c.words, c.sep, c.cap, c.num, rng);
       bits = Entropy.passphraseBits(c.words, words.length, c.num);
     }

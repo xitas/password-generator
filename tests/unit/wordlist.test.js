@@ -31,3 +31,8 @@ for (const { out, name, count, sha256 } of LISTS) {
     assert.equal(crypto.createHash('sha256').update(file).digest('hex'), sha256);
   });
 }
+
+test('the default word list gives at least 12.9 bits per word (7776 words, like a diceware list)', () => {
+  const words = require('../../assets/js/wordlists/eff-long.js');
+  assert.ok(words.length >= 7776, `${words.length} words, ${Math.log2(words.length).toFixed(1)} bits each`);
+});

@@ -1,6 +1,6 @@
 /*
  * App: the page UI. Reads the controls, calls the pure modules (Random, Charsets, Password,
- * Passphrase, Entropy, Settings, WordlistCurrent), renders the result and handles events.
+ * Passphrase, Entropy, Settings, the word lists), renders the result and handles events.
  * The only script that touches the DOM. It starts as soon as it runs (deferred, so the
  * page is parsed by then).
  */
@@ -8,7 +8,8 @@ const App = (function () {
   'use strict';
 
   /* ---------- Data ---------- */
-  const WORDS = WordlistCurrent;
+  // Enough words for about 80 bits from each list.
+  const LISTS = { long: { words: WordlistLong, enough: 6 }, short: { words: WordlistShort, enough: 8 } };
 
   /* ---------- Secure randomness ---------- */
   const rng = Random.create(); // crypto.getRandomValues
@@ -22,7 +23,7 @@ const App = (function () {
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
-    words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote'),
+    list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote'),
     clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
@@ -63,7 +64,7 @@ const App = (function () {
 
   /* Estimated entropy in bits for the current settings. */
   function entropyBits(pools) {
-    if (mode === 'passphrase') return Entropy.passphraseBits(Number(el.words.value), WORDS.length, el.num.checked);
+    if (mode === 'passphrase') return Entropy.passphraseBits(Number(el.words.value), LISTS[el.list.value].words.length, el.num.checked);
     return Entropy.passwordBits(Number(el.length.value), pools);
   }
 
@@ -146,7 +147,9 @@ const App = (function () {
       bits = entropyBits(pools);
     } else {
       el.wordsOut.textContent = el.words.value;
-      current = Passphrase.make(WORDS, Number(el.words.value), el.sep.value, el.cap.checked, el.num.checked, rng);
+      const { words, enough } = LISTS[el.list.value];
+      el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
+      current = Passphrase.make(words, Number(el.words.value), el.sep.value, el.cap.checked, el.num.checked, rng);
       bits = entropyBits([]);
     }
 
@@ -197,7 +200,7 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'words', 'sep', 'cap', 'num'].forEach((k) => {
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
   });
@@ -390,7 +393,6 @@ const App = (function () {
   /* ---------- Start ---------- */
   applyTheme();
   loadSettings();
-  el.wordlistNote.textContent = 'Words are picked at random from a list of ' + WORDS.length + ' (about ' + Math.log2(WORDS.length).toFixed(1) + ' bits per word). Use 6 or more words for important accounts.';
   setMode(mode);
 
   return Object.freeze({ generate, setMode });
