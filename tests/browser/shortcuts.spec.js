@@ -147,6 +147,12 @@ test('tooltips name the keys, the buttons keep their names, and it can all be tu
     await expect(page.locator('#generate')).not.toHaveAttribute('aria-keyshortcuts');
     await page.locator('#copy').hover();
     expect(await tip('#copy')).toBe('');
-    if (visit === 1) await page.goto(testInfo.project.metadata.url);
+    if (visit === 1) {
+      const saved = await page.evaluate(() => localStorage.getItem('password-generator.settings'));
+      expect(JSON.parse(saved).shortcuts).toBe(false);
+      // Put back before the page loads: Chromium from file:// on Linux can lose a write made just before.
+      await page.addInitScript((settings) => localStorage.setItem('password-generator.settings', settings), saved);
+      await page.goto(testInfo.project.metadata.url);
+    }
   }
 });
