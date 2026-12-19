@@ -23,14 +23,16 @@ const App = (function () {
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
+    pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinNote: $('pinNote'),
     symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
-    clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
+    clearClip: $('clearClip'), legend: $('legend'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
   /* The modes, in the order of their tabs. plan() is defined with each mode's options below. */
   const MODES = {
     password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword },
-    passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase }
+    passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase },
+    pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin }
   };
   let mode = 'password';
   let current = '';   // the real value, never saved anywhere
@@ -206,6 +208,16 @@ const App = (function () {
     return { make: () => Passphrase.make(words, options, rng), bits: Entropy.passphraseBits(words.length, options) };
   }
 
+  function planPin() {
+    const length = Number(el.pinLength.value);
+    el.pinLengthOut.textContent = el.pinLength.value;
+    el.pinDatesField.hidden = !el.pinAvoid.checked || length !== 4; // the dates are all 4 digits
+    const options = { length, avoid: el.pinAvoid.checked, dates: el.pinDates.checked };
+    const count = Pin.count(options);
+    el.pinNote.textContent = `${count.toLocaleString('en-US')} of ${(10n ** BigInt(length)).toLocaleString('en-US')} PINs are allowed, each equally likely.`;
+    return { make: () => Pin.make(options, rng), bits: Entropy.countBits(count) };
+  }
+
   function showProblem(text) {
     el.optsNote.textContent = text;
     el.optsNote.hidden = false;
@@ -234,6 +246,7 @@ const App = (function () {
       options.hidden = name !== next;
     });
     el.legendSymbols.hidden = next !== 'password';
+    el.legend.hidden = next === 'pin'; // a PIN has only digits
     placeSymbolField();
     el.output.setAttribute('aria-label', MODES[next].label);
     generate();
@@ -284,7 +297,7 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym'].forEach((k) => {
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
   });

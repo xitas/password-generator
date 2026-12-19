@@ -10,6 +10,7 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
+const Pin = require('../../assets/js/pin.js');
 const Entropy = require('../../assets/js/entropy.js');
 const LISTS = { long: require('../../assets/js/wordlists/eff-long.js'), short: require('../../assets/js/wordlists/eff-short.js') };
 const { makeSequence } = require('../helpers/sequence.js');
@@ -17,7 +18,7 @@ const golden = require('../fixtures/golden.json');
 
 
 test('every recorded combination is reproduced by the modules', () => {
-  assert.equal(golden.combos.length, 232);
+  assert.equal(golden.combos.length, 247);
   golden.combos.forEach(({ input: c, expected }, i) => {
     const what = `combo ${i}: ${JSON.stringify(c)}`;
     const rng = Random.create(makeSequence(c.seed));
@@ -31,6 +32,10 @@ test('every recorded combination is reproduced by the modules', () => {
       }
       value = Password.make(c.length, pools, rng);
       bits = Entropy.passwordBits(c.length, pools);
+    } else if (c.mode === 'pin') {
+      const options = { length: c.pinLength, avoid: c.pinAvoid, dates: c.pinDates };
+      value = Pin.make(options, rng);
+      bits = Entropy.countBits(Pin.count(options));
     } else {
       const words = LISTS[c.list];
       const options = { ...c, count: c.words, digits: c.numDigits, symbols: Charsets.passphraseSymbols(c.symbolChars).symbols };

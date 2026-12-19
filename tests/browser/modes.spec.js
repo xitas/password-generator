@@ -3,7 +3,7 @@
 /* The tabs that choose what to generate. */
 const { test, expect } = require('@playwright/test');
 
-const TABS = [['Password', 'passwordOpts'], ['Passphrase', 'passphraseOpts']];
+const TABS = [['Password', 'passwordOpts'], ['Passphrase', 'passphraseOpts'], ['PIN', 'pinOpts']];
 
 test('the modes are a tab list: one tab stop, arrows, Home and End, and each tab shows its options', async ({ page }, testInfo) => {
   await page.goto(testInfo.project.metadata.url);

@@ -45,12 +45,13 @@
     <div class="seg" role="tablist" aria-label="What to generate">
       <button id="modePassword" type="button" role="tab" aria-selected="true" aria-controls="passwordOpts">Password</button>
       <button id="modePassphrase" type="button" role="tab" aria-selected="false" aria-controls="passphraseOpts" tabindex="-1">Passphrase</button>
+      <button id="modePin" type="button" role="tab" aria-selected="false" aria-controls="pinOpts" tabindex="-1">PIN</button>
     </div>
 
     <section class="panel result" aria-label="Result">
       <!-- Shown with digits in bold and symbols underlined; read out as plain text, as a read-only text box. -->
       <div id="output" class="output" role="textbox" aria-readonly="true" tabindex="0" aria-label="Generated password"><span id="outputShown" aria-hidden="true"></span><span id="outputText" class="sr-only"></span></div>
-      <p class="legend" aria-hidden="true">
+      <p class="legend" id="legend" aria-hidden="true">
         <span>Abc letters</span>
         <span><span class="d">123</span> digits in bold</span>
         <span id="legendSymbols"><span class="s">#$%</span> symbols underlined</span>
@@ -182,6 +183,17 @@
         <p id="passphraseNote" class="hint" role="status" hidden></p>
         <p id="wordlistNote" class="hint"></p>
       </div>
+
+      <div id="pinOpts" class="group" role="tabpanel" aria-labelledby="modePin" hidden>
+        <label class="col" for="pinLength">
+          <span class="row">Digits <output id="pinLengthOut" for="pinLength">6</output></span>
+          <input type="range" id="pinLength" min="4" max="12" value="6">
+        </label>
+        <label class="check" for="pinAvoid"><input type="checkbox" id="pinAvoid" checked> Avoid easily guessed PINs <span class="eg">0000 1234 1212 2580</span></label>
+        <label class="check" for="pinDates" id="pinDatesField"><input type="checkbox" id="pinDates"> Also avoid dates <span class="eg">MMDD DDMM 1900–2099</span></label>
+        <p id="pinNote" class="hint"></p>
+        <p class="hint">A PIN is only safe where wrong guesses are limited, such as on a phone or a bank card.</p>
+      </div>
     </section>
 
     <footer class="foot">
@@ -196,17 +208,19 @@
       2. assets/js/charsets.js            Charsets         character sets and look-alike filtering
       3. assets/js/password.js            Password         random passwords from character pools
       4. assets/js/passphrase.js          Passphrase       random words joined by a separator
-      5. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
-      6. assets/js/settings.js            Settings         saves and loads the options, never a password
-      7. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-      8. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+      5. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
+      6. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+      7. assets/js/settings.js            Settings         saves and loads the options, never a password
+      8. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+      9. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-      9. assets/js/app.js                 App
+     10. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
   <script src="assets/js/password.js" defer></script>
   <script src="assets/js/passphrase.js" defer></script>
+  <script src="assets/js/pin.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
   <script src="assets/js/wordlists/eff-long.js" defer></script>

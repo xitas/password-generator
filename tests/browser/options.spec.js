@@ -148,3 +148,26 @@ for (const [crackOpen, width] of [[true, 390], [false, 1280]]) {
     await expect(page.locator('#crackToggle')).toHaveAttribute('aria-expanded', String(crackOpen));
   });
 }
+
+test('PINs: length, weak ones and dates left out, and the exact count', async ({ page }, testInfo) => {
+  await page.goto(testInfo.project.metadata.url);
+  await page.getByRole('tab', { name: 'PIN' }).click();
+  const output = page.locator('#outputText');
+  const note = page.locator('#pinNote');
+  await expect(output).toHaveText(/^\d{6}$/);
+  await expect(page.getByRole('textbox', { name: 'Generated PIN' })).toBeVisible();
+  await expect(page.locator('#legend')).toBeHidden();
+  await expect(page.locator('#pinDates')).toBeHidden(); // dates are 4 digits
+
+  await page.locator('#pinLength').fill('4');
+  await expect(output).toHaveText(/^\d{4}$/);
+  await expect(page.locator('#bits')).toHaveText('13 bits of entropy');
+  const allowed = async () => Number((await note.textContent()).split(' ')[0].replace(',', ''));
+  const withDates = await allowed();
+  expect(withDates).toBeLessThan(9900);
+  await page.locator('#pinDates').check();
+  expect(await allowed()).toBeLessThan(withDates - 600);
+  await page.locator('#pinAvoid').uncheck();
+  await expect(page.locator('#pinDates')).toBeHidden();
+  await expect(note).toHaveText('10,000 of 10,000 PINs are allowed, each equally likely.');
+});

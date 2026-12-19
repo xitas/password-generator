@@ -54,6 +54,13 @@ function combos() {
   for (const symbolChars of ['a1#', 'abc']) {
     list.push({ mode: 'passphrase', list: 'long', words: 6, sep: '-', cap: 'first', num: 'end', numDigits: 2, sym: 'end', symbolChars, seed: seed++ });
   }
+
+  // PINs: every length, with and without weak ones, and dates where they matter.
+  for (const pinLength of [4, 5, 6, 8, 12]) {
+    for (const [pinAvoid, pinDates] of [[false, false], [true, false], [true, true]]) {
+      list.push({ mode: 'pin', pinLength, pinAvoid, pinDates, seed: seed++ });
+    }
+  }
   return list;
 }
 
@@ -98,19 +105,11 @@ function runCombosInPage(list) {
   const results = [];
   for (const c of list) {
     $('mode' + c.mode[0].toUpperCase() + c.mode.slice(1)).click();
-    if (c.mode === 'password') {
-      ['upper', 'lower', 'digits', 'symbols', 'ambiguous'].forEach((k) => setCheck(k, c[k]));
-      setValue('symbolChars', c.symbolChars);
-      setValue('length', c.length);
-    } else {
-      setValue('list', c.list);
-      setValue('words', c.words);
-      setValue('sep', c.sep);
-      setValue('cap', c.cap);
-      setValue('num', c.num);
-      setValue('numDigits', c.numDigits);
-      setValue('sym', c.sym);
-      setValue('symbolChars', c.symbolChars);
+    // The other keys of a combo are the ids of the controls to set.
+    for (const [id, value] of Object.entries(c)) {
+      if (id === 'mode' || id === 'seed') continue;
+      if (typeof value === 'boolean') setCheck(id, value);
+      else setValue(id, value);
     }
     window.__sequence.reset(c.seed);
     $('generate').click();
