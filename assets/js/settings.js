@@ -38,16 +38,23 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: true, num: true, clearClip: false
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: true, clearClip: false
   });
   const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
+  const CAPS = ['none', 'first', 'one'];
   const MAX_SYMBOL_CHARS = 100; // also the field's maxlength
 
   /* A whole number from min to max, as a number or a string of digits; returned as a string. */
   function wholeNumber(value, min, max) {
     const n = typeof value === 'number' ? value : (typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : NaN);
     return Number.isInteger(n) && n >= min && n <= max ? String(n) : null;
+  }
+
+  /* Before step 3, capitalization was a checkbox: on meant the first letter of each word. */
+  function savedCap(value) {
+    if (typeof value === 'boolean') return value ? 'first' : 'none';
+    return CAPS.includes(value) ? value : null;
   }
 
   /* Every field checked; anything missing or not allowed gets its default. */
@@ -59,9 +66,10 @@ const Settings = (function () {
       list: WORD_LISTS.includes(data.list) ? data.list : null,
       words: wholeNumber(data.words, 3, 10),
       sep: SEPARATORS.includes(data.sep) ? data.sep : null,
+      cap: savedCap(data.cap),
       symbolChars: typeof data.symbolChars === 'string' && data.symbolChars.length <= MAX_SYMBOL_CHARS ? data.symbolChars : null
     };
-    for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num', 'clearClip']) {
+    for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'num', 'clearClip']) {
       valid[k] = typeof data[k] === 'boolean' ? data[k] : null;
     }
     const result = {};

@@ -39,7 +39,7 @@ function combos() {
 
   // Every separator, capitalization and number, at three word counts.
   for (const sep of ['-', ' ', '.', '_', '']) {
-    for (const cap of [false, true]) {
+    for (const cap of ['none', 'first', 'one']) {
       for (const num of [false, true]) {
         for (const words of [3, 5, 10]) {
           list.push({ mode: 'passphrase', list: words === 5 ? 'short' : 'long', words, sep, cap, num, seed: seed++ });
@@ -98,7 +98,7 @@ function runCombosInPage(list) {
       setValue('list', c.list);
       setValue('words', c.words);
       setValue('sep', c.sep);
-      setCheck('cap', c.cap);
+      setValue('cap', c.cap);
       setCheck('num', c.num);
     }
     window.__sequence.reset(c.seed);

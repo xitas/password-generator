@@ -17,10 +17,15 @@ test('password bits: one type is length × log2(size); with more, only passwords
   assert.equal(Entropy.passwordBits(8, []), 0);
 });
 
-test('passphrase bits: words × log2(list size), plus log2(100) for the number', () => {
-  assert.equal(Entropy.passphraseBits(4, 1024, false), 40);
-  assert.equal(Entropy.passphraseBits(4, 1024, true), 40 + Math.log2(100));
-  assert.equal(Entropy.passphraseBits(6, 7776, false), 6 * Math.log2(7776));
+test('passphrase bits: log2 of the number of passphrases, for every option', () => {
+  const bits = (options) => Entropy.passphraseBits(1024, { count: 4, ...options });
+  assert.equal(bits({}), 40);
+  assert.equal(bits({ cap: 'first' }), 40); // always the same letters: no choice, no bits
+  assert.equal(bits({ cap: 'one' }), 42); // one of 4 words
+  assert.equal(Entropy.passphraseBits(1024, { count: 8, cap: 'one' }), 83);
+  assert.equal(bits({ num: true }), Math.log2(1024 ** 4 * 100));
+  // The default, 6 words from the long list with a number: 77.5 + 6.6 bits.
+  assert.ok(Math.abs(Entropy.passphraseBits(7776, { count: 6, cap: 'first', num: true }) - (6 * Math.log2(7776) + Math.log2(100))) < 1e-12);
 });
 
 test('every level boundary: label, bits text and time to crack, under and at it', () => {

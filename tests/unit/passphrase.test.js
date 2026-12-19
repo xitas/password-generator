@@ -4,71 +4,71 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Random = require('../../assets/js/random.js');
 const Passphrase = require('../../assets/js/passphrase.js');
+const Entropy = require('../../assets/js/entropy.js');
+const Settings = require('../../assets/js/settings.js');
 const words = require('../../assets/js/wordlists/eff-long.js');
 const { makeSequence } = require('../helpers/sequence.js');
-const { listSource } = require('../helpers/sources.js');
+const { listSource, everyOutcome } = require('../helpers/sources.js');
 
 const LIST = ['alpha', 'beta', 'gamma'];
-const SEPARATORS = ['-', ' ', '.', '_', ''];
+const SEPARATORS = Settings.SEPARATORS;
 
-test('exact output for every separator, capitalization and number', () => {
-  // Draws 2, 0, 1 pick gamma, alpha, beta; the number draw is 42.
-  const expected = {
-    'false,false': ['gamma', 'alpha', 'beta'],
-    'true,false': ['Gamma', 'Alpha', 'Beta'],
-    'false,true': ['gamma', 'alpha', 'beta', '42'],
-    'true,true': ['Gamma', 'Alpha', 'Beta', '42']
-  };
+/* Makes a passphrase of three words from LIST with the given draws, and checks that all are used. */
+function makeWith(draws, options) {
+  const source = listSource(draws);
+  const text = Passphrase.make(LIST, { count: 3, sep: '-', ...options }, Random.create(source));
+  assert.equal(source.used(), draws.length);
+  return text;
+}
+
+test('exact output for every separator and capitalization', () => {
+  // Draws 2, 0, 1 pick gamma, alpha, beta; in 'one' the last draw picks which word.
   for (const sep of SEPARATORS) {
-    for (const cap of [false, true]) {
-      for (const num of [false, true]) {
-        const source = listSource([2, 0, 1, 42]);
-        const got = Passphrase.make(LIST, 3, sep, cap, num, Random.create(source));
-        assert.equal(got, expected[`${cap},${num}`].join(sep), JSON.stringify({ sep, cap, num }));
-        assert.equal(source.used(), num ? 4 : 3);
-      }
-    }
+    assert.equal(makeWith([2, 0, 1], { sep }), ['gamma', 'alpha', 'beta'].join(sep));
+    assert.equal(makeWith([2, 0, 1], { sep, cap: 'first' }), ['Gamma', 'Alpha', 'Beta'].join(sep));
+    assert.equal(makeWith([2, 0, 1, 0], { sep, cap: 'one' }), ['GAMMA', 'alpha', 'beta'].join(sep));
+    assert.equal(makeWith([2, 0, 1, 1], { sep, cap: 'one' }), ['gamma', 'ALPHA', 'beta'].join(sep));
+    assert.equal(makeWith([2, 0, 1, 2], { sep, cap: 'one' }), ['gamma', 'alpha', 'BETA'].join(sep));
   }
 });
 
-test('the number runs from 0 to 99, without leading zeros', () => {
-  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 0]))), 'alpha-0');
-  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 7]))), 'alpha-7');
-  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 99]))), 'alpha-99');
-  assert.equal(Passphrase.make(LIST, 1, '-', false, true, Random.create(listSource([0, 199]))), 'alpha-99'); // 199 % 100
+test('the number runs from 0 to 99 at the end', () => {
+  assert.equal(makeWith([0, 0, 0, 7], { num: true }), 'alpha-alpha-alpha-7');
+  assert.equal(makeWith([0, 0, 0, 99], { num: true, cap: 'first' }), 'Alpha-Alpha-Alpha-99');
 });
 
-test('capitalization changes only the first letter', () => {
-  assert.equal(Passphrase.make(['hello', 'wORLD'], 2, ' ', true, false, Random.create(listSource([0, 1]))), 'Hello WORLD');
+test('capitals change only what they should, hyphenated words included', () => {
+  const make = (cap) => Passphrase.make(['yo-yo'], { count: 2, sep: ' ', cap }, Random.create(listSource([0, 0, 1])));
+  assert.equal(make('first'), 'Yo-yo Yo-yo');
+  assert.equal(make('one'), 'yo-yo YO-YO');
 });
 
 test('picks the requested number of words from the list, 3 to 10', () => {
   for (let count = 3; count <= 10; count++) {
-    for (const sep of [' ', '.', '_']) { // not '-': a few words contain one
-      const parts = Passphrase.make(words, count, sep, false, false, Random.create(makeSequence(count))).split(sep);
-      assert.equal(parts.length, count);
-      parts.forEach((w) => assert.ok(words.includes(w), w));
-    }
-  }
-});
-
-test('with real words: every option combination has the right shape', () => {
-  let seed = 1;
-  for (const sep of SEPARATORS) {
-    for (const cap of [false, true]) {
-      for (const num of [false, true]) {
-        const p = Passphrase.make(words, 5, sep, cap, num, Random.create(makeSequence(seed++)));
-        const word = cap ? '[A-Z][a-z]+(?:-[a-z]+)?' : '[a-z]+(?:-[a-z]+)?';
-        const escaped = sep.replace(/[.\-]/g, '\\$&');
-        const shape = new RegExp(`^${word}(${escaped}${word}){4}${num ? `${escaped}(\\d|[1-9]\\d)` : ''}$`);
-        assert.match(p, shape, JSON.stringify({ sep, cap, num }));
-      }
-    }
+    const parts = Passphrase.make(words, { count, sep: ' ' }, Random.create(makeSequence(count))).split(' ');
+    assert.equal(parts.length, count);
+    parts.forEach((w) => assert.ok(words.includes(w), w));
   }
 });
 
 test('the same sequence gives the same passphrase', () => {
-  const make = (seed) => Passphrase.make(words, 6, '-', true, true, Random.create(makeSequence(seed)));
+  const make = (seed) => Passphrase.make(words, { count: 6, sep: '-', cap: 'one', num: true }, Random.create(makeSequence(seed)));
   assert.equal(make(11), make(11));
   assert.notEqual(make(11), make(12));
+});
+
+test('the strength is exact for every option: all outcomes equally likely, all different, and counted', () => {
+  // Every possible outcome on a small list, with a hyphenated word to tempt the hyphen separator.
+  const small = ['yo-yo', 'cat', 'dog'];
+  for (const sep of SEPARATORS) {
+    for (const cap of ['none', 'first', 'one']) {
+      const options = { count: 3, sep, cap };
+      const what = JSON.stringify(options);
+      const outcomes = everyOutcome((rng) => Passphrase.make(small, options, rng));
+      assert.equal(new Set(outcomes.map((o) => o.ways)).size, 1, `${what}: equally likely`);
+      assert.equal(outcomes[0].ways, outcomes.length, `${what}: every outcome seen`);
+      assert.equal(new Set(outcomes.map((o) => o.text)).size, outcomes.length, `${what}: all different`);
+      assert.ok(Math.abs(Entropy.passphraseBits(small.length, options) - Math.log2(outcomes.length)) < 1e-12, `${what}: strength`);
+    }
+  }
 });

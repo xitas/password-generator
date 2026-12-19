@@ -128,10 +128,17 @@
               <option value="">None</option>
             </select>
           </label>
+
+          <label class="col" for="cap">Capitals
+            <select id="cap">
+              <option value="none">None</option>
+              <option value="first" selected>First letter of each word</option>
+              <option value="one">One random word in capitals</option>
+            </select>
+          </label>
         </div>
 
         <div class="checks">
-          <label class="check" for="cap"><input type="checkbox" id="cap" checked> Capitalize words</label>
           <label class="check" for="num"><input type="checkbox" id="num" checked> Add a number at the end</label>
         </div>
         <p id="wordlistNote" class="hint"></p>

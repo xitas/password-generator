@@ -1,21 +1,30 @@
 /*
- * Passphrase: random words joined by a separator. Pure: no DOM.
+ * Passphrase: random words, with options. Pure: no DOM.
  *
- *   Passphrase.make(words, count, sep, capitalize, withNumber, rng)
- *   words: the word list, rng: from Random.create(). withNumber adds 0 to 99 at the end.
+ *   Passphrase.make(words, options, rng)
+ *   words: the word list, rng: from Random.create().
+ *   options:
+ *     count   how many words
+ *     sep     what goes between the parts, or ''
+ *     cap     'none', 'first' (first letter of each word) or 'one' (one random word in capitals)
+ *     num     true adds 0 to 99 at the end
+ *
+ * Every random choice is uniform, and different choices always give different texts, so every
+ * passphrase is equally likely and Entropy.passphraseBits can count them exactly.
  */
 const Passphrase = (function () {
   'use strict';
 
-  function make(words, count, sep, capitalize, withNumber, rng) {
-    const picked = [];
-    for (let i = 0; i < count; i++) {
-      let w = words[rng.int(words.length)];
-      if (capitalize) w = w.charAt(0).toUpperCase() + w.slice(1);
-      picked.push(w);
+  function make(words, options, rng) {
+    const { count, sep, cap = 'none', num = false } = options;
+    let parts = Array.from({ length: count }, () => words[rng.int(words.length)]);
+    if (cap === 'first') parts = parts.map((w) => w.charAt(0).toUpperCase() + w.slice(1));
+    if (cap === 'one') {
+      const i = rng.int(count);
+      parts[i] = parts[i].toUpperCase();
     }
-    if (withNumber) picked.push(String(rng.int(100)));
-    return picked.join(sep);
+    if (num) parts.push(String(rng.int(100)));
+    return parts.join(sep);
   }
 
   return { make };

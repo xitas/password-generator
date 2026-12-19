@@ -2,7 +2,7 @@
  * Entropy: how strong a password or passphrase is. Pure: no DOM.
  *
  *   Entropy.passwordBits(length, pools)
- *   Entropy.passphraseBits(wordCount, listSize, withNumber)
+ *   Entropy.passphraseBits(listSize, options)   options as for Passphrase.make
  *   Entropy.describe(bits) -> { level, label, bitsText, crackText }
  */
 const Entropy = (function () {
@@ -45,11 +45,16 @@ const Entropy = (function () {
     return count > 0n ? log2Big(count) : 0;
   }
 
-  /* words × log2(list size), plus log2(100) for the number. */
-  function passphraseBits(wordCount, listSize, withNumber) {
-    let bits = wordCount * Math.log2(listSize);
-    if (withNumber) bits += Math.log2(100);
-    return bits;
+  /*
+   * Exact: log2 of the number of passphrases Passphrase.make can give with these options. Each
+   * random choice multiplies the number, because different choices always give different texts.
+   */
+  function passphraseBits(listSize, options) {
+    const { count: wordCount, cap = 'none', num = false } = options;
+    let total = BigInt(listSize) ** BigInt(wordCount);
+    if (cap === 'one') total *= BigInt(wordCount); // which word
+    if (num) total *= 100n;
+    return log2Big(total);
   }
 
   function level(bits) {

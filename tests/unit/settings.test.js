@@ -14,6 +14,13 @@ function memoryStorage(initial = {}) {
   };
 }
 
+/* What a value saved before step 3 loads as: the capitals checkbox became a choice. */
+const upgraded = (value) => {
+  const data = { ...Settings.DEFAULTS, ...JSON.parse(value) };
+  if (typeof data.cap === 'boolean') data.cap = data.cap ? 'first' : 'none';
+  return data;
+};
+
 test('saves under password-generator.settings', () => {
   assert.equal(Settings.KEY, 'password-generator.settings');
   assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'clearClip']);
@@ -26,14 +33,14 @@ test('saves under password-generator.settings', () => {
 test('loads what was saved, or null when nothing was', () => {
   const storage = memoryStorage();
   assert.equal(Settings.load(() => storage), null);
-  const data = { mode: 'passphrase', words: '7', sep: '.', cap: false };
+  const data = { mode: 'passphrase', words: '7', sep: '.', cap: 'none' };
   Settings.save(data, () => storage);
   assert.deepEqual(Settings.load(() => storage), { ...Settings.DEFAULTS, ...data }); // the rest get defaults
 });
 
 test('loads a value written by the original version', () => {
   const old = '{"mode":"password","length":"33","upper":false,"lower":true,"digits":true,"symbols":true,"symbolChars":"#$","ambiguous":true,"words":"5","sep":"-","cap":true,"num":true}';
-  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), { ...Settings.DEFAULTS, ...JSON.parse(old) });
+  assert.deepEqual(Settings.load(() => memoryStorage({ 'password-generator': old })), upgraded(old));
 });
 
 test('blocked storage and bad data are ignored', () => {
@@ -50,7 +57,7 @@ test('round trip of every field, both modes', () => {
   for (const mode of ['password', 'passphrase']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, list: 'short', words: '10', sep: '', cap: false, num: true, clearClip: false
+      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: true, clearClip: false
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
@@ -65,7 +72,7 @@ test('every value earlier versions saved still loads', () => {
     assert.ok(values.length > 100);
     for (const value of values) {
       const data = Settings.load(() => memoryStorage({ [key]: value }));
-      assert.deepEqual(data, { ...Settings.DEFAULTS, ...JSON.parse(value) }); // an option they didn't have gets its default
+      assert.deepEqual(data, upgraded(value)); // an option they didn't have gets its default
       assert.deepEqual(Object.keys(data), ['mode', ...Settings.FIELDS]);
     }
   }
@@ -103,17 +110,17 @@ test('the theme is saved under password-generator.theme, and only a known value 
 test('settings under the old key move to the new one, and the old key is deleted', () => {
   const old = '{"mode":"passphrase","words":"7"}';
   const storage = memoryStorage({ 'password-generator': old });
-  assert.deepEqual(Settings.load(() => storage), { ...Settings.DEFAULTS, ...JSON.parse(old) });
+  assert.deepEqual(Settings.load(() => storage), upgraded(old));
   assert.deepEqual(storage.items, { 'password-generator.settings': old });
   // Read once: the next load finds only the new key.
-  assert.deepEqual(Settings.load(() => storage), { ...Settings.DEFAULTS, ...JSON.parse(old) });
+  assert.deepEqual(Settings.load(() => storage), upgraded(old));
   // When both exist, the new key wins and the old one still goes.
   const both = memoryStorage({ 'password-generator': old, 'password-generator.settings': '{"mode":"password"}' });
   assert.deepEqual(Settings.load(() => both), { ...Settings.DEFAULTS, mode: 'password' });
   assert.deepEqual(Object.keys(both.items), ['password-generator.settings']);
   // A store that can't be written still gives the old settings.
   const readOnly = { getItem: (k) => (k === 'password-generator' ? old : null), setItem: () => { throw new Error('full'); }, removeItem: () => {} };
-  assert.deepEqual(Settings.load(() => readOnly), { ...Settings.DEFAULTS, ...JSON.parse(old) });
+  assert.deepEqual(Settings.load(() => readOnly), upgraded(old));
 });
 
 test('the storage key starts with password-generator.', () => {
@@ -127,7 +134,7 @@ function assertValidSettings(data, what) {
   if ('length' in data) assert.ok(Number(data.length) >= 8 && Number(data.length) <= 64, `${what}: length ${data.length}`);
   if ('words' in data) assert.ok(Number(data.words) >= 3 && Number(data.words) <= 10, `${what}: words ${data.words}`);
   if ('sep' in data) assert.ok(['-', ' ', '.', '_', ''].includes(data.sep), `${what}: separator ${JSON.stringify(data.sep)}`);
-  for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'cap', 'num']) {
+  for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'num']) {
     if (k in data) assert.equal(typeof data[k], 'boolean', `${what}: ${k}`);
   }
   if ('symbolChars' in data) assert.equal(typeof data.symbolChars, 'string', `${what}: symbolChars`);
@@ -158,7 +165,7 @@ test('each invalid field gets its default; valid ones are kept', () => {
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, list: 'long', words: '7', sep: '-', cap: true, num: false, clearClip: false
+    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: false, clearClip: false
   });
 });
 
@@ -182,4 +189,9 @@ test('a missing field gets its default, and nothing saved gives null', () => {
   assert.deepEqual(Settings.load(stored('{}')), { ...Settings.DEFAULTS });
   assert.equal(Settings.load(stored(null)), null);
   assert.equal(Settings.load(stored('null')), null);
+});
+
+test('the capitals checkbox saved before step 3 loads as the matching choice', () => {
+  const capOf = (cap) => Settings.load(stored(JSON.stringify({ cap }))).cap;
+  assert.deepEqual([true, false, 'none', 'first', 'one', 'all', 1].map(capOf), ['first', 'none', 'none', 'first', 'one', 'first', 'first']);
 });

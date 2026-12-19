@@ -66,7 +66,13 @@ test('every character as often as expected at every position (quick sample)', ()
   }
 });
 
+test('the word in capitals: each word equally often (quick sample)', () => {
+  const r = rng(100);
+  const which = () => String(Passphrase.make(words, { count: 6, sep: ' ', cap: 'one' }, r).split(' ').findIndex((w) => w === w.toUpperCase()));
+  checkWords(which, ['0', '1', '2', '3', '4', '5'], 30000);
+});
+
 test('every word equally often (quick sample)', () => {
   const r = rng(99);
-  checkWords(() => Passphrase.make(words, 1, ' ', false, false, r), words, 200000);
+  checkWords(() => Passphrase.make(words, { count: 1, sep: ' ' }, r), words, 200000);
 });

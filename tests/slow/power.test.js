@@ -74,7 +74,7 @@ test('passwords: leaving out the shuffle is caught', TIMEOUT, () => {
 test('passphrases: one doubled word in the long list is caught, and one 50 % more likely in the short list', TIMEOUT, () => {
   const rng = Random.create(makeSequence(7));
   const twice = LONG.concat(['zoom']);
-  fails(() => checkWords(eachOf(() => Passphrase.make(twice, 6, ' ', false, false, rng).split(' ')), twice, 12000000));
+  fails(() => checkWords(eachOf(() => Passphrase.make(twice, { count: 6, sep: ' ' }, rng).split(' ')), twice, 12000000));
   const favorite = { int: (max) => (rng.int(2 * max + 1) === 0 ? 0 : rng.int(max)) }; // word 0 about 50 % more often
   fails(() => checkWords(() => SHORT[favorite.int(SHORT.length)], SHORT, 12000000));
 });

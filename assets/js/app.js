@@ -62,10 +62,8 @@ const App = (function () {
     });
   }
 
-  /* Estimated entropy in bits for the current settings. */
-  function entropyBits(pools) {
-    if (mode === 'passphrase') return Entropy.passphraseBits(Number(el.words.value), LISTS[el.list.value].words.length, el.num.checked);
-    return Entropy.passwordBits(Number(el.length.value), pools);
+  function passphraseOptions() {
+    return { count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.checked };
   }
 
   /* ---------- Strength text ---------- */
@@ -144,13 +142,14 @@ const App = (function () {
         return;
       }
       current = Password.make(Number(el.length.value), pools, rng);
-      bits = entropyBits(pools);
+      bits = Entropy.passwordBits(Number(el.length.value), pools);
     } else {
       el.wordsOut.textContent = el.words.value;
       const { words, enough } = LISTS[el.list.value];
       el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
-      current = Passphrase.make(words, Number(el.words.value), el.sep.value, el.cap.checked, el.num.checked, rng);
-      bits = entropyBits([]);
+      const options = passphraseOptions();
+      current = Passphrase.make(words, options, rng);
+      bits = Entropy.passphraseBits(words.length, options);
     }
 
     el.copy.disabled = false;
