@@ -12,6 +12,7 @@ const ORDER = [
   ['assets/js/random.js', 'Random'],
   ['assets/js/charsets.js', 'Charsets'],
   ['assets/js/password.js', 'Password'],
+  ['assets/js/rules.js', 'Rules'],
   ['assets/js/passphrase.js', 'Passphrase'],
   ['assets/js/pronounceable.js', 'Pronounceable'],
   ['assets/js/pin.js', 'Pin'],

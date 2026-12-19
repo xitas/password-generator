@@ -37,7 +37,10 @@ const Settings = (function () {
   /* What the page starts with; also what replaces any saved value that isn't allowed. */
   const DEFAULTS = Object.freeze({
     mode: 'password', length: '20', upper: true, lower: true, digits: true, symbols: true,
-    symbolChars: '!@#$%^&*-_+=?', ambiguous: false, list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none',
+    symbolChars: '!@#$%^&*-_+=?', ambiguous: false,
+    rulesOn: false, ruleMin: '8', ruleMax: '20', ruleSymbols: '!@#$%^&*-_+=?',
+    ruleStart: false, ruleTwice: false, ruleUnique: false, ruleUpper: '0', ruleDigits: '0', ruleSymbolsLeast: '0',
+    list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none',
     pinLength: '6', pinAvoid: true, pinDates: false,
     syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'end', prNumDigits: '2', prSym: 'none',
     clearClip: false,
@@ -69,6 +72,8 @@ const Settings = (function () {
 
   const CHECKS = {
     length: whole(8, 64), upper: yesNo, lower: yesNo, digits: yesNo, symbols: yesNo, symbolChars: text(MAX_SYMBOL_CHARS), ambiguous: yesNo,
+    rulesOn: yesNo, ruleMin: whole(4, 64), ruleMax: whole(4, 64), ruleSymbols: text(MAX_SYMBOL_CHARS),
+    ruleStart: yesNo, ruleTwice: yesNo, ruleUnique: yesNo, ruleUpper: whole(0, 20), ruleDigits: whole(0, 20), ruleSymbolsLeast: whole(0, 20),
     list: oneOf(WORD_LISTS), words: whole(3, 10), sep: oneOf(SEPARATORS), cap: oneOf(CAPS, 'first'),
     num: oneOf(PLACES, 'end'), numDigits: whole(1, 4), sym: oneOf(PLACES),
     pinLength: whole(4, 12), pinAvoid: yesNo, pinDates: yesNo,

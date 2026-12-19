@@ -24,7 +24,9 @@ const upgraded = (value) => {
 
 test('saves under password-generator.settings', () => {
   assert.equal(Settings.KEY, 'password-generator.settings');
-  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym',
+  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous',
+    'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
+    'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym',
     'pinLength', 'pinAvoid', 'pinDates',
     'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym', 'clearClip']);
   const storage = memoryStorage();
@@ -60,7 +62,9 @@ test('round trip of every field, in every mode', () => {
   for (const mode of ['password', 'passphrase', 'pin', 'pronounceable']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end',
+      ambiguous: true,
+      rulesOn: true, ruleMin: '4', ruleMax: '64', ruleSymbols: '', ruleStart: true, ruleTwice: true, ruleUnique: true,
+      ruleUpper: '20', ruleDigits: '1', ruleSymbolsLeast: '2', list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', sym: 'end',
       pinLength: '12', pinAvoid: false, pinDates: true,
       syllables: '20', shape: 'mixed', prSep: '_', prCap: 'one', prNum: 'between', prNumDigits: '4', prSym: 'end', clearClip: false, crackOpen: true
     };
@@ -166,13 +170,17 @@ test('saved settings are checked when loaded: a value that is not an object', ()
 test('each invalid field gets its default; valid ones are kept', () => {
   const saved = {
     mode: 'other', length: '12', upper: 'yes', lower: false, digits: 1, symbols: true, symbolChars: 'x'.repeat(101),
-    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true,
+    ambiguous: true,
+    rulesOn: 1, ruleMin: 3, ruleMax: 12, ruleSymbols: 7, ruleStart: true, ruleTwice: 'on', ruleUnique: null, ruleUpper: 21, ruleDigits: '2', ruleSymbolsLeast: -1,
+    list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, sym: true,
     pinLength: 3, pinAvoid: 0, pinDates: true,
     syllables: 3, shape: 'odd', prSep: '', prCap: true, prNum: 'between', prNumDigits: 9, prSym: 1, clearClip: 'no', crackOpen: 'yes'
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none',
+    ambiguous: true,
+    rulesOn: false, ruleMin: '8', ruleMax: '12', ruleSymbols: '!@#$%^&*-_+=?', ruleStart: true, ruleTwice: false, ruleUnique: false,
+    ruleUpper: '0', ruleDigits: '2', ruleSymbolsLeast: '0', list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', sym: 'none',
     pinLength: '6', pinAvoid: true, pinDates: true,
     syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'between', prNumDigits: '2', prSym: 'none', clearClip: false, crackOpen: null
   });

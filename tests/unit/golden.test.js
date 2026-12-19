@@ -10,6 +10,7 @@ const Random = require('../../assets/js/random.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
+const Rules = require('../../assets/js/rules.js');
 const Pronounceable = require('../../assets/js/pronounceable.js');
 const Pin = require('../../assets/js/pin.js');
 const Entropy = require('../../assets/js/entropy.js');
@@ -19,13 +20,28 @@ const golden = require('../fixtures/golden.json');
 
 
 test('every recorded combination is reproduced by the modules', () => {
-  assert.equal(golden.combos.length, 283);
+  assert.equal(golden.combos.length, 296);
   golden.combos.forEach(({ input: c, expected }, i) => {
     const what = `combo ${i}: ${JSON.stringify(c)}`;
     const rng = Random.create(makeSequence(c.seed));
     let value;
     let bits;
-    if (c.mode === 'password') {
+    if (c.rulesOn) {
+      const { symbols } = Charsets.passphraseSymbols(c.ruleSymbols);
+      const pools = {};
+      for (const type of Rules.TYPES) [pools[type]] = Charsets.buildPools({ [type]: c[type], symbolChars: symbols.join(''), ambiguous: c.ambiguous });
+      const plan = Rules.plan({
+        pools, min: c.ruleMin, max: c.ruleMax, startLetter: c.ruleStart, noTwice: c.ruleTwice, unique: c.ruleUnique,
+        least: { upper: c.ruleUpper, digits: c.ruleDigits, symbols: c.ruleSymbolsLeast }
+      });
+      assert.equal(plan.problem, expected.note, what);
+      if (plan.problem) {
+        assert.equal(expected.text, 'No password can follow these rules.', what);
+        return;
+      }
+      value = Rules.make(plan, rng);
+      bits = Entropy.countBits(plan.count);
+    } else if (c.mode === 'password') {
       const pools = Charsets.buildPools(c);
       if (pools.length === 0) {
         assert.equal(expected.text, 'Choose at least one character type.', what);

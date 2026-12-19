@@ -74,6 +74,17 @@ function combos() {
       }
     }
   }
+
+  // Site rules, last, as they stay on: one rule at a time, all together, and rules that can't be met.
+  const site = {
+    mode: 'password', rulesOn: true, upper: true, lower: true, digits: true, symbols: true, ambiguous: false,
+    ruleMin: 8, ruleMax: 12, ruleSymbols: '!#$a', ruleStart: false, ruleTwice: false, ruleUnique: false, ruleUpper: 0, ruleDigits: 0, ruleSymbolsLeast: 0
+  };
+  for (const change of [
+    {}, { ruleStart: true }, { ruleTwice: true }, { ruleUnique: true }, { ruleUpper: 3 }, { ruleDigits: 4 }, { ruleSymbolsLeast: 5 }, { symbols: false },
+    { ambiguous: true, ruleTwice: true }, { ruleStart: true, ruleTwice: true, ruleUpper: 2, ruleDigits: 2, ruleSymbolsLeast: 2 },
+    { ruleMin: 64, ruleMax: 64, ruleStart: true, ruleTwice: true, ruleDigits: 20 }, { ruleMax: 8, ruleSymbolsLeast: 10 }, { ruleMin: 12, ruleMax: 8 }
+  ]) list.push({ ...site, ...change, seed: seed++ });
   return list;
 }
 

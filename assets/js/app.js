@@ -24,6 +24,9 @@ const App = (function () {
     crackTime: $('crackTime'), crackToggle: $('crackToggle'), crackTable: $('crackTable'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
+    lengthField: $('lengthField'), rulesOn: $('rulesOn'), rulesPanel: $('rulesPanel'), ruleMin: $('ruleMin'), ruleMax: $('ruleMax'),
+    ruleSymbols: $('ruleSymbols'), ruleStart: $('ruleStart'), ruleTwice: $('ruleTwice'), ruleUnique: $('ruleUnique'),
+    ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
     pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinNote: $('pinNote'),
     syllables: $('syllables'), syllablesOut: $('syllablesOut'), shape: $('shape'), prSep: $('prSep'), prCap: $('prCap'), prNum: $('prNum'),
@@ -46,9 +49,19 @@ const App = (function () {
   let crackOpen = null; // the user's choice for the crack-time table; null: none yet
 
   /* ---------- Settings (saved without the password itself) ---------- */
+  /* A number box's value within its limits; while typing, the box itself may hold anything. */
+  function numberIn(box) {
+    return Math.min(Number(box.max), Math.max(Number(box.min), Math.round(Number(box.value)) || 0));
+  }
+
+  function valueOf(k) {
+    if (el[k].type === 'checkbox') return el[k].checked;
+    return el[k].type === 'number' ? String(numberIn(el[k])) : el[k].value;
+  }
+
   function saveSettings() {
     const data = { mode };
-    Settings.FIELDS.forEach((k) => { data[k] = el[k].type === 'checkbox' ? el[k].checked : el[k].value; });
+    Settings.FIELDS.forEach((k) => { data[k] = valueOf(k); });
     data.crackOpen = crackOpen;
     Settings.save(data);
   }
@@ -71,10 +84,10 @@ const App = (function () {
     return Charsets.symbolPool(el.symbolChars.value);
   }
 
-  function analyzePools() {
+  function analyzePools(symbolChars) {
     return Charsets.analyze({
       upper: el.upper.checked, lower: el.lower.checked, digits: el.digits.checked, symbols: el.symbols.checked,
-      symbolChars: el.symbolChars.value, ambiguous: el.ambiguous.checked
+      symbolChars, ambiguous: el.ambiguous.checked
     });
   }
 
@@ -188,8 +201,12 @@ const App = (function () {
    * is its exact strength, or { placeholder } when nothing can be made. Also updates the mode's notes.
    */
   function planPassword() {
+    const byRules = el.rulesOn.checked;
+    el.lengthField.hidden = byRules;
+    el.rulesPanel.hidden = !byRules;
+    if (byRules) return planSiteRules();
     el.lengthOut.textContent = el.length.value;
-    const { pools, repeated, onlyLookalikes } = analyzePools();
+    const { pools, repeated, onlyLookalikes } = analyzePools(el.symbolChars.value);
     el.symbolsNote.hidden = repeated.length === 0;
     el.symbolsNote.textContent = repeated.length === 0 ? '' :
       `${repeated.join(' ')} ${repeated.length === 1 ? 'is' : 'are'} already a letter or digit you chose, so ${repeated.length === 1 ? 'it counts' : 'they count'} once.`;
@@ -202,6 +219,36 @@ const App = (function () {
     if (pools.length === 0) return { placeholder: 'Choose at least one character type.' };
     const length = Number(el.length.value);
     return { make: () => Password.make(length, pools, rng), bits: Entropy.passwordBits(length, pools) };
+  }
+
+  /* The counts for strict rules can take a moment, so the last plan is kept until the rules change. */
+  let siteRules = { key: '', plan: null };
+
+  function planSiteRules() {
+    // Only real symbols count as symbols; which letters and digits may appear is set by the types.
+    const { symbols, skipped } = Charsets.passphraseSymbols(el.ruleSymbols.value);
+    el.symbolsNote.hidden = skipped.length === 0;
+    el.symbolsNote.textContent = skipped.length === 0 ? '' : `${skipped.join(' ')} ${skipped.length === 1 ? 'is' : 'are'} skipped: the ticked types say which letters and digits are allowed.`;
+    const pools = {};
+    const lists = analyzePools(symbols.join('')).pools;
+    for (const pool of lists) {
+      const type = ['upper', 'lower', 'digits'].find((t) => Charsets.SETS[t].includes(pool[0])) || 'symbols';
+      pools[type] = pool;
+    }
+    const rules = {
+      pools, min: numberIn(el.ruleMin), max: numberIn(el.ruleMax),
+      startLetter: el.ruleStart.checked, noTwice: el.ruleTwice.checked, unique: el.ruleUnique.checked,
+      least: { upper: numberIn(el.ruleUpper), digits: numberIn(el.ruleDigits), symbols: numberIn(el.ruleSymbolsLeast) }
+    };
+    const key = JSON.stringify(rules);
+    if (siteRules.key !== key) siteRules = { key, plan: Rules.plan(rules) };
+    const { plan } = siteRules;
+    if (plan.problem) {
+      showProblem(plan.problem);
+      return { placeholder: 'No password can follow these rules.' };
+    }
+    if (el.symbols.checked && symbols.length === 0) showProblem('Enter at least one symbol the site allows, or turn Symbols off.');
+    return { make: () => Rules.make(plan, rng), bits: Entropy.countBits(plan.count) };
   }
 
   function planPassphrase() {
@@ -248,6 +295,7 @@ const App = (function () {
   function generate() {
     el.copyNote.textContent = '';
     el.optsNote.hidden = true;
+    el.symbolField.hidden = mode === 'password' && el.rulesOn.checked; // the rules have their own list
     const plan = MODES[mode].plan();
     if (plan.placeholder) {
       showPlaceholder(plan.placeholder);
@@ -320,10 +368,16 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates',
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous',
+    'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
+    'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates',
     'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
-    el[k].addEventListener('change', () => { generate(); saveSettings(); });
+    el[k].addEventListener('change', () => {
+      if (el[k].type === 'number') el[k].value = String(numberIn(el[k]));
+      generate();
+      saveSettings();
+    });
   });
 
   el.toggle.addEventListener('click', () => {

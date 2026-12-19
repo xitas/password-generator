@@ -97,7 +97,7 @@
 
     <section class="panel opts" aria-label="Options">
       <div id="passwordOpts" class="group" role="tabpanel" aria-labelledby="modePassword">
-        <label class="col" for="length">
+        <label class="col" for="length" id="lengthField">
           <span class="row">Length <output id="lengthOut" for="length">20</output></span>
           <span class="len">
             <input type="range" id="length" min="8" max="64" value="20">
@@ -120,6 +120,36 @@
         <p id="symbolsNote" class="hint" role="status" hidden></p>
 
         <label class="check" for="ambiguous"><input type="checkbox" id="ambiguous"> Leave out look-alike characters <span class="eg">I l 1 O 0</span></label>
+
+        <label class="check" for="rulesOn"><input type="checkbox" id="rulesOn" aria-controls="rulesPanel"> Follow a site's password rules</label>
+        <div id="rulesPanel" class="rules group" role="group" aria-label="Site rules" hidden>
+          <p class="hint">The types ticked above are the ones the site allows. Each appears at least once.</p>
+          <div class="two">
+            <label class="col" for="ruleMin">Minimum length
+              <input type="number" id="ruleMin" min="4" max="64" value="8">
+            </label>
+            <label class="col" for="ruleMax">Maximum length
+              <input type="number" id="ruleMax" min="4" max="64" value="20">
+            </label>
+            <label class="col" for="ruleSymbols">Symbols the site allows
+              <input type="text" id="ruleSymbols" value="!@#$%^&*-_+=?" maxlength="100" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="col" for="ruleUpper">At least this many capitals
+              <input type="number" id="ruleUpper" min="0" max="20" value="0">
+            </label>
+            <label class="col" for="ruleDigits">At least this many digits
+              <input type="number" id="ruleDigits" min="0" max="20" value="0">
+            </label>
+            <label class="col" for="ruleSymbolsLeast">At least this many symbols
+              <input type="number" id="ruleSymbolsLeast" min="0" max="20" value="0">
+            </label>
+          </div>
+          <div class="checks">
+            <label class="check" for="ruleStart"><input type="checkbox" id="ruleStart"> Starts with a letter</label>
+            <label class="check" for="ruleTwice"><input type="checkbox" id="ruleTwice"> No character twice in a row</label>
+            <label class="check" for="ruleUnique"><input type="checkbox" id="ruleUnique"> No character used more than once</label>
+          </div>
+        </div>
         <p id="optsNote" class="hint err" role="alert" hidden></p>
       </div>
 
@@ -265,19 +295,21 @@
       1. assets/js/random.js              Random           uniform random integers
       2. assets/js/charsets.js            Charsets         character sets and look-alike filtering
       3. assets/js/password.js            Password         random passwords from character pools
-      4. assets/js/passphrase.js          Passphrase       random words joined by a separator
-      5. assets/js/pronounceable.js       Pronounceable    passwords made of syllables
-      6. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
-      7. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
-      8. assets/js/settings.js            Settings         saves and loads the options, never a password
-      9. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-     10. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+      4. assets/js/rules.js               Rules            passwords that follow a site's rules
+      5. assets/js/passphrase.js          Passphrase       random words joined by a separator
+      6. assets/js/pronounceable.js       Pronounceable    passwords made of syllables
+      7. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
+      8. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+      9. assets/js/settings.js            Settings         saves and loads the options, never a password
+     10. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+     11. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-     11. assets/js/app.js                 App
+     12. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
   <script src="assets/js/password.js" defer></script>
+  <script src="assets/js/rules.js" defer></script>
   <script src="assets/js/passphrase.js" defer></script>
   <script src="assets/js/pronounceable.js" defer></script>
   <script src="assets/js/pin.js" defer></script>
