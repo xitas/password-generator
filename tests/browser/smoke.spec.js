@@ -28,7 +28,7 @@ test('generates with the secure source, with no errors', async ({ page }, testIn
   await expect(output).not.toHaveText(first);
 
   await page.locator('#modePassphrase').click();
-  await expect(output).toHaveText(/^([A-Z][a-z]+(-[a-z]+)?-){6}\d{1,2}$/);
+  await expect(output).toHaveText(/^([A-Z][a-z]+(-[a-z]+)?-){6}\d{2}$/);
   await expect(page.getByRole('textbox', { name: 'Generated passphrase' })).toBeVisible();
 
   await page.keyboard.press('Tab');

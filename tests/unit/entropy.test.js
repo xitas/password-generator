@@ -23,9 +23,12 @@ test('passphrase bits: log2 of the number of passphrases, for every option', () 
   assert.equal(bits({ cap: 'first' }), 40); // always the same letters: no choice, no bits
   assert.equal(bits({ cap: 'one' }), 42); // one of 4 words
   assert.equal(Entropy.passphraseBits(1024, { count: 8, cap: 'one' }), 83);
-  assert.equal(bits({ num: true }), Math.log2(1024 ** 4 * 100));
+  for (const digits of [1, 2, 3, 4]) {
+    assert.equal(bits({ num: 'end', digits }), Math.log2(1024 ** 4 * 10 ** digits)); // 000 counts too
+    assert.equal(bits({ num: 'between', digits }), Math.log2(1024 ** 4 * 10 ** digits * 3)); // 3 gaps
+  }
   // The default, 6 words from the long list with a number: 77.5 + 6.6 bits.
-  assert.ok(Math.abs(Entropy.passphraseBits(7776, { count: 6, cap: 'first', num: true }) - (6 * Math.log2(7776) + Math.log2(100))) < 1e-12);
+  assert.ok(Math.abs(Entropy.passphraseBits(7776, { count: 6, cap: 'first', num: 'end', digits: 2 }) - (6 * Math.log2(7776) + Math.log2(100))) < 1e-12);
 });
 
 test('every level boundary: label, bits text and time to crack, under and at it', () => {

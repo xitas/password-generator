@@ -14,16 +14,17 @@ function memoryStorage(initial = {}) {
   };
 }
 
-/* What a value saved before step 3 loads as: the capitals checkbox became a choice. */
+/* What a value saved before step 3 loads as: the checkboxes became choices. */
 const upgraded = (value) => {
   const data = { ...Settings.DEFAULTS, ...JSON.parse(value) };
   if (typeof data.cap === 'boolean') data.cap = data.cap ? 'first' : 'none';
+  if (typeof data.num === 'boolean') data.num = data.num ? 'end' : 'none';
   return data;
 };
 
 test('saves under password-generator.settings', () => {
   assert.equal(Settings.KEY, 'password-generator.settings');
-  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'clearClip']);
+  assert.deepEqual(Settings.FIELDS, ['length', 'upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'clearClip']);
   const storage = memoryStorage();
   Settings.save({ mode: 'password', length: '20', upper: true }, () => storage);
   assert.deepEqual(Object.keys(storage.items), ['password-generator.settings']);
@@ -57,7 +58,7 @@ test('round trip of every field, both modes', () => {
   for (const mode of ['password', 'passphrase']) {
     const data = {
       mode, length: '64', upper: false, lower: true, digits: false, symbols: true, symbolChars: '😀 #',
-      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: true, clearClip: false
+      ambiguous: true, list: 'short', words: '10', sep: '', cap: 'one', num: 'between', numDigits: '4', clearClip: false
     };
     Settings.save(data, () => storage);
     assert.deepEqual(Settings.load(() => storage), data);
@@ -134,7 +135,7 @@ function assertValidSettings(data, what) {
   if ('length' in data) assert.ok(Number(data.length) >= 8 && Number(data.length) <= 64, `${what}: length ${data.length}`);
   if ('words' in data) assert.ok(Number(data.words) >= 3 && Number(data.words) <= 10, `${what}: words ${data.words}`);
   if ('sep' in data) assert.ok(['-', ' ', '.', '_', ''].includes(data.sep), `${what}: separator ${JSON.stringify(data.sep)}`);
-  for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous', 'num']) {
+  for (const k of ['upper', 'lower', 'digits', 'symbols', 'ambiguous']) {
     if (k in data) assert.equal(typeof data[k], 'boolean', `${what}: ${k}`);
   }
   if ('symbolChars' in data) assert.equal(typeof data.symbolChars, 'string', `${what}: symbolChars`);
@@ -161,11 +162,11 @@ test('saved settings are checked when loaded: a value that is not an object', ()
 test('each invalid field gets its default; valid ones are kept', () => {
   const saved = {
     mode: 'other', length: '12', upper: 'yes', lower: false, digits: 1, symbols: true, symbolChars: 'x'.repeat(101),
-    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, clearClip: 'no'
+    ambiguous: true, list: 'medium', words: 7, sep: '%', cap: null, num: false, numDigits: 5, clearClip: 'no'
   };
   assert.deepEqual(Settings.load(stored(JSON.stringify(saved))), {
     mode: 'password', length: '12', upper: true, lower: false, digits: true, symbols: true, symbolChars: '!@#$%^&*-_+=?',
-    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: false, clearClip: false
+    ambiguous: true, list: 'long', words: '7', sep: '-', cap: 'first', num: 'none', numDigits: '2', clearClip: false
   });
 });
 
@@ -194,4 +195,11 @@ test('a missing field gets its default, and nothing saved gives null', () => {
 test('the capitals checkbox saved before step 3 loads as the matching choice', () => {
   const capOf = (cap) => Settings.load(stored(JSON.stringify({ cap }))).cap;
   assert.deepEqual([true, false, 'none', 'first', 'one', 'all', 1].map(capOf), ['first', 'none', 'none', 'first', 'one', 'first', 'first']);
+});
+
+test('the number checkbox saved before step 3 loads as the matching choice', () => {
+  const load = (data) => Settings.load(stored(JSON.stringify(data)));
+  assert.deepEqual([true, false, 'none', 'end', 'between', 'start'].map((num) => load({ num }).num), ['end', 'none', 'none', 'end', 'between', 'end']);
+  assert.equal(load({ num: true }).numDigits, '2'); // it was 0 to 99
+  assert.deepEqual(['1', '4', 3, '0', '5', 'x'].map((numDigits) => load({ numDigits }).numDigits), ['1', '4', '3', '2', '2', '2']);
 });

@@ -136,10 +136,23 @@
               <option value="one">One random word in capitals</option>
             </select>
           </label>
-        </div>
 
-        <div class="checks">
-          <label class="check" for="num"><input type="checkbox" id="num" checked> Add a number at the end</label>
+          <label class="col" for="num">Number
+            <select id="num">
+              <option value="none">None</option>
+              <option value="end" selected>At the end</option>
+              <option value="between">Between two random words</option>
+            </select>
+          </label>
+
+          <label class="col" for="numDigits" id="numDigitsField">Digits in the number
+            <select id="numDigits">
+              <option value="1">1 digit</option>
+              <option value="2" selected>2 digits</option>
+              <option value="3">3 digits</option>
+              <option value="4">4 digits</option>
+            </select>
+          </label>
         </div>
         <p id="wordlistNote" class="hint"></p>
       </div>

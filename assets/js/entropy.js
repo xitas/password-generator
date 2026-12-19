@@ -50,10 +50,11 @@ const Entropy = (function () {
    * random choice multiplies the number, because different choices always give different texts.
    */
   function passphraseBits(listSize, options) {
-    const { count: wordCount, cap = 'none', num = false } = options;
+    const { count: wordCount, cap = 'none', num = 'none', digits = 2 } = options;
     let total = BigInt(listSize) ** BigInt(wordCount);
     if (cap === 'one') total *= BigInt(wordCount); // which word
-    if (num) total *= 100n;
+    if (num !== 'none') total *= 10n ** BigInt(digits);
+    if (num === 'between') total *= BigInt(wordCount - 1); // which gap
     return log2Big(total);
   }
 

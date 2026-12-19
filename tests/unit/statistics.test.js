@@ -72,6 +72,17 @@ test('the word in capitals: each word equally often (quick sample)', () => {
   checkWords(which, ['0', '1', '2', '3', '4', '5'], 30000);
 });
 
+test('the number: every value and every gap equally often (quick sample)', () => {
+  const r = rng(101);
+  const all = [];
+  for (let v = 0; v < 10; v++) for (let gap = 1; gap < 4; gap++) all.push(`${v} at ${gap}`);
+  checkWords(() => {
+    const parts = Passphrase.make(['a'], { count: 4, sep: ' ', num: 'between', digits: 1 }, r).split(' ');
+    const at = parts.findIndex((p) => p !== 'a');
+    return `${parts[at]} at ${at}`;
+  }, all, 30000);
+});
+
 test('every word equally often (quick sample)', () => {
   const r = rng(99);
   checkWords(() => Passphrase.make(words, { count: 1, sep: ' ' }, r), words, 200000);

@@ -35,8 +35,16 @@ test('the word in capitals is each of the six equally often', TIMEOUT, () => {
   checkWords(which, ['0', '1', '2', '3', '4', '5'], 1000000);
 });
 
-test('the number is 0 to 99, each equally often', TIMEOUT, () => {
-  const rng = Random.create(bufferedSecureSource());
-  const numbers = Array.from({ length: 100 }, (_, i) => String(i));
-  checkWords(() => Passphrase.make(['a'], { count: 1, sep: ' ', num: true }, rng).split(' ')[1], numbers, 2000000);
-});
+for (const digits of [1, 2, 3, 4]) {
+  test(`the number: every value of ${digits} digit${digits > 1 ? 's' : ''}, and every gap between words, equally often`, TIMEOUT, () => {
+    const rng = Random.create(bufferedSecureSource());
+    // Value and gap together, so a link between the two would show as well.
+    const all = [];
+    for (let v = 0; v < 10 ** digits; v++) for (let gap = 0; gap < 3; gap++) all.push(`${String(v).padStart(digits, '0')} after ${gap}`);
+    checkWords(() => {
+      const parts = Passphrase.make(['a'], { count: 4, sep: ' ', num: 'between', digits }, rng).split(' ');
+      const at = parts.findIndex((p) => p !== 'a');
+      return `${parts[at]} after ${at - 1}`;
+    }, all, 3000000);
+  });
+}

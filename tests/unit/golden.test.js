@@ -33,8 +33,8 @@ test('every recorded combination is reproduced by the modules', () => {
       bits = Entropy.passwordBits(c.length, pools);
     } else {
       const words = LISTS[c.list];
-      value = Passphrase.make(words, { ...c, count: c.words }, rng);
-      bits = Entropy.passphraseBits(words.length, { ...c, count: c.words });
+      value = Passphrase.make(words, { ...c, count: c.words, digits: c.numDigits }, rng);
+      bits = Entropy.passphraseBits(words.length, { ...c, count: c.words, digits: c.numDigits });
     }
     const strength = Entropy.describe(bits);
     assert.equal(value, expected.text, what);

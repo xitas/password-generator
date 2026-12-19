@@ -23,7 +23,7 @@ const App = (function () {
     passwordOpts: $('passwordOpts'), passphraseOpts: $('passphraseOpts'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
-    list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), wordlistNote: $('wordlistNote'),
+    list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), wordlistNote: $('wordlistNote'),
     clearClip: $('clearClip'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
@@ -63,7 +63,7 @@ const App = (function () {
   }
 
   function passphraseOptions() {
-    return { count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.checked };
+    return { count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value) };
   }
 
   /* ---------- Strength text ---------- */
@@ -145,6 +145,7 @@ const App = (function () {
       bits = Entropy.passwordBits(Number(el.length.value), pools);
     } else {
       el.wordsOut.textContent = el.words.value;
+      el.numDigitsField.hidden = el.num.value === 'none';
       const { words, enough } = LISTS[el.list.value];
       el.wordlistNote.textContent = `Words are picked at random from a list of ${words.length.toLocaleString('en-US')} by EFF (about ${Math.log2(words.length).toFixed(1)} bits per word). Use ${enough} or more words for important accounts.`;
       const options = passphraseOptions();
@@ -199,7 +200,7 @@ const App = (function () {
 
   el.clearClip.addEventListener('change', saveSettings);
 
-  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num'].forEach((k) => {
+  ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous', 'list', 'words', 'sep', 'cap', 'num', 'numDigits'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     el[k].addEventListener('change', () => { generate(); saveSettings(); });
   });

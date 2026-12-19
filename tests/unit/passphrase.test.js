@@ -32,9 +32,16 @@ test('exact output for every separator and capitalization', () => {
   }
 });
 
-test('the number runs from 0 to 99 at the end', () => {
-  assert.equal(makeWith([0, 0, 0, 7], { num: true }), 'alpha-alpha-alpha-7');
-  assert.equal(makeWith([0, 0, 0, 99], { num: true, cap: 'first' }), 'Alpha-Alpha-Alpha-99');
+test('exact output for the number: 1 to 4 digits, at the end or between two words', () => {
+  // After the words: the number, then for 'between' which gap (0 is after the first word).
+  assert.equal(makeWith([2, 0, 1, 7], { num: 'end', digits: 1 }), 'gamma-alpha-beta-7');
+  assert.equal(makeWith([2, 0, 1, 7], { num: 'end', digits: 2 }), 'gamma-alpha-beta-07');
+  assert.equal(makeWith([2, 0, 1, 0], { num: 'end', digits: 3 }), 'gamma-alpha-beta-000');
+  assert.equal(makeWith([2, 0, 1, 9999], { num: 'end', digits: 4 }), 'gamma-alpha-beta-9999');
+  assert.equal(makeWith([2, 0, 1, 42, 0], { num: 'between', digits: 2 }), 'gamma-42-alpha-beta');
+  assert.equal(makeWith([2, 0, 1, 42, 1], { num: 'between', digits: 2 }), 'gamma-alpha-42-beta');
+  assert.equal(makeWith([2, 0, 1, 1, 42, 1], { num: 'between', digits: 2, cap: 'one', sep: '' }), 'gammaALPHA42beta');
+  assert.throws(() => Passphrase.make(LIST, { count: 1, sep: '-', num: 'between' }, Random.create(makeSequence(1))), RangeError);
 });
 
 test('capitals change only what they should, hyphenated words included', () => {
@@ -52,7 +59,7 @@ test('picks the requested number of words from the list, 3 to 10', () => {
 });
 
 test('the same sequence gives the same passphrase', () => {
-  const make = (seed) => Passphrase.make(words, { count: 6, sep: '-', cap: 'one', num: true }, Random.create(makeSequence(seed)));
+  const make = (seed) => Passphrase.make(words, { count: 6, sep: '-', cap: 'one', num: 'between' }, Random.create(makeSequence(seed)));
   assert.equal(make(11), make(11));
   assert.notEqual(make(11), make(12));
 });
@@ -61,8 +68,8 @@ test('the strength is exact for every option: all outcomes equally likely, all d
   // Every possible outcome on a small list, with a hyphenated word to tempt the hyphen separator.
   const small = ['yo-yo', 'cat', 'dog'];
   for (const sep of SEPARATORS) {
-    for (const cap of ['none', 'first', 'one']) {
-      const options = { count: 3, sep, cap };
+    for (const [cap, num] of ['none', 'first', 'one'].flatMap((c) => ['none', 'end', 'between'].map((n) => [c, n]))) {
+      const options = { count: 3, sep, cap, num, digits: 1 };
       const what = JSON.stringify(options);
       const outcomes = everyOutcome((rng) => Passphrase.make(small, options, rng));
       assert.equal(new Set(outcomes.map((o) => o.ways)).size, 1, `${what}: equally likely`);

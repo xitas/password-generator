@@ -23,7 +23,8 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await expect(page.locator('#wordsOut')).toHaveText('7');
   await expect(page.locator('#sep')).toHaveValue('.');
   await expect(page.locator('#cap')).toHaveValue('none');
-  await expect(page.locator('#num')).not.toBeChecked();
+  await expect(page.locator('#num')).toHaveValue('none');
+  await expect(page.locator('#numDigits')).toBeHidden(); // no number, no digits to choose
   const words = (await page.locator('#outputText').textContent()).split('.');
   expect(words).toHaveLength(7);
   words.forEach((w) => expect(w).toMatch(/^[a-z]+(-[a-z]+)?$/));
@@ -42,7 +43,7 @@ test('settings saved by the original app load', async ({ page }, testInfo) => {
   await page.locator('#lengthNum').fill('41');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('password-generator.settings')));
   expect(await page.evaluate(() => localStorage.getItem('password-generator'))).toBeNull();
-  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', list: 'long', cap: 'none', clearClip: false });
+  expect(saved).toEqual({ ...OLD_SAVED, mode: 'password', length: '41', list: 'long', cap: 'none', num: 'none', numDigits: '2', clearClip: false });
 
   // And they survive a reload. Chromium from file:// on Linux can lose a localStorage write
   // made just before a reload (the page did save it, as checked above), so not there.

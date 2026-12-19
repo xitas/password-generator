@@ -40,9 +40,10 @@ function combos() {
   // Every separator, capitalization and number, at three word counts.
   for (const sep of ['-', ' ', '.', '_', '']) {
     for (const cap of ['none', 'first', 'one']) {
-      for (const num of [false, true]) {
-        for (const words of [3, 5, 10]) {
-          list.push({ mode: 'passphrase', list: words === 5 ? 'short' : 'long', words, sep, cap, num, seed: seed++ });
+      for (const num of ['none', 'end', 'between']) {
+        for (const words of [3, 10]) {
+          const numDigits = (seed % 4) + 1;
+          list.push({ mode: 'passphrase', list: words === 3 ? 'short' : 'long', words, sep, cap, num, numDigits, seed: seed++ });
         }
       }
     }
@@ -99,7 +100,8 @@ function runCombosInPage(list) {
       setValue('words', c.words);
       setValue('sep', c.sep);
       setValue('cap', c.cap);
-      setCheck('num', c.num);
+      setValue('num', c.num);
+      setValue('numDigits', c.numDigits);
     }
     window.__sequence.reset(c.seed);
     $('generate').click();
