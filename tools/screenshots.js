@@ -2,7 +2,7 @@
 
 /*
  * Captures the page in Playwright's own Chromium (never the desktop): light and dark,
- * desktop and 390 px phone width, every mode, site rules and a list, with a fixed random
+ * desktop and 390 px phone width, every mode, site rules, a list and the dialogs, with a fixed random
  * sequence so two runs of an unchanged page are pixel for pixel identical.
  * Usage: node tools/screenshots.js <out-dir> [url]   (default: index.html as a file)
  */
@@ -28,10 +28,10 @@ const sizes = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
         const page = await context.newPage();
         await page.goto(url, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
-        const shoot = async (name) => {
+        const shoot = async (name, fullPage = true) => {
           const file = path.join(outDir, `${name}-${scheme}-${sizeName}.png`);
           await page.mouse.move(0, 0);
-          await page.screenshot({ path: file, fullPage: true, animations: 'disabled', caret: 'hide' });
+          await page.screenshot({ path: file, fullPage, animations: 'disabled', caret: 'hide' });
           console.log(path.relative(process.cwd(), file));
         };
         const check = (id) => page.locator(id).check();
@@ -72,6 +72,24 @@ const sizes = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
           if (name !== 'rules-impossible') await page.locator('#generate').click();
           await shoot(name);
         }
+        await page.locator('#howMany').fill('1');
+        await page.evaluate(() => { window.__sequence.reset(4242); });
+        await page.locator('#generate').click();
+        for (const [name, button] of [['qr', '#qr'], ['shortcuts', '#helpOpen']]) {
+          await page.locator(button).click();
+          await page.locator('dialog[open]').waitFor();
+          await shoot(name, false);
+          await page.keyboard.press('Escape');
+        }
+        await page.locator('#modeCheck').click();
+        await shoot('check-empty');
+        for (const [name, password] of [['check-weak', 'Welcome2024!'], ['check-strong', 'kT9#vLq2!xWm7$Rb4&Zp']]) {
+          await page.locator('#checkInput').fill(password);
+          await page.locator('#checkSaid:not(:empty)').waitFor({ state: 'attached' }); // read out after typing stops
+          if (name === 'check-weak') await page.locator('#checkShow').click();
+          await shoot(name);
+        }
+        await page.locator('#modePassword').click();
         if (sizeName === 'phone') { // closed at first on a phone
           await page.locator('#crackToggle').click();
           await shoot('crack-table-open');
