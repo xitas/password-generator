@@ -508,6 +508,9 @@ const App = (function () {
     if (el[k].type === 'number') el[k].addEventListener('change', () => { el[k].value = String(numberIn(el[k])); });
   });
 
+  // The result box counts as a text field, so shortcuts don't work in it: Escape leaves it.
+  el.output.addEventListener('keydown', (e) => { if (e.key === 'Escape') el.output.blur(); });
+
   el.toggle.addEventListener('click', () => {
     hidden = !hidden;
     el.toggle.setAttribute('aria-pressed', String(hidden));

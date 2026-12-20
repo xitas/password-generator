@@ -34,7 +34,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 | `Q` | QR code; in a list, for the result you are on |
 | `?` | List the shortcuts |
 
-They work when you aren't in a text field, number box, drop-down or the result box, and never with Ctrl, Alt, Shift or Cmd held. `Space` keeps its usual job on buttons, checkboxes and sliders. If they get in the way of a screen reader or voice control, turn them off in the list that `?` or the **Keyboard shortcuts** button opens.
+They work when you aren't in a text field, number box, drop-down or the result box, and never with Ctrl, Alt, Shift or Cmd held. `Space` keeps its usual job on buttons, checkboxes and sliders. Press `Esc` to leave the result box. If they get in the way of a screen reader or voice control, turn them off in the list that `?` or the **Keyboard shortcuts** button opens.
 
 ## Project structure
 
