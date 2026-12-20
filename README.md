@@ -22,7 +22,7 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - Every selected character type appears in the password, and in every mode, every result the options allow is equally likely
 - Remembers your settings (never the passwords)
 - **System, light and dark** themes in soft grays, chosen with three icon buttons (monitor, sun, moon)
-- Works offline: nothing is loaded from or sent to any other site
+- **Works offline and can be installed** as an app on computers and phones. Nothing is loaded from or sent to any other site
 
 ## Keyboard shortcuts
 
@@ -34,15 +34,33 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 | `Q` | QR code; in a list, for the result you are on |
 | `?` | List the shortcuts |
 
-They work when you aren't in a text field, number box, drop-down or the result box, and never with Ctrl, Alt, Shift or Cmd held. `Space` keeps its usual job on buttons, checkboxes and sliders. If they get in the way of a screen reader or voice control, turn them off in the list that `?` or the **Keyboard shortcuts** button opens.
+They work when you aren't in a text field, number box, drop-down or the result box, and never with Ctrl, Alt, Shift or Cmd held. `Space` keeps its usual job on buttons, checkboxes and sliders. Press `Esc` to leave the result box. If they get in the way of a screen reader or voice control, turn them off in the list that `?` or the **Keyboard shortcuts** button opens.
+
+## Install and offline use
+
+After your first visit, the [live site](https://xitas.github.io/password-generator/) works without an internet connection.
+
+- **Check and QR codes** use larger files (1.9 MB), which are saved when you first use them. To save them all at once, open **Check** and press **Make Check available offline**. If you are offline and they aren't saved yet, the page says so.
+- **Install:** press **Install app** at the top of the page, where the browser offers it (Chrome, Edge and other Chromium browsers). On an iPhone or iPad, tap **Share**, then **Add to Home Screen**. The installed app has shortcuts for a new password, a new passphrase and Check: right-click its icon, or hold it on a phone.
+- **Updates:** when a new version is ready, the page says so, with **Reload** and **Not now**. It never reloads by itself. Reloading clears the passwords shown; your settings stay.
+- **Privacy:** only the app's own files are saved for offline use, never a password. Other apps can't share text or files with it.
+
+**To remove the app:** in Chrome or Edge on a computer, open it and choose **Uninstall** in its three-dot menu. On a phone, hold its icon and choose **Uninstall** or **Remove app**.
+
+**To clear its saved files:** remove the data of `xitas.github.io` in your browser's settings, under cookies and site data. This also removes the settings saved here, and the data of my other apps, because they share that address. To clear only this app, open its page in Chrome or Edge, press `F12`, open **Application**, and delete the entries that start with `password-generator.` under **Cache storage** and **Local storage**.
+
+When you open `index.html` from disk, everything works offline anyway, but it can't be installed.
 
 ## Project structure
 
 ```
 .
 ├── index.html                  # Page markup; lists the script load order
+├── manifest.webmanifest        # Name, icons and shortcuts of the installed app
+├── sw.js                       # Service worker: keeps the app's files for offline use
 ├── assets/
 │   ├── css/style.css           # Styles
+│   ├── icons/                  # App icons, drawn by tools/make-icons.js
 │   └── js/                     # Plain scripts, loaded in this order, one global each
 │       ├── random.js           # Random: uniform random integers
 │       ├── charsets.js         # Charsets: character sets and look-alike filtering
@@ -57,6 +75,7 @@ They work when you aren't in a text field, number box, drop-down or the result b
 │       ├── export.js           # Exporter: a list of results as .txt and .csv
 │       ├── qr.js               # Qr: a text as a QR code
 │       ├── settings.js         # Settings: saves and loads the options, never a password
+│       ├── pwa.js              # Pwa: offline use, updates and installing: the decisions
 │       ├── wordlists/
 │       │   ├── eff-long.js     # WordlistLong: EFF's long word list, 7,776 words
 │       │   ├── eff-short.js    # WordlistShort: EFF's short word list, 1,296 words
@@ -64,6 +83,7 @@ They work when you aren't in a text field, number box, drop-down or the result b
 │       ├── vendor/             # Other people's code, unchanged, each with its license; loaded when first used
 │       │   ├── zxcvbn-ts/      # Password strength estimator and its dictionaries (1.8 MB)
 │       │   └── qrcode-generator/ # QR codes (57 KB)
+│       ├── pwa-view.js         # PwaView: the same on the page: messages and buttons
 │       └── app.js              # App: the page UI
 ├── .github/workflows/test.yml  # CI: unit, statistical and browser tests
 ├── tests/
@@ -72,12 +92,12 @@ They work when you aren't in a text field, number box, drop-down or the result b
 │   ├── browser/                # Playwright tests in Chromium and Firefox (npm run test:browser)
 │   ├── fixtures/               # Recorded outputs for a fixed random sequence
 │   └── helpers/
-├── tools/                      # Dev scripts: local server, golden recorder, screenshots, word lists
+├── tools/                      # Dev scripts: icons, service worker file list, local server, golden recorder, screenshots, word lists
 ├── LICENSE
 └── README.md
 ```
 
-Everything except `app.js` is plain logic with no DOM, so it runs in Node for the unit tests. The random source is passed in as a parameter: the page always uses `crypto.getRandomValues`, and tests can use a fixed sequence.
+Everything except `app.js` and `pwa-view.js` is plain logic with no DOM, so it runs in Node for the unit tests. The random source is passed in as a parameter: the page always uses `crypto.getRandomValues`, and tests can use a fixed sequence.
 
 ## Running tests
 
@@ -95,6 +115,8 @@ npm run test:chromium   # Chromium only
 - **Unit tests** (`tests/unit/`) use a fixed random sequence, so every result is exact and repeatable.
 - **Statistical tests** (`tests/slow/`) check that numbers, characters, words and whole passwords are uniform, using the browser-grade random source. Each check has a fixed false-alarm rate of one in a million, and `tests/slow/power.test.js` shows that the same checks catch real bias. `npm test` runs a small sample of each.
 - **Known bugs** are recorded as tests that fail because of the bug: todo tests in `tests/unit/known-bugs.test.js`, and expected failures in `tests/browser/known-bugs.spec.js`. They don't fail the run. To see the browser ones fail, run `KNOWN_BUGS=show npm run test:browser`.
+- After changing any file of the app, run `npm run build-sw`. It writes each file's hash into `sw.js`, so visitors get the new version. `npm test` fails until then.
+- After changing the icon's design in `tools/make-icons.js`, run `npm run icons`, then `npm run build-sw`.
 - A failed browser test leaves a trace and a screenshot in `test-results/`. Open a trace with `npx playwright show-trace <file>`.
 
 ### In the Playwright Docker image (Linux)
@@ -144,7 +166,7 @@ Then visit `http://localhost:8000`.
 - Pronounceable passwords are made of syllables that start with a consonant and have one vowel. A text can be split into such syllables in only one way, so different picks always give different passwords, and the strength is exact.
 - Time to crack is the average case, when half of all possibilities have been tried, for five attackers: 100 guesses per hour (online login with limits), 10 per second (without limits), 10,000 per second (stolen database, slow hashing), 10 billion per second (fast hashing) and 1 trillion per second (a very large attacker). These are rough estimates, and reusing a password anywhere makes them meaningless.
 - With **No repeats in the list**, a result that is already in the list is thrown away and drawn again, so each one is equally likely among those not used yet. When fewer results are possible than you asked for, the list has all of them and says so.
-- **Check** uses [zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn) to find common passwords, dictionary words, names, keyboard patterns, sequences, repeats, dates, look-alike swaps and reversed words. The page adds up the guesses for those pieces itself: separators count once, random characters count in full, and a famous phrase counts as one guess. A long password made of predictable pieces stays weak. It is an estimate: the dictionaries are mostly English, so words in other languages may be rated too high, and a few random passwords are rated too low.
+- **Check** uses [zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn) to find common passwords, dictionary words, names, keyboard patterns, sequences, repeats, dates, look-alike swaps and reversed words. The page adds up the guesses for those pieces itself: separators count once, random characters count in full, and a famous phrase counts as one guess. A long password made of predictable pieces stays weak. It is an estimate: the dictionaries are mostly English, so words in other languages may be rated too high, and a few random passwords are rated too low, because Check has to guess how a password was made. The generator knows exactly.
 - A Content-Security-Policy forbids the page to fetch, post or embed anything, and no referrer is sent.
 
 ## Notes

@@ -6,7 +6,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 const PORT = 4173;
 const fileUrl = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const serverUrl = `http://127.0.0.1:${PORT}/index.html`;
+const serverUrl = `http://127.0.0.1:${PORT}/password-generator/`;
 
 /* Each browser runs the page twice: opened as a local file, and served over HTTP. */
 module.exports = defineConfig({
@@ -19,7 +19,8 @@ module.exports = defineConfig({
   reporter: 'list',
   outputDir: 'test-results',
   // A failed test leaves a trace and a screenshot in test-results/ (uploaded by CI).
-  use: { locale: 'en-US', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+  // No service worker, except in pwa.spec.js: installing it would only slow the other tests.
+  use: { locale: 'en-US', serviceWorkers: 'block', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   webServer: {
     command: `node tools/serve.js ${PORT}`,
     url: serverUrl,

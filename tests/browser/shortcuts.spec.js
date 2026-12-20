@@ -43,7 +43,8 @@ test('every shortcut does what its button does', async ({ page }, testInfo) => {
   await page.keyboard.press('?');
   const help = page.getByRole('dialog', { name: 'Keyboard shortcuts' });
   await expect(help).toBeVisible();
-  await expect(help.locator('kbd')).toHaveText(['G', 'Space', 'C', 'H', 'Q', '?']);
+  await expect(help.locator('kbd')).toHaveText(['G', 'Space', 'C', 'H', 'Q', '?', 'Esc']);
+  await expect(help).toContainText('Press Esc to leave the result box.');
   await page.keyboard.press('Escape');
   await expect(help).toBeHidden();
 });
@@ -94,6 +95,11 @@ test('they stay away from text fields, from keys other things use, and from key 
   await page.locator('#output').focus();
   for (const key of ['g', 'Space', 'c', 'h', 'q', '?']) await page.keyboard.press(key);
   await unchanged('result box');
+  await page.keyboard.press('Escape'); // leaves it, so the shortcuts work again
+  await expect(page.locator('#output')).not.toBeFocused();
+  await page.keyboard.press('h');
+  await expect(page.locator('#outputText')).toHaveText('Hidden');
+  await page.keyboard.press('h');
   await page.locator('#howMany').focus();
   for (const key of ['g', 'c', 'h', 'q', '?']) await page.keyboard.press(key);
   before = await value(page); // Firefox lets letters into a number box, and any input makes a new result

@@ -28,6 +28,7 @@ test('the word lists load only when Check is opened, and then once', async ({ pa
 test('rates a password: level, guesses, times, why and what to do', async ({ page }, testInfo) => {
   const field = await openCheck(page, testInfo);
   await expect(page.locator('#output')).toBeHidden();
+  await expect(page.getByText('Passwords made here can score lower in Check, because Check has to guess how a password was made. The generator knows exactly.')).toBeVisible();
   await expect(page.locator('#generate')).toBeHidden();
   await field.fill('Welcome2024!');
   await expect(page.locator('#strengthLabel')).toHaveText('Very weak');
