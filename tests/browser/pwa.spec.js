@@ -1,6 +1,7 @@
 'use strict';
 
-/* Offline use, updates and installing, over a local server; and none of it from file://. */
+/* Offline use, updates and installing, over a local server. From file:// there is none of it: see
+   everywhere.spec.js. */
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -17,7 +18,6 @@ const NO_CHECK = 'You\'re offline, and Check isn\'t saved on this device yet. Co
 const NO_QR = 'You\'re offline, and QR codes aren\'t saved on this device yet. Connect to the internet and try again.';
 
 const address = (testInfo) => testInfo.project.metadata.url;
-const needsServer = (testInfo) => test.skip(address(testInfo).startsWith('file:'), 'service workers need a server');
 const ready = (page) => page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 20000 });
 const tab = (page, name) => page.getByRole('tab', { name, exact: true });
 
@@ -67,7 +67,6 @@ async function qrWorks(page) {
 }
 
 test('offline after one visit: every mode works, and Check and QR codes once they were used', async ({ page, context, browserName }, testInfo) => {
-  needsServer(testInfo);
   let site = await startServer();
   try {
     const seen = watch(context, page);
@@ -114,7 +113,6 @@ test('offline after one visit: every mode works, and Check and QR codes once the
 });
 
 test('Make Check available offline: the size, progress, Cancel, and then it works', async ({ page, context }, testInfo) => {
-  needsServer(testInfo);
   const site = await startServer();
   try {
     const seen = watch(context, page);
@@ -157,7 +155,6 @@ test('Make Check available offline: the size, progress, Cancel, and then it work
 });
 
 test('a new version is offered with Reload and Not now, never loads by itself, and settings stay', async ({ page, context }, testInfo) => {
-  needsServer(testInfo);
   // A copy of the site, to publish a new version in.
   const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'password-generator-'));
   for (const file of [...build.files(), ...build.extras(), 'sw.js']) {
@@ -209,7 +206,6 @@ test('a new version is offered with Reload and Not now, never loads by itself, a
 });
 
 test('the app\'s shortcuts open their mode, also on the first visit, and leave nothing in the address', async ({ page }, testInfo) => {
-  needsServer(testInfo);
   // Stands in for the browser's launchQueue, which gets shortcuts used while the app is open.
   await page.addInitScript(() => { Object.defineProperty(window, 'launchQueue', { value: { setConsumer(f) { window.launch = f; } } }); });
   const { shortcuts } = JSON.parse(fs.readFileSync(path.join(build.ROOT, 'manifest.webmanifest'), 'utf8'));
@@ -239,7 +235,6 @@ const offerInstall = (page) => page.evaluate(() => {
 });
 
 test('Chrome reports the app as installable, with no error in the manifest', async ({ page, context, browserName }, testInfo) => {
-  needsServer(testInfo);
   test.skip(browserName !== 'chromium', 'asks Chrome itself');
   await page.goto(address(testInfo));
   await ready(page);
@@ -253,7 +248,6 @@ test('Chrome reports the app as installable, with no error in the manifest', asy
 });
 
 test('Install app: shown when the browser offers it, without moving the page, and gone once installed', async ({ page }, testInfo) => {
-  needsServer(testInfo);
   const button = page.getByRole('button', { name: 'Install app' });
   for (const width of [360, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
@@ -283,7 +277,6 @@ test('Install app: shown when the browser offers it, without moving the page, an
 });
 
 test('on an iPhone, Install app says how', async ({ browser }, testInfo) => {
-  needsServer(testInfo);
   const iphone = await browser.newContext({
     serviceWorkers: 'block', viewport: { width: 390, height: 844 },
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
@@ -293,19 +286,4 @@ test('on an iPhone, Install app says how', async ({ browser }, testInfo) => {
   await page.getByRole('button', { name: 'Install app' }).click();
   await expect(page.locator('#installNote')).toHaveText('Tap Share, then Add to Home Screen.');
   await iphone.close();
-});
-
-test('from file:// there is no service worker, manifest or install button, and no error', async ({ page }, testInfo) => {
-  test.skip(!address(testInfo).startsWith('file:'), 'file:// only');
-  const errors = [];
-  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
-  page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(address(testInfo));
-  await checkWorks(page);
-  await qrWorks(page);
-  await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
-  for (const id of ['install', 'update', 'offline']) await expect(page.locator(`#${id}`)).toBeHidden();
-  // Chrome won't even list them from file://: there are none.
-  expect(await page.evaluate(() => ('serviceWorker' in navigator ? navigator.serviceWorker.getRegistrations().then((r) => r.length, () => 0) : 0))).toBe(0);
-  expect(errors).toEqual([]);
 });

@@ -235,3 +235,22 @@ test('saved rule sets: names once, rules checked like any field, and nothing els
   for (const bad of ['x', 5, {}, null]) assert.deepEqual(load(bad), []);
   assert.equal(load(Array.from({ length: 60 }, (_, i) => ({ name: `site ${i}`, rules }))).length, 50);
 });
+
+test('the defaults match the page as it is written, and so do the limits of its text boxes', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'index.html'), 'utf8');
+  const tag = (id) => html.match(new RegExp(`<(?:input|select)\\b[^>]*\\bid="${id}"[^>]*>`))[0];
+  const attribute = (text, name) => (text.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
+  const defaults = { ruleSets: [], crackOpen: null }; // not on the page
+  defaults.mode = html.match(/id="mode(\w+)"[^>]*aria-selected="true"/)[1].toLowerCase();
+  for (const id of Settings.FIELDS) {
+    const text = tag(id);
+    if (text.startsWith('<select')) {
+      const options = html.slice(html.indexOf(text), html.indexOf('</select>', html.indexOf(text))).match(/<option[^>]*>/g);
+      defaults[id] = attribute(options.find((o) => /\sselected/.test(o)) || options[0], 'value');
+    } else if (attribute(text, 'type') === 'checkbox') defaults[id] = /\schecked/.test(text);
+    else defaults[id] = attribute(text, 'value').replace(/&amp;/g, '&');
+  }
+  assert.deepEqual(defaults, { ...Settings.DEFAULTS });
+  assert.deepEqual(['symbolChars', 'ruleSymbols', 'ruleName'].map((id) => Number(attribute(tag(id), 'maxlength'))),
+    [Settings.MAX_SYMBOL_CHARS, Settings.MAX_SYMBOL_CHARS, Settings.MAX_NAME]);
+});

@@ -2,36 +2,47 @@
 
 /* The QR code dialog. Codes are read from a screenshot of the page, as a phone would. */
 const { test, expect } = require('@playwright/test');
+const { openFresh } = require('../helpers/page.js');
 const { readScreenshot } = require('../helpers/qr.js');
 
 const scan = async (page) => readScreenshot(await page.locator('#qrCode').screenshot());
 const path = (page) => page.locator('#qrCode path');
 
-test('one result: a code that reads as exactly the result, in both themes, with a warning', async ({ page }, testInfo) => {
-  await page.goto(testInfo.project.metadata.url);
-  for (const [theme, tab] of [['light', 'Password'], ['dark', 'Passphrase']]) {
-    await page.emulateMedia({ colorScheme: theme });
-    await page.getByRole('tab', { name: tab, exact: true }).click();
-    const value = await page.locator('#outputText').textContent();
-    const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }));
-    const button = page.getByRole('button', { name: 'QR code', exact: true });
-    await button.click();
-    const dialog = page.getByRole('dialog', { name: 'QR code' });
-    await expect(dialog).toBeVisible();
-    await expect(dialog).toHaveAccessibleDescription('Anyone who can see your screen can scan this.');
-    await expect(dialog.getByRole('img', { name: 'QR code' })).toBeVisible();
-    await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused();
-    expect(await scan(page)).toBe(value);
-    expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).toBe(stored); // nothing is saved
+test('one result: its QR code, and none without a result', async ({ page }, testInfo) => {
+  await test.step('one result: a code that reads as exactly the result, in both themes, with a warning', async () => {
+    await openFresh(page, testInfo);
+    for (const [theme, tab] of [['light', 'Password'], ['dark', 'Passphrase']]) {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.getByRole('tab', { name: tab, exact: true }).click();
+      const value = await page.locator('#outputText').textContent();
+      const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+      const button = page.getByRole('button', { name: 'QR code', exact: true });
+      await button.click();
+      const dialog = page.getByRole('dialog', { name: 'QR code' });
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toHaveAccessibleDescription('Anyone who can see your screen can scan this.');
+      await expect(dialog.getByRole('img', { name: 'QR code' })).toBeVisible();
+      await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused();
+      expect(await scan(page)).toBe(value);
+      expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).toBe(stored); // nothing is saved
 
-    // Both ways to close: the code is gone, and focus is back on the button.
-    if (theme === 'light') await page.keyboard.press('Escape');
-    else await dialog.getByRole('button', { name: 'Close' }).click();
-    await expect(dialog).toBeHidden();
-    await expect(path(page)).not.toHaveAttribute('d');
-    await expect(button).toBeFocused();
-    await expect(page.locator('#outputText')).toHaveText(value); // and the result is still there
-  }
+      // Both ways to close: the code is gone, and focus is back on the button.
+      if (theme === 'light') await page.keyboard.press('Escape');
+      else await dialog.getByRole('button', { name: 'Close' }).click();
+      await expect(dialog).toBeHidden();
+      await expect(path(page)).not.toHaveAttribute('d');
+      await expect(button).toBeFocused();
+      await expect(page.locator('#outputText')).toHaveText(value); // and the result is still there
+    }
+  });
+
+  await test.step('no result, no code', async () => {
+    await openFresh(page, testInfo);
+    for (const id of ['upper', 'lower', 'digits', 'symbols']) await page.locator('#' + id).uncheck();
+    await expect(page.locator('#qr')).toBeDisabled();
+    await page.locator('#digits').check();
+    await expect(page.locator('#qr')).toBeEnabled();
+  });
 });
 
 test('several results: each has its own code, also at 390 px', async ({ page }, testInfo) => {
@@ -77,12 +88,4 @@ test('it closes by itself after 60 seconds, with a countdown that is not read ou
   await expect(dialog).toBeHidden();
   await expect(path(page)).not.toHaveAttribute('d');
   await expect(page.locator('#copyNote')).toHaveText('The QR code closed after 60 seconds.');
-});
-
-test('no result, no code', async ({ page }, testInfo) => {
-  await page.goto(testInfo.project.metadata.url);
-  for (const id of ['upper', 'lower', 'digits', 'symbols']) await page.locator('#' + id).uncheck();
-  await expect(page.locator('#qr')).toBeDisabled();
-  await page.locator('#digits').check();
-  await expect(page.locator('#qr')).toBeEnabled();
 });

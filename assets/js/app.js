@@ -1015,6 +1015,7 @@ const App = (function () {
   showShortcuts();
   showCrackTable();
   setMode(mode);
+  document.documentElement.dataset.ready = ''; // style.css shows the options now
   PwaView.init({ openMode: setMode });
 
   return Object.freeze({ generate, setMode });

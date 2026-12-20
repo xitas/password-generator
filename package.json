@@ -2,7 +2,7 @@
   "name": "password-generator",
   "private": true,
   "description": "Password and passphrase generator that runs entirely in the browser.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
     "test": "node --test --test-timeout=10000 \"tests/unit/**/*.test.js\"",
     "test:slow": "node --test --test-timeout=120000 \"tests/slow/**/*.test.js\"",
@@ -10,6 +10,9 @@
     "test:chromium": "playwright test --project=chromium-file --project=chromium-server",
     "build-sw": "node tools/build-sw.js",
     "icons": "node tools/make-icons.js",
+    "og-image": "node tools/make-og-image.js",
+    "readme-media": "node tools/make-readme-media.js",
+    "screenshots": "node tools/screenshots.js",
     "serve": "node tools/serve.js"
   },
   "devDependencies": {

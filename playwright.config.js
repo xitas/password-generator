@@ -8,7 +8,9 @@ const PORT = 4173;
 const fileUrl = pathToFileURL(path.join(__dirname, 'index.html')).href;
 const serverUrl = `http://127.0.0.1:${PORT}/password-generator/`;
 
-/* Each browser runs the page twice: opened as a local file, and served over HTTP. */
+/* Each browser gets the page over HTTP, and everywhere.spec.js also as a local file: it covers what can
+   differ there, so the other tests don't run twice. */
+const everywhere = /everywhere\.spec\.js$/;
 module.exports = defineConfig({
   testDir: 'tests/browser',
   timeout: 30000,
@@ -28,9 +30,9 @@ module.exports = defineConfig({
     timeout: 20000
   },
   projects: [
-    { name: 'chromium-file', use: { ...devices['Desktop Chrome'] }, metadata: { url: fileUrl } },
+    { name: 'chromium-file', testMatch: everywhere, use: { ...devices['Desktop Chrome'] }, metadata: { url: fileUrl } },
     { name: 'chromium-server', use: { ...devices['Desktop Chrome'] }, metadata: { url: serverUrl } },
-    { name: 'firefox-file', use: { ...devices['Desktop Firefox'] }, metadata: { url: fileUrl } },
+    { name: 'firefox-file', testMatch: everywhere, use: { ...devices['Desktop Firefox'] }, metadata: { url: fileUrl } },
     { name: 'firefox-server', use: { ...devices['Desktop Firefox'] }, metadata: { url: serverUrl } }
   ]
 });

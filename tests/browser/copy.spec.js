@@ -3,7 +3,19 @@
 /* Copy, the "Copied" message and the clipboard. */
 const { test, expect } = require('@playwright/test');
 
-const chromiumServer = (browserName, testInfo) => browserName === 'chromium' && testInfo.project.name.endsWith('server');
+const chromium = (browserName) => browserName === 'chromium';
+
+test('Copy puts the password on the clipboard', async ({ page, context, browserName }, testInfo) => {
+  test.skip(!chromium(browserName), 'clipboard permissions: Chromium only');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(testInfo.project.metadata.url);
+  const text = await page.locator('#outputText').textContent();
+  await page.locator('#copy').click();
+  await expect(page.locator('#copyNote')).toHaveText('Copied to clipboard');
+  await expect(page.locator('#copy')).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+  await expect(page.locator('#copy')).toHaveText('Copy', { timeout: 4000 });
+});
 
 /* Fake timers, paused after load: only clock.runFor and fastForward move time on. */
 
@@ -14,7 +26,7 @@ async function openWithPausedClock(page, testInfo) {
 }
 
 test('copying twice keeps "Copied" for the full time after the second copy', async ({ page, context, browserName }, testInfo) => {
-  test.skip(!chromiumServer(browserName, testInfo), 'clipboard permissions: Chromium over HTTP');
+  test.skip(!chromium(browserName), 'clipboard permissions: Chromium only');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openWithPausedClock(page, testInfo);
   const note = page.locator('#copyNote');
@@ -35,7 +47,7 @@ test('copying twice keeps "Copied" for the full time after the second copy', asy
 
 /* Chromium over HTTP, allowed to read and write the clipboard, with a paused clock and the option on. */
 async function openForClipboard(page, context, browserName, testInfo) {
-  test.skip(!chromiumServer(browserName, testInfo), 'clipboard permissions: Chromium over HTTP');
+  test.skip(!chromium(browserName), 'clipboard permissions: Chromium only');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openWithPausedClock(page, testInfo);
   await expect(page.locator('#clearClip')).not.toBeChecked(); // off by default
@@ -119,7 +131,7 @@ test('with the option off, nothing is cleared and no countdown shows', async ({ 
 });
 
 test('turning the option on explains, then asks; refused, the option goes back off', async ({ page, context, browserName }, testInfo) => {
-  test.skip(!chromiumServer(browserName, testInfo), 'clipboard permissions: Chromium over HTTP');
+  test.skip(!chromium(browserName), 'clipboard permissions: Chromium only');
   // Nothing granted: reading is "prompt", and the headless browser refuses it, as when the user says no.
   await openWithPausedClock(page, testInfo);
   await page.evaluate(() => {
@@ -143,7 +155,7 @@ test('turning the option on explains, then asks; refused, the option goes back o
 });
 
 test('Copy never asks for clipboard permission, even with the option saved on', async ({ page, context, browserName }, testInfo) => {
-  test.skip(!chromiumServer(browserName, testInfo), 'clipboard permissions: Chromium over HTTP');
+  test.skip(!chromium(browserName), 'clipboard permissions: Chromium only');
   // Nothing granted, so reading is "prompt": any read would make the browser ask.
   // Writing is stubbed to succeed, as it does in a real browser on a click.
   await page.addInitScript(() => {
