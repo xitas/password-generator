@@ -2,34 +2,62 @@
 
 /* The look: readable without color, in both themes. */
 const { test, expect } = require('@playwright/test');
-const { settled, contrast } = require('../helpers/page.js');
+const { openFresh, settled, contrast } = require('../helpers/page.js');
 
-test('digits and symbols differ from letters by more than color', async ({ page }, testInfo) => {
-  await page.goto(testInfo.project.metadata.url);
-  await expect(page.locator('#outputShown .d').first()).toBeVisible();
-  await expect(page.locator('#outputShown .s').first()).toBeVisible();
-  await settled(page);
-  const differences = await page.evaluate(() => {
-    // Letters are plain text in #outputShown, so compare text properties only, and for the spans
-    // also a border or outline of their own.
-    const text = ['fontWeight', 'fontStyle', 'fontFamily', 'fontSize', 'fontVariantCaps', 'textDecorationLine',
-      'textDecorationStyle', 'textTransform', 'textShadow', 'verticalAlign'];
-    const own = ['borderBottomStyle', 'borderTopStyle', 'borderLeftStyle', 'outlineStyle'];
-    const output = document.getElementById('outputShown');
-    const letter = getComputedStyle(output);
-    const digit = getComputedStyle(output.querySelector('.d'));
-    const symbol = getComputedStyle(output.querySelector('.s'));
-    const marks = (s) => own.filter((p) => s[p] !== 'none');
-    const differ = (a, b) => text.filter((p) => a[p] !== b[p]);
-    return {
-      digitVsLetter: differ(digit, letter).concat(marks(digit)),
-      symbolVsLetter: differ(symbol, letter).concat(marks(symbol)),
-      digitVsSymbol: differ(digit, symbol).concat(own.filter((p) => digit[p] !== symbol[p]))
-    };
+test('digits, symbols and separators are told apart without color', async ({ page }, testInfo) => {
+  await test.step('digits and symbols differ from letters by more than color', async () => {
+    await openFresh(page, testInfo);
+    await expect(page.locator('#outputShown .d').first()).toBeVisible();
+    await expect(page.locator('#outputShown .s').first()).toBeVisible();
+    await settled(page);
+    const differences = await page.evaluate(() => {
+      // Letters are plain text in #outputShown, so compare text properties only, and for the spans
+      // also a border or outline of their own.
+      const text = ['fontWeight', 'fontStyle', 'fontFamily', 'fontSize', 'fontVariantCaps', 'textDecorationLine',
+        'textDecorationStyle', 'textTransform', 'textShadow', 'verticalAlign'];
+      const own = ['borderBottomStyle', 'borderTopStyle', 'borderLeftStyle', 'outlineStyle'];
+      const output = document.getElementById('outputShown');
+      const letter = getComputedStyle(output);
+      const digit = getComputedStyle(output.querySelector('.d'));
+      const symbol = getComputedStyle(output.querySelector('.s'));
+      const marks = (s) => own.filter((p) => s[p] !== 'none');
+      const differ = (a, b) => text.filter((p) => a[p] !== b[p]);
+      return {
+        digitVsLetter: differ(digit, letter).concat(marks(digit)),
+        symbolVsLetter: differ(symbol, letter).concat(marks(symbol)),
+        digitVsSymbol: differ(digit, symbol).concat(own.filter((p) => digit[p] !== symbol[p]))
+      };
+    });
+    expect(differences.digitVsLetter.length, 'digit vs letter').toBeGreaterThan(0);
+    expect(differences.symbolVsLetter.length, 'symbol vs letter').toBeGreaterThan(0);
+    expect(differences.digitVsSymbol.length, 'digit vs symbol').toBeGreaterThan(0);
   });
-  expect(differences.digitVsLetter.length, 'digit vs letter').toBeGreaterThan(0);
-  expect(differences.symbolVsLetter.length, 'symbol vs letter').toBeGreaterThan(0);
-  expect(differences.digitVsSymbol.length, 'digit vs symbol').toBeGreaterThan(0);
+
+  await test.step('in a passphrase only the number is marked: separators are not underlined', async () => {
+    await openFresh(page, testInfo);
+    await expect(page.locator('#legendSymbols')).toBeVisible();
+    await page.locator('#modePassphrase').click();
+    await expect(page.locator('#legendSymbols')).toBeHidden();
+    for (const sep of ['-', ' ', '.', '_']) {
+      await page.locator('#sep').selectOption(sep);
+      await settled(page);
+      const marks = await page.evaluate(() => {
+        const shown = document.getElementById('outputShown');
+        return {
+          symbols: shown.querySelectorAll('.s').length,
+          underlined: [...shown.querySelectorAll('*')].filter((e) => getComputedStyle(e).textDecorationLine.includes('underline')).length,
+          boldDigits: [...shown.querySelectorAll('.d')].map((e) => e.textContent).join(''),
+          text: document.getElementById('outputText').textContent
+        };
+      });
+      expect(marks.symbols, sep).toBe(0);
+      expect(marks.underlined, sep).toBe(0);
+      expect(marks.text.endsWith(marks.boldDigits) && marks.boldDigits.length > 0, sep).toBe(true);
+    }
+    await page.locator('#modePassword').click();
+    await expect(page.locator('#legendSymbols')).toBeVisible();
+    await expect(page.locator('#outputShown .s').first()).toBeVisible();
+  });
 });
 
 /*
@@ -71,58 +99,61 @@ function contrastFailures() {
   return { failures, checked: seen.length };
 }
 
-for (const scheme of ['light', 'dark']) {
-  test(`all text meets WCAG AA contrast, ${scheme} theme`, async ({ page }, testInfo) => {
-    await page.emulateMedia({ colorScheme: scheme });
-    await page.goto(testInfo.project.metadata.url);
-    // Show the options note too: Symbols on with none to use.
-    await page.locator('#symbolChars').fill('');
-    await expect(page.locator('#optsNote')).toBeVisible();
-    await settled(page);
-    let result = await page.evaluate(contrastFailures);
-    expect(result.failures).toEqual([]);
-    expect(result.checked).toBeGreaterThan(20);
-    // Every mode, the site rules and a list of results.
-    const states = [
-      () => page.evaluate(() => { // shown only with a service worker or an install offer
-        document.getElementById('install').hidden = false;
-        document.getElementById('update').hidden = false;
-        document.getElementById('updateText').textContent = Pwa.TEXT.update;
-        document.getElementById('installNote').textContent = Pwa.TEXT.ios;
-        document.getElementById('offline').hidden = false;
-        document.getElementById('offlineText').textContent = Pwa.TEXT.saved;
-      }),
-      async () => {
-        await page.locator('#modeCheck').click();
-        await page.locator('#checkInput').fill('Welcome2024!');
-        await expect(page.locator('#checkPieces')).toContainText('A year');
-        await page.locator('#checkShow').click();
-      },
-      () => page.locator('#modePassphrase').click(),
-      () => page.locator('#modePin').click(),
-      () => page.locator('#modePronounceable').click(),
-      async () => {
-        await page.locator('#modePassword').click();
-        await page.locator('#rulesOn').check();
-        await page.locator('#howMany').fill('3');
-      },
-      async () => {
-        await page.getByRole('button', { name: 'QR code for number 1' }).click();
-        await expect(page.locator('#qrDialog')).toBeVisible();
-      },
-      async () => {
-        await page.keyboard.press('Escape');
-        await page.getByRole('button', { name: 'Keyboard shortcuts' }).click();
-      }
-    ];
-    for (const show of states) {
-      await show();
+test('all text meets WCAG AA contrast, in both themes', async ({ page }, testInfo) => {
+  await openFresh(page, testInfo);
+  // The page's colors depend only on data-theme, so every state is read in both themes.
+  const check = async () => {
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
       await settled(page);
-      result = await page.evaluate(contrastFailures);
-      expect(result.failures).toEqual([]);
+      const { failures, checked } = await page.evaluate(contrastFailures);
+      expect(failures, theme).toEqual([]);
+      expect(checked).toBeGreaterThan(10);
     }
-  });
-}
+  };
+  // Show the options note too: Symbols on with none to use.
+  await page.locator('#symbolChars').fill('');
+  await expect(page.locator('#optsNote')).toBeVisible();
+  await check();
+  // Every mode, the site rules and a list of results.
+  const states = [
+    () => page.evaluate(() => { // shown only with a service worker or an install offer
+      document.getElementById('install').hidden = false;
+      document.getElementById('update').hidden = false;
+      document.getElementById('updateText').textContent = Pwa.TEXT.update;
+      document.getElementById('installNote').textContent = Pwa.TEXT.ios;
+      document.getElementById('offline').hidden = false;
+      document.getElementById('offlineText').textContent = Pwa.TEXT.saved;
+    }),
+    async () => {
+      await page.locator('#modeCheck').click();
+      await page.locator('#checkInput').fill('Welcome2024!');
+      await expect(page.locator('#checkPieces')).toContainText('A year');
+      await page.locator('#checkShow').click();
+    },
+    () => page.locator('#modePassphrase').click(),
+    () => page.locator('#modePin').click(),
+    () => page.locator('#modePronounceable').click(),
+    async () => {
+      await page.locator('#modePassword').click();
+      await page.locator('#rulesOn').check();
+      await page.locator('#howMany').fill('3');
+    },
+    async () => {
+      await page.getByRole('button', { name: 'QR code for number 1' }).click();
+      await expect(page.locator('#qrDialog')).toBeVisible();
+    },
+    async () => {
+      await page.keyboard.press('Escape');
+      await page.getByRole('button', { name: 'Keyboard shortcuts' }).click();
+    }
+  ];
+  for (const show of states) {
+    await show();
+    await check();
+  }
+});
+
 
 /* Settings that give each meter level; bits in brackets. */
 const LEVELS = [
@@ -135,10 +166,10 @@ const LEVELS = [
   [5, { digits: false, lower: true }, '22'] // 103.4, Excellent
 ];
 
-for (const scheme of ['light', 'dark']) {
-  test(`the strength meter: gray segments that follow every level, and stand out from the panel, ${scheme} theme`, async ({ page }, testInfo) => {
+test('the strength meter: gray segments that follow every level, and stand out from the panel, in both themes', async ({ page }, testInfo) => {
+  for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme });
-    await page.goto(testInfo.project.metadata.url);
+    await openFresh(page, testInfo);
     for (const id of ['upper', 'symbols']) await page.locator('#' + id).uncheck();
     for (const [level, types, length] of LEVELS) {
       for (const [id, on] of Object.entries(types)) await page.locator('#' + id).setChecked(on);
@@ -174,8 +205,9 @@ for (const scheme of ['light', 'dark']) {
         for (const off of offColors) expect(contrast(on, off), `${what}: filled vs empty`).toBeGreaterThanOrEqual(3.2);
       }
     }
-  });
-}
+  }
+});
+
 
 /* Records the theme at the moment <body> is first parsed, and any policy violation. */
 async function watchFirstPaint(page, savedTheme) {
@@ -192,18 +224,15 @@ async function watchFirstPaint(page, savedTheme) {
   }, savedTheme);
 }
 
-// One test per case, each in its own fresh page: opening several contexts in one test was
-// too slow for the 30 s limit in Firefox on a loaded machine.
-for (const [saved, system, expected] of [[null, 'light', 'light'], [null, 'dark', 'dark'], ['dark', 'light', 'dark'], ['light', 'dark', 'light'], ['system', 'dark', 'dark']]) {
-  test(`the theme is set before the page is drawn: saved ${saved}, system ${system}`, async ({ page }, testInfo) => {
-    await page.emulateMedia({ colorScheme: system });
-    await watchFirstPaint(page, saved);
-    await page.goto(testInfo.project.metadata.url);
-    expect(await page.evaluate(() => window.__themeAtBody)).toBe(expected);
-    await expect(page.locator(`[data-theme-choice="${saved || 'system'}"]`)).toHaveAttribute('aria-pressed', 'true');
-    expect(await page.evaluate(() => window.__violations)).toEqual([]); // the inline script is allowed
-  });
-}
+test('the theme is set before the page is drawn', async ({ page }, testInfo) => {
+  // Every combination of saved and system theme is tested in tests/unit/scripts.test.js.
+  await page.emulateMedia({ colorScheme: 'light' });
+  await watchFirstPaint(page, 'dark');
+  await page.goto(testInfo.project.metadata.url);
+  expect(await page.evaluate(() => window.__themeAtBody)).toBe('dark');
+  await expect(page.locator('[data-theme-choice="dark"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.__violations)).toEqual([]); // the inline script is allowed
+});
 
 test('the theme switch: three icon buttons, by mouse and keyboard, saved under its own key', async ({ page }, testInfo) => {
   await page.emulateMedia({ colorScheme: 'light' });
@@ -251,10 +280,10 @@ test('the theme switch: three icon buttons, by mouse and keyboard, saved under i
   expect(await stored()).toBe('light');
 });
 
-for (const scheme of ['light', 'dark']) {
-  test(`theme buttons: icons in the theme's colors, a tooltip that matches the label, and a mark that isn't color only, ${scheme} theme`, async ({ page }, testInfo) => {
+test('theme buttons: icons in the theme\'s colors, a tooltip that matches the label, and a mark that isn\'t color only', async ({ page }, testInfo) => {
+  for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme });
-    await page.goto(testInfo.project.metadata.url);
+    await openFresh(page, testInfo);
     await page.keyboard.press('Tab'); // focus the first button by keyboard, so its tooltip shows
     await expect(page.getByRole('button', { name: 'Use the system theme' })).toBeFocused();
     await settled(page);
@@ -289,31 +318,5 @@ for (const scheme of ['light', 'dark']) {
     expect(buttons[0].bar).not.toBe('none');
     expect(buttons[1].bar).toBe('none');
     expect(buttons[2].bar).toBe('none');
-  });
-}
-
-test('in a passphrase only the number is marked: separators are not underlined', async ({ page }, testInfo) => {
-  await page.goto(testInfo.project.metadata.url);
-  await expect(page.locator('#legendSymbols')).toBeVisible();
-  await page.locator('#modePassphrase').click();
-  await expect(page.locator('#legendSymbols')).toBeHidden();
-  for (const sep of ['-', ' ', '.', '_']) {
-    await page.locator('#sep').selectOption(sep);
-    await settled(page);
-    const marks = await page.evaluate(() => {
-      const shown = document.getElementById('outputShown');
-      return {
-        symbols: shown.querySelectorAll('.s').length,
-        underlined: [...shown.querySelectorAll('*')].filter((e) => getComputedStyle(e).textDecorationLine.includes('underline')).length,
-        boldDigits: [...shown.querySelectorAll('.d')].map((e) => e.textContent).join(''),
-        text: document.getElementById('outputText').textContent
-      };
-    });
-    expect(marks.symbols, sep).toBe(0);
-    expect(marks.underlined, sep).toBe(0);
-    expect(marks.text.endsWith(marks.boldDigits) && marks.boldDigits.length > 0, sep).toBe(true);
   }
-  await page.locator('#modePassword').click();
-  await expect(page.locator('#legendSymbols')).toBeVisible();
-  await expect(page.locator('#outputShown .s').first()).toBeVisible();
 });

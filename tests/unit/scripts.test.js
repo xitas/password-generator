@@ -73,3 +73,19 @@ test('the result box has a role, so its label is read out', () => {
   const tag = html.match(/<[a-z]+[^>]*\bid="output"[^>]*>/)[0];
   assert.match(tag, /\brole="[a-z]+"|^<(output|textarea|input)\b/, tag);
 });
+
+test('the theme script: the saved choice, else the system\'s, also without storage', () => {
+  const code = read('index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const theme = (saved, system, blocked = false) => {
+    let set = null;
+    vm.runInNewContext(code, {
+      localStorage: { getItem: (key) => { if (blocked) throw new Error('blocked'); return key === 'password-generator.theme' ? saved : null; } },
+      window: { matchMedia: (query) => ({ matches: query === '(prefers-color-scheme: dark)' && system === 'dark' }) },
+      document: { documentElement: { setAttribute: (name, value) => { assert.equal(name, 'data-theme'); set = value; } } }
+    });
+    return set;
+  };
+  for (const [saved, system, expected] of [[null, 'light', 'light'], [null, 'dark', 'dark'], ['dark', 'light', 'dark'], ['light', 'dark', 'light'],
+    ['system', 'dark', 'dark'], ['system', 'light', 'light'], ['nonsense', 'dark', 'dark']]) assert.equal(theme(saved, system), expected, `${saved}, ${system}`);
+  assert.equal(theme('dark', 'light', true), 'light');
+});

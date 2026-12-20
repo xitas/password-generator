@@ -26,4 +26,22 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-module.exports = { settled, contrast };
+/*
+ * Opens the page as a first-time visitor on a desktop: nothing saved, or only the given settings.
+ * Steps that share one page start with it, so none depends on what another one left behind.
+ */
+async function openFresh(page, testInfo, saved = null) {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  if (page.url() === 'about:blank' && saved === null) {
+    await page.goto(testInfo.project.metadata.url);
+    return;
+  }
+  if (page.url() === 'about:blank') await page.goto(testInfo.project.metadata.url);
+  await page.evaluate((settings) => {
+    localStorage.clear();
+    if (settings !== null) localStorage.setItem('password-generator.settings', settings);
+  }, saved === null || typeof saved === 'string' ? saved : JSON.stringify(saved));
+  await page.goto(testInfo.project.metadata.url);
+}
+
+module.exports = { settled, contrast, openFresh };
