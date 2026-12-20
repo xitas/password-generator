@@ -255,6 +255,7 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
   font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; pointer-events: none; display: none;
 }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { display: block; }
+#checkShow::after { left: auto; right: 0; } /* at the right edge of the page on a phone */
 /* A touch leaves :hover behind, and has no keys. */
 @media (hover: none) { [data-tip]:hover:not(:focus-visible)::after { display: none; } }
 

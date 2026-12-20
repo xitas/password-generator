@@ -158,6 +158,12 @@ test('nothing is wider than a 390 px phone, in every mode, with site rules and w
   for (const id of ['#modeCheck', '#modePin', '#modePronounceable', '#modePassword']) {
     await page.locator(id).click();
     expect(await overflow(), id).toBe(0);
+    if (id === '#modeCheck') { // nor the tooltip of the button at the edge
+      await page.locator('#checkInput').focus();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#checkShow')).toBeFocused();
+      expect(await overflow(), 'tooltip').toBe(0);
+    }
   }
   await page.locator('#length').fill('64');
   await page.locator('#rulesOn').check();
