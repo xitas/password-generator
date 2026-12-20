@@ -19,12 +19,12 @@
 'use strict';
 
 // <files> written by tools/build-sw.js; do not edit by hand
-const VERSION = '0dc58fda9d90';
+const VERSION = '48d82cf54862';
 const FILES = {
-  "index.html": "295bff7735aabe6a",
+  "index.html": "d917bc49f1738193",
   "manifest.webmanifest": "dbba910f5095b7b0",
-  "assets/css/style.css": "c349fcc23f650419",
-  "assets/js/app.js": "ec203c58db7f2873",
+  "assets/css/style.css": "9dd6a7c726e63d91",
+  "assets/js/app.js": "51f2bfa707a2aa81",
   "assets/js/batch.js": "aacf51c1cbdfbd44",
   "assets/js/charsets.js": "ac578cea9e096726",
   "assets/js/check.js": "6481f3eed449bd05",

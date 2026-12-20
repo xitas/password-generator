@@ -320,3 +320,18 @@ test('theme buttons: icons in the theme\'s colors, a tooltip that matches the la
     expect(buttons[2].bar).toBe('none');
   }
 });
+
+test('nothing jumps while the page loads', async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== 'chromium', 'only Chromium measures layout shifts');
+  await page.addInitScript(() => {
+    window.__shift = 0;
+    new PerformanceObserver((list) => list.getEntries().forEach((e) => { window.__shift += e.value; })).observe({ type: 'layout-shift', buffered: true });
+  });
+  for (const [width, height] of [[390, 844], [412, 823], [1350, 940]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(testInfo.project.metadata.url);
+    await expect(page.locator('#length')).toBeVisible();
+    await settled(page);
+    expect(await page.evaluate(() => window.__shift), `${width} px`).toBeLessThan(0.01);
+  }
+});
