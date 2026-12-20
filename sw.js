@@ -19,11 +19,12 @@
 'use strict';
 
 // <files> written by tools/build-sw.js; do not edit by hand
-const VERSION = '87c7aa4094b3';
+const VERSION = '48363344f022';
 const FILES = {
-  "index.html": "b153e9f7f8740653",
+  "index.html": "85c6f684452b8796",
+  "manifest.webmanifest": "dbba910f5095b7b0",
   "assets/css/style.css": "47924159e9d95970",
-  "assets/js/app.js": "a104ebd0dc544f1d",
+  "assets/js/app.js": "ec203c58db7f2873",
   "assets/js/batch.js": "aacf51c1cbdfbd44",
   "assets/js/charsets.js": "ac578cea9e096726",
   "assets/js/check.js": "6481f3eed449bd05",
@@ -33,8 +34,8 @@ const FILES = {
   "assets/js/password.js": "c58d0e5bd028692d",
   "assets/js/pin.js": "dc8afb846344acdb",
   "assets/js/pronounceable.js": "cf6daf031811350b",
-  "assets/js/pwa-view.js": "039b917cb8033282",
-  "assets/js/pwa.js": "4dca18c38c135489",
+  "assets/js/pwa-view.js": "0fde57a85ecfa1cb",
+  "assets/js/pwa.js": "27afc1ad40d2f871",
   "assets/js/qr.js": "b14052312b5e5618",
   "assets/js/random.js": "f424c7d3ba1554a6",
   "assets/js/rules.js": "ecf55bd6b47adae4",

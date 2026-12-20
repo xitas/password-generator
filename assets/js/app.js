@@ -1015,7 +1015,7 @@ const App = (function () {
   showShortcuts();
   showCrackTable();
   setMode(mode);
-  PwaView.init();
+  PwaView.init({ openMode: setMode });
 
   return Object.freeze({ generate, setMode });
 })();

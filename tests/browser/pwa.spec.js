@@ -1,6 +1,6 @@
 'use strict';
 
-/* Offline use and updates, over a local server; and none of it from file://. */
+/* Offline use, updates and installing, over a local server; and none of it from file://. */
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -208,7 +208,94 @@ test('a new version is offered with Reload and Not now, never loads by itself, a
   }
 });
 
-test('from file:// there is no service worker, and no error', async ({ page }, testInfo) => {
+test('the app\'s shortcuts open their mode, also on the first visit, and leave nothing in the address', async ({ page }, testInfo) => {
+  needsServer(testInfo);
+  // Stands in for the browser's launchQueue, which gets shortcuts used while the app is open.
+  await page.addInitScript(() => { Object.defineProperty(window, 'launchQueue', { value: { setConsumer(f) { window.launch = f; } } }); });
+  const { shortcuts } = JSON.parse(fs.readFileSync(path.join(build.ROOT, 'manifest.webmanifest'), 'utf8'));
+  const opens = { 'Check a password': 'Check', 'New password': 'Password', 'New passphrase': 'Passphrase' };
+  for (const [name, mode] of Object.entries(opens)) {
+    await page.goto(new URL(shortcuts.find((s) => s.name === name).url, address(testInfo)).href);
+    await expect(tab(page, mode)).toHaveAttribute('aria-selected', 'true');
+    expect(new URL(page.url()).search).toBe('');
+    if (mode === 'Check') { // loaded before the worker was there, and kept all the same
+      await page.locator('#checkInput').fill('monkey');
+      await expect(page.locator('#strengthLabel')).toHaveText('Very weak');
+      await expect.poll(async () => ((await kept(page))['password-generator.extras'] || []).length, { timeout: 20000 }).toBe(3);
+    }
+  }
+  await page.evaluate((here) => window.launch({ targetURL: `${here}?mode=check` }), address(testInfo));
+  await expect(tab(page, 'Check')).toHaveAttribute('aria-selected', 'true');
+  await page.evaluate((here) => window.launch({ targetURL: here }), address(testInfo)); // just brought to the front
+  await expect(tab(page, 'Check')).toHaveAttribute('aria-selected', 'true');
+});
+
+const offerInstall = (page) => page.evaluate(() => {
+  const e = new Event('beforeinstallprompt', { cancelable: true });
+  e.prompt = () => { window.prompted = true; };
+  e.userChoice = Promise.resolve({ outcome: 'accepted' });
+  window.dispatchEvent(e);
+  return e.defaultPrevented;
+});
+
+test('Chrome reports the app as installable, with no error in the manifest', async ({ page, context, browserName }, testInfo) => {
+  needsServer(testInfo);
+  test.skip(browserName !== 'chromium', 'asks Chrome itself');
+  await page.goto(address(testInfo));
+  await ready(page);
+  const chrome = await context.newCDPSession(page);
+  const manifest = await chrome.send('Page.getAppManifest');
+  expect(manifest.url).toBe(`${address(testInfo)}manifest.webmanifest`);
+  expect(manifest.errors).toEqual([]);
+  // A private window can't install anything; that is about the test's window, not the app.
+  await expect.poll(async () => (await chrome.send('Page.getInstallabilityErrors')).installabilityErrors
+    .filter((e) => e.errorId !== 'in-incognito'), { timeout: 15000 }).toEqual([]);
+});
+
+test('Install app: shown when the browser offers it, without moving the page, and gone once installed', async ({ page }, testInfo) => {
+  needsServer(testInfo);
+  const button = page.getByRole('button', { name: 'Install app' });
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(address(testInfo));
+    await expect(button).toBeHidden();
+    const height = () => page.locator('header').evaluate((h) => h.offsetHeight);
+    const before = await height();
+    expect(await offerInstall(page)).toBe(true); // instead of the browser's own message
+    await expect(button).toBeVisible();
+    expect(await height(), `${width} px`).toBe(before);
+  }
+  await button.focus();
+  await page.keyboard.press('Enter');
+  expect(await page.evaluate(() => window.prompted)).toBe(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
+  await expect(button).toBeHidden();
+  await expect(page.locator('#installNote')).toHaveText('Password Generator is installed.');
+
+  // In the installed app there is no button, even if offered.
+  await page.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (query) => (query.includes('standalone') ? { matches: true, addEventListener() {} } : real(query));
+  });
+  await page.reload();
+  await offerInstall(page);
+  await expect(button).toBeHidden();
+});
+
+test('on an iPhone, Install app says how', async ({ browser }, testInfo) => {
+  needsServer(testInfo);
+  const iphone = await browser.newContext({
+    serviceWorkers: 'block', viewport: { width: 390, height: 844 },
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+  });
+  const page = await iphone.newPage();
+  await page.goto(address(testInfo));
+  await page.getByRole('button', { name: 'Install app' }).click();
+  await expect(page.locator('#installNote')).toHaveText('Tap Share, then Add to Home Screen.');
+  await iphone.close();
+});
+
+test('from file:// there is no service worker, manifest or install button, and no error', async ({ page }, testInfo) => {
   test.skip(!address(testInfo).startsWith('file:'), 'file:// only');
   const errors = [];
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
@@ -216,7 +303,8 @@ test('from file:// there is no service worker, and no error', async ({ page }, t
   await page.goto(address(testInfo));
   await checkWorks(page);
   await qrWorks(page);
-  for (const id of ['update', 'offline']) await expect(page.locator(`#${id}`)).toBeHidden();
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
+  for (const id of ['install', 'update', 'offline']) await expect(page.locator(`#${id}`)).toBeHidden();
   // Chrome won't even list them from file://: there are none.
   expect(await page.evaluate(() => ('serviceWorker' in navigator ? navigator.serviceWorker.getRegistrations().then((r) => r.length, () => 0) : 0))).toBe(0);
   expect(errors).toEqual([]);

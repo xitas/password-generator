@@ -85,8 +85,10 @@ for (const scheme of ['light', 'dark']) {
     // Every mode, the site rules and a list of results.
     const states = [
       () => page.evaluate(() => { // shown only with a service worker or an install offer
+        document.getElementById('install').hidden = false;
         document.getElementById('update').hidden = false;
         document.getElementById('updateText').textContent = Pwa.TEXT.update;
+        document.getElementById('installNote').textContent = Pwa.TEXT.ios;
         document.getElementById('offline').hidden = false;
         document.getElementById('offlineText').textContent = Pwa.TEXT.saved;
       }),

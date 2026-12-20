@@ -1,9 +1,11 @@
 /*
- * PwaView: offline use and updates, on the page. Uses Pwa for every decision; app.js
- * starts it with PwaView.init().
+ * PwaView: offline use, updates and installing, on the page. Uses Pwa for every decision; app.js
+ * starts it with PwaView.init({ openMode }), where openMode(mode) opens a mode.
  *
  * - Registers sw.js over https or on localhost. From file:// it does nothing, quietly.
  * - A new version is offered with Reload and Not now. Nothing reloads by itself.
+ * - Install app shows where the browser offers installing; on iPhone and iPad it says how.
+ * - Opens the mode of the app's shortcut (?mode=...) the page was started with.
  *
  *   PwaView.refresh()   looks again at what is saved for offline use
  */
@@ -12,10 +14,12 @@ const PwaView = (function () {
 
   const $ = (id) => document.getElementById(id);
   const el = {
+    install: $('install'), installNote: $('installNote'),
     update: $('update'), updateText: $('updateText'), updateReload: $('updateReload'), updateLater: $('updateLater'),
     offline: $('offline'), offlineText: $('offlineText'), offlineProgress: $('offlineProgress'),
     offlineSave: $('offlineSave'), offlineCancel: $('offlineCancel'), offlineNote: $('offlineNote')
   };
+  const overHttp = /^https?:$/.test(location.protocol);
 
   /* navigator.serviceWorker, or null. Reading it can throw where storage is blocked. */
   const workers = (() => {
@@ -134,7 +138,69 @@ const PwaView = (function () {
   });
   el.offlineCancel.addEventListener('click', () => { if (saving) saving.postMessage('cancel'); });
 
-  function init() {
+  /* ---------- Install app ---------- */
+  let installOffer = null; // the browser's offer; each can be used once
+  const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = Pwa.isIOS(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
+
+  function showInstall() {
+    el.install.hidden = !overHttp || isInstalled() || !(installOffer || isIOS);
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); // the page's own button instead of the browser's message
+    installOffer = e;
+    showInstall();
+  });
+  window.addEventListener('appinstalled', () => {
+    installOffer = null;
+    showInstall();
+    el.installNote.textContent = Pwa.TEXT.installed;
+  });
+  el.install.addEventListener('click', async () => {
+    if (!installOffer) {
+      el.installNote.textContent = Pwa.TEXT.ios;
+      return;
+    }
+    const offer = installOffer;
+    installOffer = null;
+    try {
+      offer.prompt();
+      await offer.userChoice;
+    } catch (e) { /* closed */ }
+    showInstall();
+  });
+
+  /* ---------- The app's shortcuts ---------- */
+  function openFromShortcut(openMode) {
+    const started = Pwa.launchMode(location.href);
+    let first = location.href;
+    if (started) {
+      openMode(started);
+      try {
+        history.replaceState(null, '', location.pathname); // so a reload opens the last mode
+      } catch (e) { /* not allowed here */ }
+    }
+    // A shortcut used while the app is open comes here, and the page stays (launch_handler).
+    if (!window.launchQueue) return;
+    window.launchQueue.setConsumer(({ targetURL }) => {
+      const again = targetURL === first; // the launch that started this page, handled above
+      first = null;
+      const mode = Pwa.launchMode(targetURL);
+      if (mode && !again) openMode(mode);
+    });
+  }
+
+  function init({ openMode }) {
+    // Not from file://, where the browser can't load a manifest and would log an error.
+    if (overHttp) {
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'manifest.webmanifest';
+      document.head.append(link);
+    }
+    showInstall();
+    openFromShortcut(openMode);
     registerWorker();
     refresh();
   }

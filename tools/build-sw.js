@@ -25,7 +25,7 @@ function walk(root, folder) {
 const scripts = (root) => walk(root, 'assets/js').filter((file) => file.endsWith('.js'));
 
 /* The app itself: everything the page loads at the start, its icons and its manifest. */
-const files = (root = ROOT) => ['index.html', 'assets/css/style.css',
+const files = (root = ROOT) => ['index.html', 'manifest.webmanifest', 'assets/css/style.css',
   ...scripts(root).filter((file) => !file.startsWith(VENDOR)), ...walk(root, 'assets/icons')];
 
 /* The large files, loaded when Check or a QR code is first used. */
