@@ -531,9 +531,22 @@ const App = (function () {
       const script = document.createElement('script');
       script.src = src;
       script.onload = resolve;
-      script.onerror = () => reject(new Error(src));
+      script.onerror = () => { script.remove(); reject(new Error(src)); };
       document.head.append(script);
     })), Promise.resolve());
+  }
+
+  /* A connection that just came back may need a moment, so while online it tries four times. */
+  async function loadChecker() {
+    for (let left = 3; ; left--) {
+      try {
+        await loadScripts(CHECKER_FILES);
+        return Checker.create(window.zxcvbnts);
+      } catch (e) {
+        if (left === 0 || !navigator.onLine) throw e;
+        await new Promise((resolve) => { setTimeout(resolve, 1000); });
+      }
+    }
   }
 
   /* The word lists are large (1.8 MB), so they load when Check is opened for the first time. */
@@ -543,17 +556,21 @@ const App = (function () {
     el.output.hidden = true;
     el.listNote.hidden = true;
     showNoCheck(); // not the strength of the mode before
+    PwaView.refresh();
     if (checker) return;
     el.checkStatus.textContent = 'Loading the word lists…';
-    checker = loadScripts(CHECKER_FILES).then(() => Checker.create(window.zxcvbnts));
+    checker = loadChecker();
     checker.then(() => {
       el.checkStatus.textContent = '';
       runCheck();
+      PwaView.refresh(); // they are kept now
     }, () => {
       checker = null; // try again next time
-      el.checkStatus.textContent = 'The word lists could not be loaded, so nothing can be checked. Reload the page to try again.';
+      el.checkStatus.textContent = navigator.onLine ? 'The word lists could not be loaded, so nothing can be checked. Reload the page to try again.' : Pwa.TEXT.noCheck;
     });
   }
+
+  window.addEventListener('online', () => { if (mode === 'check' && !checker) openCheck(); });
 
   const listItems = (texts) => texts.map((text) => {
     const item = document.createElement('li');
@@ -655,7 +672,7 @@ const App = (function () {
       tickQr();
     }).catch(() => {
       qrLibrary = null; // try again next time
-      el.copyNote.textContent = 'The QR code could not be made. Reload the page to try again.';
+      el.copyNote.textContent = navigator.onLine ? 'The QR code could not be made. Reload the page to try again.' : Pwa.TEXT.noQr;
     });
   }
 
@@ -998,6 +1015,7 @@ const App = (function () {
   showShortcuts();
   showCrackTable();
   setMode(mode);
+  PwaView.init();
 
   return Object.freeze({ generate, setMode });
 })();

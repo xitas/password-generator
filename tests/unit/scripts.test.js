@@ -22,8 +22,10 @@ const ORDER = [
   ['assets/js/export.js', 'Exporter'],
   ['assets/js/qr.js', 'Qr'],
   ['assets/js/settings.js', 'Settings'],
+  ['assets/js/pwa.js', 'Pwa'],
   ['assets/js/wordlists/eff-long.js', 'WordlistLong'],
   ['assets/js/wordlists/eff-short.js', 'WordlistShort'],
+  ['assets/js/pwa-view.js', 'PwaView'],
   ['assets/js/app.js', 'App']
 ];
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -42,7 +44,7 @@ test('each script declares exactly one top-level global, with the documented nam
 
 test('pure scripts end with a guarded module.exports, and run in order without a DOM', () => {
   const context = vm.createContext({ crypto: globalThis.crypto });
-  for (const [file, name] of ORDER.slice(0, -1)) {
+  for (const [file, name] of ORDER.slice(0, -2)) { // the last two are the page
     const source = read(file);
     assert.ok(source.trimEnd().endsWith(`if (typeof module !== 'undefined' && module.exports) module.exports = ${name};`), file);
     vm.runInContext(source, context, { filename: file });
@@ -50,8 +52,8 @@ test('pure scripts end with a guarded module.exports, and run in order without a
   }
 });
 
-test('app.js parses', () => {
-  assert.doesNotThrow(() => new vm.Script(read('assets/js/app.js'), { filename: 'app.js' }));
+test('the page\'s own scripts and the service worker parse', () => {
+  for (const file of ['assets/js/pwa-view.js', 'assets/js/app.js', 'sw.js']) assert.doesNotThrow(() => new vm.Script(read(file), { filename: file }));
 });
 
 test('the one inline script sets the theme in <head>, before the stylesheet, and adds no global', () => {
