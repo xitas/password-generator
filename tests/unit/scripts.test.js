@@ -31,7 +31,8 @@ const ORDER = [
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('index.html loads every script in order, deferred, as a classic script', () => {
-  const tags = read('index.html').match(/<script\b[^>]+>/g); // <script> alone is the inline theme script
+  // <script> alone is the inline theme script, and application/ld+json is data for search engines.
+  const tags = read('index.html').match(/<script\b[^>]+>/g).filter((tag) => !tag.includes('application/ld+json'));
   assert.deepEqual(tags, ORDER.map(([file]) => `<script src="${file}" defer></script>`.replace('</script>', '')));
 });
 

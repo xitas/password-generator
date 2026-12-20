@@ -70,7 +70,7 @@ test('the file list is current (run npm run build-sw and commit sw.js if not)', 
 
 test('it lists everything the page loads, and nothing else', () => {
   const html = fs.readFileSync(path.join(build.ROOT, 'index.html'), 'utf8');
-  const loaded = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+  const loaded = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((file) => !file.startsWith('https:')); // not the canonical address
   assert.ok(loaded.length > 15);
   for (const file of loaded) assert.ok(file in FILES, file);
   const app = fs.readFileSync(path.join(build.ROOT, 'assets/js/app.js'), 'utf8');
@@ -79,6 +79,8 @@ test('it lists everything the page loads, and nothing else', () => {
     ...['core', 'language-common', 'language-en'].map((name) => `assets/js/vendor/zxcvbn-ts/${name}.js`)]);
   for (const file of Object.keys(FILES)) assert.match(file, /^(index\.html|manifest\.webmanifest|assets\/(css|js|icons)\/[\w/-]+\.(css|js|ico|svg|png))$/);
   assert.ok(!Object.keys(FILES).some((file) => file.includes('vendor/')));
+  // The picture for link previews, and files for search engines, are not part of the app.
+  for (const file of ['og-image.png', 'robots.txt', 'sitemap.xml']) assert.ok(!(file in FILES) && fs.existsSync(path.join(build.ROOT, file)), file);
 });
 
 test('a changed file changes the version; line ends alone do not', (t) => {
