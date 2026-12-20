@@ -24,18 +24,22 @@ const App = (function () {
     crackTime: $('crackTime'), crackToggle: $('crackToggle'), crackTable: $('crackTable'),
     length: $('length'), lengthNum: $('lengthNum'), lengthOut: $('lengthOut'),
     upper: $('upper'), lower: $('lower'), digits: $('digits'), symbols: $('symbols'), symbolChars: $('symbolChars'), ambiguous: $('ambiguous'), optsNote: $('optsNote'), symbolsNote: $('symbolsNote'),
+    checkBox: $('checkBox'), checkInput: $('checkInput'), checkShow: $('checkShow'), checkStatus: $('checkStatus'), checkSaid: $('checkSaid'), checkPieces: $('checkPieces'), checkAdvice: $('checkAdvice'),
+    makeActions: $('makeActions'), makeOptions: $('makeOptions'), crackCaption: $('crackCaption'),
+    qr: $('qr'), qrDialog: $('qrDialog'), qrTitle: $('qrTitle'), qrCode: $('qrCode'), qrCountdown: $('qrCountdown'),
+    helpOpen: $('helpOpen'), helpDialog: $('helpDialog'), shortcuts: $('shortcuts'),
     lengthField: $('lengthField'), rulesOn: $('rulesOn'), rulesPanel: $('rulesPanel'), ruleMin: $('ruleMin'), ruleMax: $('ruleMax'),
     ruleSymbols: $('ruleSymbols'), ruleStart: $('ruleStart'), ruleTwice: $('ruleTwice'), ruleUnique: $('ruleUnique'),
     ruleUpper: $('ruleUpper'), ruleDigits: $('ruleDigits'), ruleSymbolsLeast: $('ruleSymbolsLeast'),
     ruleSet: $('ruleSet'), ruleSetDelete: $('ruleSetDelete'), ruleName: $('ruleName'), ruleSetSave: $('ruleSetSave'), ruleSetNote: $('ruleSetNote'),
     list: $('list'), words: $('words'), wordsOut: $('wordsOut'), sep: $('sep'), cap: $('cap'), num: $('num'), numDigits: $('numDigits'), numDigitsField: $('numDigitsField'), sym: $('sym'),
-    pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinNote: $('pinNote'),
+    pinLength: $('pinLength'), pinLengthOut: $('pinLengthOut'), pinAvoid: $('pinAvoid'), pinDates: $('pinDates'), pinDatesField: $('pinDatesField'), pinDatesForm: $('pinDatesForm'), pinNote: $('pinNote'),
     syllables: $('syllables'), syllablesOut: $('syllablesOut'), shape: $('shape'), prSep: $('prSep'), prCap: $('prCap'), prNum: $('prNum'),
     prNumDigits: $('prNumDigits'), prNumDigitsField: $('prNumDigitsField'), prSym: $('prSym'),
     pronounceableSymbols: $('pronounceableSymbols'), pronounceableNote: $('pronounceableNote'), pronounceableStrength: $('pronounceableStrength'),
     symbolField: $('symbolField'), passphraseSymbols: $('passphraseSymbols'), passphraseNote: $('passphraseNote'), wordlistNote: $('wordlistNote'),
     results: $('results'), listTools: $('listTools'), copyAll: $('copyAll'), downloadTxt: $('downloadTxt'), downloadCsv: $('downloadCsv'),
-    clearList: $('clearList'), listNote: $('listNote'), howMany: $('howMany'), eachNote: $('eachNote'),
+    clearList: $('clearList'), listNote: $('listNote'), howMany: $('howMany'), distinct: $('distinct'), distinctField: $('distinctField'), eachNote: $('eachNote'),
     clearClip: $('clearClip'), legend: $('legend'), legendSymbols: $('legendSymbols'), clipNote: $('clipNote'), clipCountdown: $('clipCountdown')
   };
 
@@ -44,7 +48,8 @@ const App = (function () {
     password: { tab: $('modePassword'), options: $('passwordOpts'), label: 'Generated password', plan: planPassword, file: 'passwords', heading: 'password' },
     passphrase: { tab: $('modePassphrase'), options: $('passphraseOpts'), label: 'Generated passphrase', plan: planPassphrase, file: 'passphrases', heading: 'passphrase' },
     pin: { tab: $('modePin'), options: $('pinOpts'), label: 'Generated PIN', plan: planPin, file: 'pins', heading: 'PIN' },
-    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable, file: 'pronounceable-passwords', heading: 'password' }
+    pronounceable: { tab: $('modePronounceable'), options: $('pronounceableOpts'), label: 'Generated pronounceable password', plan: planPronounceable, file: 'pronounceable-passwords', heading: 'password' },
+    check: { tab: $('modeCheck'), options: $('checkOpts') } // makes nothing: see Check mode below
   };
   let mode = 'password';
   let results = [];   // the real values, never saved anywhere
@@ -134,13 +139,14 @@ const App = (function () {
     return time;
   });
 
-  function renderStrength(bits) {
+  /* bits sets the level; text says it, and times are the crack times that go with it. */
+  function renderStrength(bits, text, times = Entropy.crackTimes(bits)) {
     const strength = Entropy.describe(bits);
     el.strength.dataset.level = String(strength.level);
     el.strengthLabel.textContent = strength.label;
-    el.bits.textContent = strength.bitsText;
+    el.bits.textContent = text || strength.bitsText;
     el.meterSegments.forEach((seg, i) => seg.classList.toggle('on', i <= strength.level));
-    Entropy.crackTimes(bits).forEach(({ id, time }, i) => {
+    times.forEach(({ id, time }, i) => {
       crackCells[i].textContent = time;
       if (id === 'slow-hash') el.crackTime.textContent = time;
     });
@@ -187,10 +193,11 @@ const App = (function () {
 
   function resultRow(value, i) {
     const item = document.createElement('li');
-    item.innerHTML = '<div class="result-row"><span class="value" aria-hidden="true"></span><span class="sr-only"></span><button type="button">Copy</button></div>';
-    const [shown, read, button] = item.firstChild.children;
+    item.innerHTML = '<div class="result-row"><span class="value" aria-hidden="true"></span><span class="sr-only"></span><button type="button">Copy</button><button type="button" data-qr aria-haspopup="dialog">QR</button></div>';
+    const [shown, read, button, qr] = item.firstChild.children;
     show(value, shown, read);
     button.setAttribute('aria-label', `Copy number ${i + 1}`);
+    qr.setAttribute('aria-label', `QR code for number ${i + 1}`);
     return item;
   }
 
@@ -208,7 +215,16 @@ const App = (function () {
     el.listTools.hidden = !list;
     el.eachNote.hidden = !list;
     el.copy.hidden = list;
+    el.qr.hidden = list; // each result in the list has its own
     if (!list) el.results.replaceChildren();
+  }
+
+  function renderNoStrength() {
+    el.strength.dataset.level = 'none';
+    el.strengthLabel.textContent = '—';
+    el.bits.textContent = '';
+    el.meterSegments.forEach((seg) => seg.classList.remove('on'));
+    [el.crackTime, ...crackCells].forEach((node) => { node.textContent = '—'; });
   }
 
   function showPlaceholder(text) {
@@ -221,17 +237,14 @@ const App = (function () {
     el.outputShown.appendChild(p);
     el.outputText.textContent = text;
     el.copy.disabled = true;
+    el.qr.disabled = true;
     el.generate.disabled = true;
-    el.strength.dataset.level = 'none';
-    el.strengthLabel.textContent = '—';
-    el.bits.textContent = '';
-    el.meterSegments.forEach((seg) => seg.classList.remove('on'));
-    [el.crackTime, ...crackCells].forEach((node) => { node.textContent = '—'; });
+    renderNoStrength();
   }
 
   /*
-   * What each mode makes with its options: { make, bits }, where make() gives one result and bits
-   * is its exact strength, or { placeholder } when nothing can be made. Also updates the mode's notes.
+   * What each mode makes with its options: { make, count }, where make() gives one of count equally
+   * likely results, or { placeholder } when nothing can be made. Also updates the mode's notes.
    */
   function planPassword() {
     const byRules = el.rulesOn.checked;
@@ -254,7 +267,7 @@ const App = (function () {
     }
     if (pools.length === 0) return { placeholder: 'Choose at least one character type.' };
     const length = Number(el.length.value);
-    return { make: () => Password.make(length, pools, rng), bits: Entropy.passwordBits(length, pools) };
+    return { make: () => Password.make(length, pools, rng), count: Entropy.passwordCount(length, pools) };
   }
 
   /* ---------- Saved site rules ---------- */
@@ -342,7 +355,7 @@ const App = (function () {
       return { placeholder: 'No password can follow these rules.' };
     }
     if (el.symbols.checked && symbols.length === 0) showProblem('Enter at least one symbol the site allows, or turn Symbols off.');
-    return { make: () => Rules.make(plan, rng), bits: Entropy.countBits(plan.count) };
+    return { make: () => Rules.make(plan, rng), count: plan.count };
   }
 
   function planPassphrase() {
@@ -354,17 +367,18 @@ const App = (function () {
       count: Number(el.words.value), sep: el.sep.value, cap: el.cap.value, num: el.num.value, digits: Number(el.numDigits.value),
       sym: el.sym.value, symbols: useSymbols(el.sym.value, el.passphraseSymbols, el.passphraseNote, 'passphrases')
     };
-    return { make: () => Passphrase.make(words, options, rng), bits: Entropy.passphraseBits(words.length, options) };
+    return { make: () => Passphrase.make(words, options, rng), count: Entropy.passphraseCount(words.length, options) };
   }
 
   function planPin() {
     const length = Number(el.pinLength.value);
     el.pinLengthOut.textContent = el.pinLength.value;
-    el.pinDatesField.hidden = !el.pinAvoid.checked || length !== 4; // the dates are all 4 digits
+    el.pinDatesField.hidden = !el.pinAvoid.checked || !Pin.DATE_LENGTHS.includes(length);
+    el.pinDatesForm.textContent = { 4: 'MMDD DDMM 1900–2099', 6: 'DDMMYY MMDDYY YYMMDD', 8: 'DDMMYYYY MMDDYYYY YYYYMMDD' }[length] || '';
     const options = { length, avoid: el.pinAvoid.checked, dates: el.pinDates.checked };
     const count = Pin.count(options);
     el.pinNote.textContent = `${count.toLocaleString('en-US')} of ${(10n ** BigInt(length)).toLocaleString('en-US')} PINs are allowed, each equally likely.`;
-    return { make: () => Pin.make(options, rng), bits: Entropy.countBits(count) };
+    return { make: () => Pin.make(options, rng), count };
   }
 
   function planPronounceable() {
@@ -375,10 +389,10 @@ const App = (function () {
       sep: el.prSep.value, cap: el.prCap.value, num: el.prNum.value, digits: Number(el.prNumDigits.value),
       sym: el.prSym.value, symbols: useSymbols(el.prSym.value, el.pronounceableSymbols, el.pronounceableNote, 'pronounceable passwords')
     };
-    const bits = Entropy.pronounceableBits(options, Pronounceable.chunkSizes(options.count).length);
-    const asLong = Math.round(bits / Math.log2(RANDOM_CHARACTERS));
+    const count = Entropy.pronounceableCount(options, Pronounceable.chunkSizes(options.count).length);
+    const asLong = Math.round(Entropy.countBits(count) / Math.log2(RANDOM_CHARACTERS));
     el.pronounceableStrength.textContent = `Pronounceable passwords need to be longer than random ones for the same strength. This one is about as strong as ${asLong} random letters, digits and symbols.`;
-    return { make: () => Pronounceable.make(options, rng, Passphrase.finish), bits };
+    return { make: () => Pronounceable.make(options, rng, Passphrase.finish), count };
   }
 
   function showProblem(text) {
@@ -387,6 +401,7 @@ const App = (function () {
   }
 
   function generate() {
+    if (mode === 'check') return;
     el.copyNote.textContent = '';
     el.listNote.hidden = true;
     el.optsNote.hidden = true;
@@ -396,26 +411,44 @@ const App = (function () {
       showPlaceholder(plan.placeholder);
       return;
     }
-    results = Array.from({ length: numberIn(el.howMany) }, plan.make);
-    showAsList(results.length > 1);
+    const n = numberIn(el.howMany);
+    const distinct = el.distinct.checked;
+    el.distinctField.hidden = n === 1;
+    results = Batch.make({ ...plan, n, distinct });
+    showAsList(n > 1);
+    if (results.length < n) {
+      const possible = results.length === 1 ? 'Only 1 result is possible' : `Only ${results.length} different results are possible`;
+      listMessage(`${possible} with these options, so the list has ${results.length} instead of ${n}.`);
+    }
     el.copy.disabled = false;
+    el.qr.disabled = false;
     el.generate.disabled = false;
     renderOutput();
-    renderStrength(plan.bits);
+    renderStrength(Entropy.countBits(plan.count));
   }
 
   function setMode(next) {
+    clearCheck('');
     mode = next;
+    const checking = next === 'check';
+    el.checkBox.hidden = !checking;
+    el.makeActions.hidden = checking;
+    el.makeOptions.hidden = checking;
+    el.crackCaption.textContent = checking ? 'Estimated time to crack: trying likely passwords first' : 'Average time to crack: when half of all possibilities have been tried';
     Object.entries(MODES).forEach(([name, { tab, options }]) => {
       tab.setAttribute('aria-selected', String(name === next));
       tab.tabIndex = name === next ? 0 : -1;
       options.hidden = name !== next;
     });
     el.legendSymbols.hidden = next !== 'password';
-    el.legend.hidden = next === 'pin'; // a PIN has only digits
+    el.legend.hidden = next === 'pin' || checking; // a PIN has only digits
     placeSymbolField();
-    el.output.setAttribute('aria-label', MODES[next].label);
-    generate();
+    if (checking) {
+      openCheck();
+    } else {
+      el.output.setAttribute('aria-label', MODES[next].label);
+      generate();
+    }
     saveSettings();
   }
 
@@ -468,7 +501,7 @@ const App = (function () {
   ['upper', 'lower', 'digits', 'symbols', 'symbolChars', 'ambiguous',
     'rulesOn', 'ruleMin', 'ruleMax', 'ruleSymbols', 'ruleStart', 'ruleTwice', 'ruleUnique', 'ruleUpper', 'ruleDigits', 'ruleSymbolsLeast',
     'list', 'words', 'sep', 'cap', 'num', 'numDigits', 'sym', 'pinLength', 'pinAvoid', 'pinDates',
-    'howMany', 'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
+    'howMany', 'distinct', 'syllables', 'shape', 'prSep', 'prCap', 'prNum', 'prNumDigits', 'prSym'].forEach((k) => {
     el[k].addEventListener('input', () => { generate(); saveSettings(); });
     // Leaving a number box shows the value in use. It must not make new results: the click that
     // leaves it may be on a Copy or Download button.
@@ -480,6 +513,170 @@ const App = (function () {
     el.toggle.setAttribute('aria-pressed', String(hidden));
     el.toggle.textContent = hidden ? 'Show' : 'Hide';
     renderOutput();
+  });
+
+  /* ---------- Check mode ----------
+     What is typed lives only in the field. It is not in Settings.FIELDS, so it can't be saved, and
+     it is cleared when leaving Check and when the page is hidden, closed or left. */
+  const CHECKER_FILES = ['core', 'language-common', 'language-en'].map((name) => `assets/js/vendor/zxcvbn-ts/${name}.js`);
+  let sayTimer = 0;
+  let checker = null; // a promise of Checker's check function, once Check mode was opened
+
+  /* Adds scripts to the page, one after the other. */
+  function loadScripts(files) {
+    return files.reduce((before, src) => before.then(() => new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(src));
+      document.head.append(script);
+    })), Promise.resolve());
+  }
+
+  /* The word lists are large (1.8 MB), so they load when Check is opened for the first time. */
+  function openCheck() {
+    results = [];
+    showAsList(false);
+    el.output.hidden = true;
+    el.listNote.hidden = true;
+    showNoCheck(); // not the strength of the mode before
+    if (checker) return;
+    el.checkStatus.textContent = 'Loading the word lists…';
+    checker = loadScripts(CHECKER_FILES).then(() => Checker.create(window.zxcvbnts));
+    checker.then(() => {
+      el.checkStatus.textContent = '';
+      runCheck();
+    }, () => {
+      checker = null; // try again next time
+      el.checkStatus.textContent = 'The word lists could not be loaded, so nothing can be checked. Reload the page to try again.';
+    });
+  }
+
+  const listItems = (texts) => texts.map((text) => {
+    const item = document.createElement('li');
+    item.append(...[text].flat());
+    return item;
+  });
+
+  /* The pieces found. Their text only shows while the password does. */
+  function describePieces(pieces) {
+    const known = pieces.filter((p) => p.what !== 'a separator');
+    if (el.checkInput.type === 'text') {
+      return known.map(({ text, what }) => {
+        const code = document.createElement('code');
+        code.textContent = text;
+        return [code, `: ${what}`];
+      });
+    }
+    const counts = new Map();
+    known.forEach(({ what }) => counts.set(what, (counts.get(what) || 0) + 1));
+    return Array.from(counts, ([what, n]) => `${what[0].toUpperCase()}${what.slice(1)}${n > 1 ? `, ${n} times` : ''}`);
+  }
+
+  async function runCheck() {
+    if (!checker || mode !== 'check') return;
+    const check = await checker;
+    const password = el.checkInput.value;
+    if (password === '' || mode !== 'check') {
+      if (mode === 'check') showNoCheck();
+      return;
+    }
+    const { bits, guesses, pieces, suggestions } = check(password);
+    // The estimate is the number of guesses itself, not half of all possibilities.
+    renderStrength(bits, Entropy.describeGuesses(guesses), Entropy.crackTimes(bits + 1));
+    const { level, label } = Entropy.describe(bits);
+    el.checkPieces.replaceChildren(...listItems(describePieces(pieces)));
+    const advice = level >= 4 ? ['Use it for one account only, and keep it in a password manager.']
+      : ['Make a random one instead, with the Password or Passphrase tab.'];
+    el.checkAdvice.replaceChildren(...listItems(suggestions.concat(advice)));
+    // Read out once typing stops, not at every character.
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => { el.checkSaid.textContent = `${label}: ${el.crackTime.textContent} to crack with slow hashing.`; }, 700);
+  }
+
+  function showNoCheck() {
+    clearTimeout(sayTimer);
+    el.checkSaid.textContent = '';
+    renderNoStrength();
+    el.checkPieces.replaceChildren(...listItems(['Type a password to see what it is made of.']));
+    el.checkAdvice.replaceChildren(...listItems(['Check a password before you keep using it.']));
+  }
+
+  function showTyped(visible) {
+    el.checkInput.type = visible ? 'text' : 'password';
+    el.checkShow.textContent = visible ? 'Hide' : 'Show';
+    el.checkShow.setAttribute('aria-pressed', String(visible));
+  }
+
+  /* Forgets what was typed, and everything shown about it. */
+  function clearCheck(message) {
+    if (mode !== 'check') return;
+    const had = el.checkInput.value !== '';
+    el.checkInput.value = '';
+    showTyped(false);
+    showNoCheck();
+    if (checker) el.checkStatus.textContent = had ? message : '';
+  }
+
+  el.checkInput.addEventListener('input', () => {
+    el.checkStatus.textContent = '';
+    el.checkSaid.textContent = '';
+    runCheck();
+  });
+  el.checkShow.addEventListener('click', () => {
+    showTyped(el.checkInput.type === 'password');
+    runCheck();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearCheck('Cleared, because the page was hidden.'); });
+  window.addEventListener('pagehide', () => clearCheck(''));
+
+  /* ---------- QR code ----------
+     Made when asked for, and gone when the dialog closes: by its button, Escape, after 60 seconds
+     or when the page is left. */
+  const QR_OPEN = 60; // seconds
+  let qrLibrary = null; // a promise, once a code was asked for
+  let qrOpen = null;    // { endsAt, ticker } while the dialog is open
+
+  function showQr(text, title) {
+    qrLibrary = qrLibrary || loadScripts(['assets/js/vendor/qrcode-generator/qrcode.js']).then(() => window.qrcode);
+    qrLibrary.then((qrcode) => {
+      if (document.querySelector('dialog[open]')) return;
+      const matrix = Qr.matrix(qrcode, text);
+      const size = matrix.length + 2 * Qr.QUIET;
+      el.qrCode.setAttribute('viewBox', `${-Qr.QUIET} ${-Qr.QUIET} ${size} ${size}`);
+      el.qrCode.firstElementChild.setAttribute('d', Qr.svgPath(matrix));
+      el.qrCode.setAttribute('aria-label', title);
+      el.qrTitle.textContent = title;
+      el.qrDialog.showModal();
+      qrOpen = { endsAt: Date.now() + QR_OPEN * 1000, ticker: setInterval(tickQr, 1000) };
+      tickQr();
+    }).catch(() => {
+      qrLibrary = null; // try again next time
+      el.copyNote.textContent = 'The QR code could not be made. Reload the page to try again.';
+    });
+  }
+
+  function tickQr() {
+    if (!qrOpen) return;
+    const left = Math.ceil((qrOpen.endsAt - Date.now()) / 1000);
+    if (left > 0) {
+      el.qrCountdown.textContent = `${left} s left`;
+      return;
+    }
+    el.qrDialog.close();
+    el.copyNote.textContent = `The QR code closed after ${QR_OPEN} seconds.`;
+  }
+
+  el.qrDialog.addEventListener('close', () => {
+    if (qrOpen) clearInterval(qrOpen.ticker);
+    qrOpen = null;
+    el.qrCode.firstElementChild.removeAttribute('d');
+  });
+  el.qr.addEventListener('click', () => showQr(results[0], 'QR code'));
+  document.addEventListener('visibilitychange', tickQr); // timers of a hidden page can be late
+  window.addEventListener('pagehide', () => el.qrDialog.close());
+  document.querySelectorAll('[data-close]').forEach((button) => {
+    button.addEventListener('click', () => button.closest('dialog').close());
   });
 
   /* ---------- Clearing the clipboard ----------
@@ -650,6 +847,10 @@ const App = (function () {
     const button = e.target.closest('button');
     if (!button) return;
     const i = Array.from(el.results.children).indexOf(button.closest('li'));
+    if ('qr' in button.dataset) {
+      showQr(results[i], `QR code for number ${i + 1}`);
+      return;
+    }
     copyText(results[i], button, `Copied number ${i + 1}`, () => {
       if (hidden) el.toggle.click();
       select(el.results.children[i].querySelector('.value'));
@@ -733,9 +934,65 @@ const App = (function () {
   showTheme();
   darkQuery.addEventListener('change', applyTheme); // follow the system while on System
 
+  /* ---------- Keyboard shortcuts ----------
+     Each presses a button of the page, so it does just what the button does, and nothing while the
+     button is hidden or disabled. index.html lists the same keys in the dialog. */
+  const SHORTCUTS = [
+    { keys: ['g', ' '], button: () => el.generate },
+    { keys: ['c'], button: () => (asList ? el.copyAll : el.copy) },
+    { keys: ['h'], button: () => (mode === 'check' ? el.checkShow : el.toggle) },
+    { keys: ['q'], button: () => (asList ? focusedRowQr() : el.qr) },
+    { keys: ['?'], button: () => el.helpOpen }
+  ];
+  const TIPS = [
+    [el.generate, 'New result', 'G', 'Space'], [el.copy, 'Copy', 'C'], [el.copyAll, 'Copy all', 'C'], [el.qr, 'Show as QR code', 'Q'],
+    [el.toggle, 'Hide or show', 'H'], [el.checkShow, 'Hide or show', 'H'], [el.helpOpen, 'Show this list', '?']
+  ];
+
+  /* In a list the key is for the row with the focus; without one, it says what to do. */
+  function focusedRowQr() {
+    const row = document.activeElement.closest('#results li');
+    if (!row) el.copyNote.textContent = 'Each result in the list has its own QR button.';
+    return row && row.querySelector('[data-qr]');
+  }
+
+  /* Where keys belong to what has the focus: typing, choosing from a list, and the result box,
+     which screen readers treat as a text field. Space also belongs to anything it can press. */
+  const TEXT_FIELDS = 'input:not([type="checkbox"], [type="range"]), select, textarea, [role="textbox"], [contenteditable]';
+  const USES_SPACE = 'button, input, a[href], summary, [tabindex]';
+
+  document.addEventListener('keydown', (e) => {
+    if (!el.shortcuts.checked || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.shiftKey && e.key !== '?') return;
+    const key = e.key.toLowerCase();
+    const shortcut = SHORTCUTS.find(({ keys }) => keys.includes(key));
+    if (!shortcut || document.querySelector('dialog[open]')) return;
+    if (e.target.closest(TEXT_FIELDS) || (key === ' ' && e.target.closest(USES_SPACE))) return;
+    const button = shortcut.button();
+    if (!button || button.disabled || !button.checkVisibility()) return;
+    e.preventDefault(); // Space would also scroll, and Firefox may search the page
+    if (!e.repeat) button.click();
+  });
+
+  /* Tooltips and aria-keyshortcuts, only while the shortcuts are on. */
+  function showShortcuts() {
+    for (const [button, what, ...keys] of TIPS) {
+      if (el.shortcuts.checked) {
+        button.dataset.tip = `${what} (${keys.join(' or ')})`;
+        button.setAttribute('aria-keyshortcuts', keys.join(' '));
+      } else {
+        delete button.dataset.tip;
+        button.removeAttribute('aria-keyshortcuts');
+      }
+    }
+  }
+  el.shortcuts.addEventListener('change', () => { showShortcuts(); saveSettings(); });
+  el.helpOpen.addEventListener('click', () => el.helpDialog.showModal());
+
   /* ---------- Start ---------- */
   applyTheme();
   loadSettings();
+  showShortcuts();
   showCrackTable();
   setMode(mode);
 

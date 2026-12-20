@@ -44,11 +44,11 @@ const Settings = (function () {
     list: 'long', words: '6', sep: '-', cap: 'first', num: 'end', numDigits: '2', sym: 'none',
     pinLength: '6', pinAvoid: true, pinDates: false,
     syllables: '12', shape: 'simple', prSep: '-', prCap: 'none', prNum: 'end', prNumDigits: '2', prSym: 'none',
-    howMany: '1', clearClip: false,
+    howMany: '1', distinct: false, clearClip: false, shortcuts: true,
     ruleSets: Object.freeze([]), // saved site rules: { name, rules }
     crackOpen: null // the crack-time table: true or false once the user chose, until then by width
   });
-  const MODES = ['password', 'passphrase', 'pin', 'pronounceable'];
+  const MODES = ['password', 'passphrase', 'pin', 'pronounceable', 'check'];
   const SHAPES = ['simple', 'mixed'];
   const WORD_LISTS = ['long', 'short'];
   const SEPARATORS = ['-', ' ', '.', '_', ''];
@@ -81,7 +81,7 @@ const Settings = (function () {
     pinLength: whole(4, 12), pinAvoid: yesNo, pinDates: yesNo,
     syllables: whole(4, 20), shape: oneOf(SHAPES), prSep: oneOf(SEPARATORS.slice(0, 4)), prCap: oneOf(CAPS),
     prNum: oneOf(PLACES), prNumDigits: whole(1, 4), prSym: oneOf(PLACES),
-    howMany: whole(1, 500), clearClip: yesNo
+    howMany: whole(1, 500), distinct: yesNo, clearClip: yesNo, shortcuts: yesNo
   };
   /* The fields that are controls on the page, with the same id. */
   const FIELDS = Object.keys(CHECKS);

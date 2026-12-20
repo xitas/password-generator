@@ -85,6 +85,8 @@ function combos() {
     { ambiguous: true, ruleTwice: true }, { ruleStart: true, ruleTwice: true, ruleUpper: 2, ruleDigits: 2, ruleSymbolsLeast: 2 },
     { ruleMin: 64, ruleMax: 64, ruleStart: true, ruleTwice: true, ruleDigits: 20 }, { ruleMax: 8, ruleSymbolsLeast: 10 }, { ruleMin: 12, ruleMax: 8 }
   ]) list.push({ ...site, ...change, seed: seed++ });
+  // Dates left out of 8-digit PINs, with the rules off again.
+  list.push({ mode: 'pin', pinLength: 8, pinAvoid: true, pinDates: true, seed: seed++ });
   return list;
 }
 

@@ -3,7 +3,7 @@
 /* The tabs that choose what to generate. */
 const { test, expect } = require('@playwright/test');
 
-const TABS = [['Password', 'passwordOpts'], ['Passphrase', 'passphraseOpts'], ['PIN', 'pinOpts'], ['Pronounceable', 'pronounceableOpts']];
+const TABS = [['Password', 'passwordOpts'], ['Passphrase', 'passphraseOpts'], ['PIN', 'pinOpts'], ['Pronounceable', 'pronounceableOpts'], ['Check', 'checkOpts']];
 
 test('the modes are a tab list: one tab stop, arrows, Home and End, and each tab shows its options', async ({ page }, testInfo) => {
   await page.goto(testInfo.project.metadata.url);
@@ -20,7 +20,7 @@ test('the modes are a tab list: one tab stop, arrows, Home and End, and each tab
       await expect(page.locator('#' + panel)).toBeVisible({ visible: i === chosen });
       if (i === chosen) {
         await expect(page.getByRole('tabpanel', { name, exact: true })).toBeVisible();
-        await expect(page.locator('#outputText')).toHaveText(/./);
+        if (name !== 'Check') await expect(page.locator('#outputText')).toHaveText(/./);
       }
     }
   };

@@ -15,6 +15,9 @@ test('the page makes no requests outside its own origin', async ({ page }, testI
   await page.goto(testInfo.project.metadata.url, { waitUntil: 'load' });
   await page.locator('#generate').click();
   await page.locator('#modePassphrase').click();
+  await page.locator('#modeCheck').click(); // loads its word lists from the page's own folder
+  await page.locator('#checkInput').fill('monkey');
+  await expect(page.locator('#strengthLabel')).toHaveText('Very weak');
   expect([...new Set(outside)]).toEqual([]);
 });
 

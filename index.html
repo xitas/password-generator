@@ -47,9 +47,24 @@
       <button id="modePassphrase" type="button" role="tab" aria-selected="false" aria-controls="passphraseOpts" tabindex="-1">Passphrase</button>
       <button id="modePin" type="button" role="tab" aria-selected="false" aria-controls="pinOpts" tabindex="-1">PIN</button>
       <button id="modePronounceable" type="button" role="tab" aria-selected="false" aria-controls="pronounceableOpts" tabindex="-1">Pronounceable</button>
+      <button id="modeCheck" type="button" role="tab" aria-selected="false" aria-controls="checkOpts" tabindex="-1">Check</button>
     </div>
 
     <section class="panel result" aria-label="Result">
+      <!-- Check mode: what is typed here is never stored, and app.js clears it when leaving. No form and
+           no name, so the browser has nothing to remember. -->
+      <div id="checkBox" class="check-box" hidden>
+        <label for="checkInput">Password to check</label>
+        <div class="check-row">
+          <input type="password" id="checkInput" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="checkPrivacy">
+          <button id="checkShow" type="button" aria-pressed="false">Show</button>
+        </div>
+        <p id="checkPrivacy" class="hint">It stays in this page: never stored, never sent, and cleared when you leave Check or hide the page.</p>
+        <p id="checkStatus" class="hint" role="status"></p>
+        <!-- The rating in one sentence, read out once typing stops; the meter below shows the same. -->
+        <p id="checkSaid" class="sr-only" role="status"></p>
+      </div>
+
       <!-- Shown with digits in bold and symbols underlined; read out as plain text, as a read-only text box. -->
       <div id="output" class="output" role="textbox" aria-readonly="true" tabindex="0" aria-label="Generated password"><span id="outputShown" aria-hidden="true"></span><span id="outputText" class="sr-only"></span></div>
       <!-- With How many above 1, this list takes the place of the box. Nothing in it is ever saved. -->
@@ -60,9 +75,10 @@
         <span id="legendSymbols"><span class="s">#$%</span> symbols underlined</span>
       </p>
 
-      <div class="actions">
+      <div class="actions" id="makeActions">
         <button id="generate" class="btn" type="button">Generate new</button>
         <button id="copy" class="ghost" type="button">Copy</button>
+        <button id="qr" class="ghost" type="button" aria-haspopup="dialog">QR code</button>
         <button id="toggle" class="ghost" type="button" aria-pressed="false">Hide</button>
         <span id="copyNote" class="copy-note" role="status" aria-live="polite"></span>
       </div>
@@ -75,8 +91,9 @@
       </div>
       <p id="listNote" class="hint" role="status" hidden></p>
 
-      <div class="clip">
+      <div class="clip" id="makeOptions">
         <label class="many" for="howMany">How many <input type="number" id="howMany" min="1" max="500" value="1"></label>
+        <label class="check" for="distinct" id="distinctField" hidden><input type="checkbox" id="distinct"> No repeats in the list</label>
         <label class="check" for="clearClip"><input type="checkbox" id="clearClip"> Clear the clipboard 30 seconds after copying</label>
         <!-- clipNote is announced; the countdown beside it only shows, so it isn't read out every second. -->
         <p class="hint clip-line"><span id="clipNote" role="status"></span> <span id="clipCountdown" class="countdown" aria-hidden="true"></span></p>
@@ -97,7 +114,7 @@
           <button id="crackToggle" type="button" aria-expanded="false" aria-controls="crackTable">Show all attack types</button>
         </div>
         <table id="crackTable" class="crack" hidden>
-          <caption>Average time to crack: when half of all possibilities have been tried</caption>
+          <caption id="crackCaption">Average time to crack: when half of all possibilities have been tried</caption>
           <thead>
             <tr><th scope="col">Attack</th><th scope="col">Guesses</th><th scope="col">Time</th></tr>
           </thead>
@@ -248,7 +265,7 @@
           <input type="range" id="pinLength" min="4" max="12" value="6">
         </label>
         <label class="check" for="pinAvoid"><input type="checkbox" id="pinAvoid" checked> Avoid easily guessed PINs <span class="eg">0000 1234 1212 2580</span></label>
-        <label class="check" for="pinDates" id="pinDatesField"><input type="checkbox" id="pinDates"> Also avoid dates <span class="eg">MMDD DDMM 1900–2099</span></label>
+        <label class="check" for="pinDates" id="pinDatesField"><input type="checkbox" id="pinDates"> Also avoid dates <span class="eg" id="pinDatesForm">DDMMYY MMDDYY YYMMDD</span></label>
         <p id="pinNote" class="hint"></p>
         <p class="hint">A PIN is only safe where wrong guesses are limited, such as on a phone or a bank card.</p>
       </div>
@@ -309,12 +326,50 @@
         <p id="pronounceableNote" class="hint" role="status" hidden></p>
         <p id="pronounceableStrength" class="hint"></p>
       </div>
+
+      <div id="checkOpts" class="group" role="tabpanel" aria-labelledby="modeCheck" hidden>
+        <div>
+          <h2>Why</h2>
+          <ul id="checkPieces" class="found"><li>Type a password to see what it is made of.</li></ul>
+        </div>
+        <div>
+          <h2>What to do</h2>
+          <ul id="checkAdvice" class="found"><li>Check a password before you keep using it.</li></ul>
+        </div>
+        <p class="hint">This is an estimate from word lists, names, keyboard patterns and dates, mostly English. Words in other languages may be rated too high. It doesn't know whether a password has leaked.</p>
+      </div>
     </section>
 
     <footer class="foot">
-      Tip: use a different password for every account and keep them in a password manager.
+      <p>Tip: use a different password for every account and keep them in a password manager.</p>
+      <button id="helpOpen" type="button" aria-haspopup="dialog">Keyboard shortcuts</button>
     </footer>
   </main>
+
+  <dialog id="helpDialog" class="dialog" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Keyboard shortcuts</h2>
+    <!-- The same keys as SHORTCUTS in app.js. -->
+    <dl class="keys">
+      <div><dt><kbd>G</kbd> or <kbd>Space</kbd></dt><dd>New result</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>Copy, or copy all in a list</dd></div>
+      <div><dt><kbd>H</kbd></dt><dd>Hide or show</dd></div>
+      <div><dt><kbd>Q</kbd></dt><dd>QR code; in a list, for the result you are on</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+    </dl>
+    <p class="hint">They work when you aren't in a text field, number box or drop-down. Space keeps its usual job on buttons, checkboxes and sliders.</p>
+    <label class="check" for="shortcuts"><input type="checkbox" id="shortcuts" checked> Use these shortcuts</label>
+    <button type="button" data-close autofocus>Close</button>
+  </dialog>
+
+  <!-- The code is made when the dialog opens and removed when it closes. -->
+  <dialog id="qrDialog" class="dialog" aria-labelledby="qrTitle" aria-describedby="qrWarning">
+    <h2 id="qrTitle">QR code</h2>
+    <p id="qrWarning">Anyone who can see your screen can scan this.</p>
+    <svg id="qrCode" class="qr" role="img" aria-label="QR code" shape-rendering="crispEdges"><path/></svg>
+    <!-- The time left is only for the eye: read out every second, it would drown out the rest. -->
+    <p class="hint">Scan it with the camera of your phone. It closes by itself after 60 seconds<span aria-hidden="true">: <span id="qrCountdown" class="countdown"></span></span>.</p>
+    <button type="button" data-close autofocus>Close</button>
+  </dialog>
 
   <!--
     Plain scripts, run in this order (defer keeps it), each exposing one global.
@@ -326,13 +381,16 @@
       5. assets/js/passphrase.js          Passphrase       random words joined by a separator
       6. assets/js/pronounceable.js       Pronounceable    passwords made of syllables
       7. assets/js/pin.js                 Pin              random PINs without the easily guessed ones
-      8. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
-      9. assets/js/export.js              Exporter         a list of results as .txt and .csv
-     10. assets/js/settings.js            Settings         saves and loads the options, never a password
-     11. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
-     12. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
+      8. assets/js/batch.js               Batch            several results at once, with or without repeats
+      9. assets/js/check.js               Checker          how strong an existing password is
+     10. assets/js/entropy.js             Entropy          strength: bits, labels and time to crack
+     11. assets/js/export.js              Exporter         a list of results as .txt and .csv
+     12. assets/js/qr.js                  Qr               a text as a QR code
+     13. assets/js/settings.js            Settings         saves and loads the options, never a password
+     14. assets/js/wordlists/eff-long.js  WordlistLong     EFF's long word list, 7,776 words
+     15. assets/js/wordlists/eff-short.js WordlistShort    EFF's short word list, 1,296 words
     Page UI, uses all of the above:
-     13. assets/js/app.js                 App
+     16. assets/js/app.js                 App
   -->
   <script src="assets/js/random.js" defer></script>
   <script src="assets/js/charsets.js" defer></script>
@@ -341,8 +399,11 @@
   <script src="assets/js/passphrase.js" defer></script>
   <script src="assets/js/pronounceable.js" defer></script>
   <script src="assets/js/pin.js" defer></script>
+  <script src="assets/js/batch.js" defer></script>
+  <script src="assets/js/check.js" defer></script>
   <script src="assets/js/entropy.js" defer></script>
   <script src="assets/js/export.js" defer></script>
+  <script src="assets/js/qr.js" defer></script>
   <script src="assets/js/settings.js" defer></script>
   <script src="assets/js/wordlists/eff-long.js" defer></script>
   <script src="assets/js/wordlists/eff-short.js" defer></script>

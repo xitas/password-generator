@@ -3,6 +3,7 @@
  *
  *   Entropy.passwordBits(length, pools)
  *   Entropy.countBits(count)   for a BigInt number of equally likely results
+ *   Each ...Bits has a ...Count: the number of equally likely results, as a BigInt
  *   Entropy.passphraseBits(listSize, options)   options as for Passphrase.make
  *   Entropy.pronounceableBits(options, chunks)   options as for Pronounceable.make
  *   Entropy.describe(bits) -> { level, label, bitsText }
@@ -57,9 +58,13 @@ const Entropy = (function () {
    * those missing one pool, plus those missing two, and so on. Pools must not share characters.
    */
   function passwordBits(length, pools) {
+    return countBits(passwordCount(length, pools));
+  }
+
+  function passwordCount(length, pools) {
     const sizes = pools.map((p) => p.length);
     const total = sizes.reduce((a, b) => a + b, 0);
-    if (total === 0) return 0;
+    if (total === 0) return 0n;
     let count = 0n;
     for (let subset = 0; subset < 1 << sizes.length; subset++) {
       let left = total;
@@ -67,7 +72,7 @@ const Entropy = (function () {
       sizes.forEach((s, i) => { if (subset & (1 << i)) { left -= s; sign = -sign; } });
       count += sign * BigInt(left) ** BigInt(length);
     }
-    return countBits(count);
+    return count;
   }
 
   /*
@@ -75,7 +80,11 @@ const Entropy = (function () {
    * random choice multiplies the number, because different choices always give different texts.
    */
   function passphraseBits(listSize, options) {
-    return countBits(BigInt(listSize) ** BigInt(options.count) * finishes(options));
+    return countBits(passphraseCount(listSize, options));
+  }
+
+  function passphraseCount(listSize, options) {
+    return BigInt(listSize) ** BigInt(options.count) * finishes(options);
   }
 
   /* log2 of a number of equally likely results. */
@@ -85,7 +94,11 @@ const Entropy = (function () {
 
   /* Exact, as above: log2 of the number of results of Pronounceable.make, with its number of chunks. */
   function pronounceableBits(options, chunks) {
-    return countBits(BigInt(options.syllables.length) ** BigInt(options.count) * finishes({ ...options, count: chunks }));
+    return countBits(pronounceableCount(options, chunks));
+  }
+
+  function pronounceableCount(options, chunks) {
+    return BigInt(options.syllables.length) ** BigInt(options.count) * finishes({ ...options, count: chunks });
   }
 
   /* In how many ways Passphrase.finish can finish options.count parts. */
@@ -143,6 +156,15 @@ const Entropy = (function () {
     return count(n, UNITS[i].one, UNITS[i].many);
   }
 
+  /* A number of guesses in words: "about 840 guesses", "about 12 million guesses", "about 10^23 guesses". */
+  function describeGuesses(guesses) {
+    const exponent = Math.round(Math.log10(guesses));
+    if (exponent >= 15) return `about 10^${exponent} guesses`; // small raised digits can't be read at this size
+    const rounded = Number(Math.max(1, guesses).toPrecision(2));
+    const [size, name] = [[1e12, ' trillion'], [1e9, ' billion'], [1e6, ' million'], [1, '']].find(([s]) => rounded >= s);
+    return `about ${(rounded / size).toLocaleString('en-US')}${name} ${rounded === 1 ? 'guess' : 'guesses'}`;
+  }
+
   /* Everything the strength meter shows for a number of bits. */
   function describe(bits) {
     // The level comes from the same rounded number that is shown, so they always agree:
@@ -164,7 +186,8 @@ const Entropy = (function () {
     });
   }
 
-  return { SCENARIOS, LEVELS, countBits, finishes, passwordBits, passphraseBits, pronounceableBits, level, describeTime, describe, crackTimes };
+  return { SCENARIOS, LEVELS, countBits, finishes,
+    passwordCount, passwordBits, passphraseCount, passphraseBits, pronounceableCount, pronounceableBits, level, describeTime, describeGuesses, describe, crackTimes };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Entropy;

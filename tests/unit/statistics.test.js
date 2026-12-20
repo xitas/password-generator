@@ -7,6 +7,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Random = require('../../assets/js/random.js');
+const Batch = require('../../assets/js/batch.js');
 const Charsets = require('../../assets/js/charsets.js');
 const Password = require('../../assets/js/password.js');
 const Passphrase = require('../../assets/js/passphrase.js');
@@ -126,6 +127,12 @@ test('every password that follows the site rules equally often (quick sample)', 
   const plan = Rules.plan({ pools: { upper: ['A', 'B'], digits: ['1', '2', '3'] }, min: 3, max: 4, startLetter: true, noTwice: true });
   const all = Array.from({ length: Number(plan.count) }, (_, i) => plan.at(BigInt(i)));
   checkWords(() => Rules.make(plan, r), all, 40000);
+});
+
+test('lists without repeats: every order equally often (quick sample)', () => {
+  const r = rng(106);
+  const all = ['ab', 'ac', 'ad', 'ba', 'bc', 'bd', 'ca', 'cb', 'cd', 'da', 'db', 'dc'];
+  checkWords(() => Batch.make({ make: () => 'abcd'[r.int(4)], count: 4n, n: 2, distinct: true }).join(''), all, 30000);
 });
 
 test('every word equally often (quick sample)', () => {

@@ -104,7 +104,7 @@ test('nothing is wider than a 390 px phone, in every mode, with site rules and w
   await expect(page.locator('#crackTable')).toBeVisible();
   expect(await overflow()).toBe(0);
   await page.locator('#howMany').fill('12');
-  for (const id of ['#modePin', '#modePronounceable', '#modePassword']) {
+  for (const id of ['#modeCheck', '#modePin', '#modePronounceable', '#modePassword']) {
     await page.locator(id).click();
     expect(await overflow(), id).toBe(0);
   }
@@ -165,7 +165,11 @@ test('PINs: length, weak ones and dates left out, and the exact count', async ({
   await expect(output).toHaveText(/^\d{6}$/);
   await expect(page.getByRole('textbox', { name: 'Generated PIN' })).toBeVisible();
   await expect(page.locator('#legend')).toBeHidden();
-  await expect(page.locator('#pinDates')).toBeHidden(); // dates are 4 digits
+  await expect(page.locator('#pinDatesForm')).toHaveText('DDMMYY MMDDYY YYMMDD');
+  await page.locator('#pinLength').fill('8');
+  await expect(page.locator('#pinDatesForm')).toHaveText('DDMMYYYY MMDDYYYY YYYYMMDD');
+  await page.locator('#pinLength').fill('7');
+  await expect(page.locator('#pinDates')).toBeHidden(); // dates have 4, 6 or 8 digits
 
   await page.locator('#pinLength').fill('4');
   await expect(output).toHaveText(/^\d{4}$/);

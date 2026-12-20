@@ -10,9 +10,12 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - **Password options:** length from 8 to 64, uppercase, lowercase, numbers and symbols, a custom symbol list, and an option to leave out look-alike characters (`I`, `l`, `1`, `O`, `0`)
 - **Passphrase options:** 3 to 10 words from EFF's long or short word list, choice of separator (or none), capitals (none, each first letter, or one whole word), and an optional number of 1 to 4 digits and symbol, each at the end or between two random words
 - **Site rules** for passwords: length range, allowed symbols, at least N capitals, digits or symbols, starting with a letter, and no character twice in a row or more than once. Rules can be saved under a name, such as "My bank"
-- **PIN options:** 4 to 12 digits, leaving out easily guessed PINs such as `1234`, `1212` or `2580`, and dates
+- **PIN options:** 4 to 12 digits, leaving out easily guessed PINs such as `1234`, `1212` or `2580`, and dates (in PINs of 4, 6 and 8 digits)
 - **Pronounceable options:** 4 to 20 syllables, simple or mixed, with a separator, capitals, a number and a symbol, such as `bakomi-tefuro-42`
-- **Up to 500 at once**, as a numbered list to copy one by one or all together, or to download as `.txt` or `.csv`
+- **Check a password you already have:** how many guesses it would take, how long each kind of attack needs, what it is made of (a common password, a name, a keyboard pattern, a year and so on) and what to do about it. It all happens in the page, and what you type is never stored
+- **Up to 500 at once**, as a numbered list to copy one by one or all together, or to download as `.txt` or `.csv`, with an option for no repeats
+- **QR code** of any result, to move it to a phone or TV without typing. It closes by itself after 60 seconds
+- **Keyboard shortcuts** for everything you do often
 - **Exact strength:** entropy in bits, a level word with a segmented meter, and the average time to crack for five kinds of attack, in a table that opens and closes
 - **Readable output:** digits are bold and, in passwords, symbols are underlined, so they stand out without relying on color; screen readers get the password as plain text
 - **Copy** with one click, with an option to clear the clipboard 30 seconds later; **Hide** the result when someone is looking over your shoulder
@@ -20,6 +23,18 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 - Remembers your settings (never the passwords)
 - **System, light and dark** themes in soft grays, chosen with three icon buttons (monitor, sun, moon)
 - Works offline: nothing is loaded from or sent to any other site
+
+## Keyboard shortcuts
+
+| Key | What it does |
+| --- | --- |
+| `G` or `Space` | New result |
+| `C` | Copy, or copy all in a list |
+| `H` | Hide or show |
+| `Q` | QR code; in a list, for the result you are on |
+| `?` | List the shortcuts |
+
+They work when you aren't in a text field, number box, drop-down or the result box, and never with Ctrl, Alt, Shift or Cmd held. `Space` keeps its usual job on buttons, checkboxes and sliders. If they get in the way of a screen reader or voice control, turn them off in the list that `?` or the **Keyboard shortcuts** button opens.
 
 ## Project structure
 
@@ -36,13 +51,19 @@ A password and passphrase generator built with plain HTML, CSS and JavaScript. N
 │       ├── passphrase.js       # Passphrase: random words, with capitals, a number and a symbol
 │       ├── pronounceable.js    # Pronounceable: passwords made of syllables
 │       ├── pin.js              # Pin: random PINs without the easily guessed ones
+│       ├── batch.js            # Batch: several results at once, with or without repeats
+│       ├── check.js            # Checker: how strong an existing password is
 │       ├── entropy.js          # Entropy: strength, bits and time to crack
 │       ├── export.js           # Exporter: a list of results as .txt and .csv
+│       ├── qr.js               # Qr: a text as a QR code
 │       ├── settings.js         # Settings: saves and loads the options, never a password
 │       ├── wordlists/
 │       │   ├── eff-long.js     # WordlistLong: EFF's long word list, 7,776 words
 │       │   ├── eff-short.js    # WordlistShort: EFF's short word list, 1,296 words
 │       │   └── LICENSE.txt     # Credit and license of the word lists (CC BY 4.0)
+│       ├── vendor/             # Other people's code, unchanged, each with its license; loaded when first used
+│       │   ├── zxcvbn-ts/      # Password strength estimator and its dictionaries (1.8 MB)
+│       │   └── qrcode-generator/ # QR codes (57 KB)
 │       └── app.js              # App: the page UI
 ├── .github/workflows/test.yml  # CI: unit, statistical and browser tests
 ├── tests/
@@ -122,12 +143,16 @@ Then visit `http://localhost:8000`.
 - PINs are drawn digit by digit, and drawn again when they are left out: one digit, a repeated block, a run up or down, or one of a short list of common PINs. The strength counts exactly the PINs that remain.
 - Pronounceable passwords are made of syllables that start with a consonant and have one vowel. A text can be split into such syllables in only one way, so different picks always give different passwords, and the strength is exact.
 - Time to crack is the average case, when half of all possibilities have been tried, for five attackers: 100 guesses per hour (online login with limits), 10 per second (without limits), 10,000 per second (stolen database, slow hashing), 10 billion per second (fast hashing) and 1 trillion per second (a very large attacker). These are rough estimates, and reusing a password anywhere makes them meaningless.
+- With **No repeats in the list**, a result that is already in the list is thrown away and drawn again, so each one is equally likely among those not used yet. When fewer results are possible than you asked for, the list has all of them and says so.
+- **Check** uses [zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn) to find common passwords, dictionary words, names, keyboard patterns, sequences, repeats, dates, look-alike swaps and reversed words. The page adds up the guesses for those pieces itself: separators count once, random characters count in full, and a famous phrase counts as one guess. A long password made of predictable pieces stays weak. It is an estimate: the dictionaries are mostly English, so words in other languages may be rated too high, and a few random passwords are rated too low.
 - A Content-Security-Policy forbids the page to fetch, post or embed anything, and no referrer is sent.
 
 ## Notes
 
 - Each word from the long list adds about 12.9 bits, and from the short list about 10.3. For important accounts, use 6 or more long words or 8 or more short ones.
 - Passwords are only kept in memory while the page is open. Only your settings and theme are saved in `localStorage`, under `password-generator.settings` and `password-generator.theme`.
+- What you type in **Check** is never saved, and is cleared when you leave Check, hide the page or close it. The page can't tell whether a password has leaked, because that would mean asking another site.
+- Anyone who can see your screen can scan a QR code, so check who is around first.
 - The list of results is never saved. Saved site rules hold only the rules and their name, and stay on your device.
 - In the `.csv`, results that start with `=`, `+`, `-`, `@`, a tab or a carriage return get a `'` in front, so a spreadsheet can't run them as formulas. Leave it out when you use them. Spreadsheets may also drop the zeros a PIN starts with; the `.txt` is always exact.
 - A PIN is only safe where wrong guesses are limited, such as on a phone or a bank card.
@@ -155,6 +180,15 @@ The passphrase word lists are the [long](https://www.eff.org/files/2016/07/18/ef
 | Short | `8f5ca830b8bffb6fe39c9736c024a00a6a6411adb3f83a9be8bfeeb6e067ae69` |
 
 `npm test` checks that the bundled words match these files.
+
+### Bundled code
+
+These files are unchanged, and `npm test` checks their SHA-256. The project's own license does not cover them.
+
+| What | Version | License |
+| --- | --- | --- |
+| [zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn): core, common and English dictionaries | 4.3.0, 4.2.0, 4.1.2 | MIT; see [LICENSE.txt](assets/js/vendor/zxcvbn-ts/LICENSE.txt) for the sources of the dictionaries |
+| [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | 2.0.4 | MIT; see [LICENSE.txt](assets/js/vendor/qrcode-generator/LICENSE.txt) |
 
 ## Contributing
 
