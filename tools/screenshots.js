@@ -2,7 +2,8 @@
 
 /*
  * Captures the page in Playwright's own Chromium (never the desktop): light and dark,
- * desktop and 390 px phone width, every mode, site rules, a list and the dialogs, with a fixed random
+ * desktop and 390 px phone width, every mode, site rules, a list, the dialogs, the install button,
+ * the update message, the offline option and the icon on a drawn browser tab, with a fixed random
  * sequence so two runs of an unchanged page are pixel for pixel identical.
  * Usage: node tools/screenshots.js <out-dir> [url]   (default: index.html as a file)
  */
@@ -11,6 +12,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('@playwright/test');
 const { sequenceInitScript } = require('../tests/helpers/sequence.js');
+const { startServer } = require('./serve.js');
 
 const outDir = path.resolve(process.argv[2] || 'screenshots');
 const url = process.argv[3] || pathToFileURL(path.resolve(__dirname, '..', 'index.html')).href;
@@ -95,6 +97,41 @@ const sizes = { desktop: { width: 1280, height: 900 }, phone: { width: 390, heig
           await shoot('crack-table-open');
         }
         await context.close();
+
+        // Over a local server, where the service worker runs: what file:// doesn't have.
+        const site = await startServer();
+        const installed = await browser.newContext({ viewport, colorScheme: scheme, locale: 'en-US', deviceScaleFactor: 1 });
+        await installed.addInitScript({ content: sequenceInitScript(4242) });
+        const app = await installed.newPage();
+        const capture = async (name, fullPage) => {
+          await app.screenshot({ path: path.join(outDir, `${name}-${scheme}-${sizeName}.png`), fullPage, animations: 'disabled', caret: 'hide' });
+          console.log(`${name}-${scheme}-${sizeName}.png`);
+        };
+        await app.goto(site.url);
+        await app.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+        await app.evaluate(() => window.dispatchEvent(new Event('beforeinstallprompt', { cancelable: true })));
+        await app.locator('#install').waitFor();
+        await capture('install', false);
+        await app.evaluate(() => {
+          document.getElementById('update').hidden = false;
+          document.getElementById('updateText').textContent = Pwa.TEXT.update;
+        });
+        await capture('update', false);
+        await app.evaluate(() => { document.getElementById('update').hidden = true; });
+        await app.locator('#modeCheck').click();
+        await app.locator('#offlineSave').waitFor();
+        await app.getByText('already saved').waitFor();
+        await capture('offline-option', true);
+
+        // Headless Chromium has no tabs to show, so these are drawn, with the real icon at 16 px.
+        await app.setContent(`<meta name="color-scheme" content="${scheme}"><body style="margin:0;background:${scheme === 'dark' ? '#1f2020' : '#dee1e6'};font:12px system-ui">
+          <div style="display:flex;align-items:center;gap:8px;margin:8px 8px 0;padding:9px 12px;width:200px;border-radius:8px 8px 0 0;background:${scheme === 'dark' ? '#3c3c3c' : '#ffffff'};color:${scheme === 'dark' ? '#e8e8e8' : '#1f1f1f'}">
+          <img src="${site.url}assets/icons/favicon.svg" width="16" height="16">Password Generator</div>`);
+        await app.locator('img').evaluate((img) => img.decode());
+        await app.setViewportSize({ width: viewport.width, height: 50 });
+        await capture('tab', false);
+        await installed.close();
+        await site.close();
       }
     }
   } finally {
